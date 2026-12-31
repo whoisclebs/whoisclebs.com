@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img"><title>Seishin Studio</title><g transform="rotate(-7 128 128)">
+<path fill="#FF6956" d="M48 61C69 40 96 29 128 29S187 40 208 61C222 42 248 58 242 78C240 86 235 91 228 94C240 115 245 134 245 151C245 207 198 229 128 229S11 207 11 151C11 134 16 115 28 94C21 91 16 86 14 78C8 58 34 42 48 61Z"/>
+<g fill="#FFDFB9"><path d="M36 82C20 78 28 59 41 72Z M220 82C236 78 228 59 215 72Z"/><ellipse cx="128" cy="170" rx="34" ry="23"/></g>
+<g fill="#FFFFFF"><circle cx="69" cy="122" r="39"/><circle cx="187" cy="122" r="39"/></g>
+<g fill="#211A1A">
+<circle cx="52" cy="122" r="10"/><circle cx="204" cy="122" r="10"/>
+<path d="M117 159C117 154 139 154 139 159C139 163 130 169 128 169S117 163 117 159Z"/>
+<path d="M99 152Q88 177 57 168Q82 169 99 152Z M157 152Q168 177 199 168Q174 169 157 152Z"/>
+</g>
+<path d="M104 172C104 184 128 182 128 167C128 182 152 184 152 172" fill="none" stroke="#211A1A" stroke-width="6.5" stroke-linecap="round"/>
+</g></svg>

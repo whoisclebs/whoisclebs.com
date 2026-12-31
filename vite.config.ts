@@ -22,6 +22,15 @@ export default defineConfig({
   define: {
     __BUILD_SHA__: JSON.stringify(buildSha()),
   },
+  build: {
+    rolldownOptions: {
+      output: {
+        // O auxiliar `__exportAll` do Rolldown ganha chunk próprio. Sem isto ele cai no chunk do terminal, que o runtime
+        // do Svelte passa a importar em ciclo, e o estado criado no topo dos módulos quebra ("u is not a function").
+        codeSplitting: { groups: [{ name: 'rolldown-runtime', test: /rolldown\/runtime/ }] },
+      },
+    },
+  },
   test: {
     include: ['src/**/*.test.ts', 'scripts/**/*.test.ts'],
     environment: 'node',

@@ -39,7 +39,7 @@ describe('JSON-LD gerado do conteúdo', () => {
       author: { '@type': 'Person', name: 'Clebson A. Fonseca' },
     })
     const items = (crumbs as { itemListElement: Array<Record<string, unknown>> }).itemListElement
-    expect(items.map((item) => item.name)).toEqual(['Início', 'Escrita', data.post.title])
+    expect(items.map((item) => item.name)).toEqual(['Início', 'Blog', data.post.title])
     expect(items.at(-1)?.item).toBe(article?.url)
   })
 
@@ -66,7 +66,7 @@ describe('JSON-LD gerado do conteúdo', () => {
     expect(seishin.seo.hreflang).toBe(true)
     const tuxedo = await projectData('tuxedo', 'pt-BR')
     expect(tuxedo.seo.hreflang).toBe(false)
-    expect(tuxedo.seo.image).toBe('/og/tuxedo.png')
+    expect(tuxedo.seo.image).toBe('/og/tuxedo.jpg')
   })
 
   it('nenhum nó traz avaliação, preço, oferta ou emprego', async () => {

@@ -10,7 +10,8 @@
   import { goto } from '$app/navigation'
   import { buildInfo } from '$lib/build-info'
   import { getMessages } from '$lib/i18n'
-  import { eggs, setHeroScene } from '../state.svelte'
+  import { setTheme, theme } from '$lib/theme.svelte'
+  import { eggs } from '../state.svelte'
   import type { TerminalCatalog } from './catalog'
   import { complete, run, type Effect, type Line } from './commands'
 
@@ -66,8 +67,8 @@
       case 'navigate':
         void goto(effect.href)
         break
-      case 'hero':
-        setHeroScene(effect.scene)
+      case 'theme':
+        setTheme(effect.theme)
         break
       case 'neon':
         eggs.neon = !eggs.neon
@@ -96,6 +97,7 @@
       now: new Date(),
       build,
       neon: eggs.neon,
+      theme: theme.current,
       random: Math.random,
     })
     if (result.effect?.type !== 'clear') push({ command, lines: result.lines })

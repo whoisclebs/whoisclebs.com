@@ -313,6 +313,7 @@
   .snippet__title {
     font-family: var(--font-display);
     font-size: var(--step-2);
+    font-weight: var(--weight-strong);
     line-height: var(--leading-heading);
   }
 

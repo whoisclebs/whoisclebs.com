@@ -34,7 +34,7 @@ const RAD = Math.PI / 180
 /** Sobreposição entre facetas vizinhas: sem fresta de antisserrilhado. */
 const OVERLAP = 1.06
 const PINK = '237 26 160'
-const CYAN = '95 211 230'
+const CYAN = '156 189 247'
 
 const n = (value: number) => Number(value.toFixed(4))
 /** Lóbulo de luz: 1 na direção `peak`, caindo a 0 a 90° dela; `sharp` estreita o lóbulo (fio de luz). */

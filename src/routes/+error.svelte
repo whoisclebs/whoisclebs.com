@@ -4,9 +4,9 @@
     o pôster.
   - Com movimento permitido, a ilha `notfound/cycle.ts` (import dinâmico) cria o <video> mudo em loop e marca a
     hora do céu (`data-sky`, informativo).
-  - Leitura em qualquer hora do vídeo: o texto fica numa coluna sobre um painel grafite opaco-translúcido
-    (`--color-bg`), nunca direto sobre a imagem; botões do site (o principal branco, o secundário com fundo).
-  - O conteúdo começa abaixo do cabeçalho fixo: o `main` já reserva `--header-h` e a seção desconta isso da altura.
+  - Leitura em qualquer hora do vídeo: o texto fica numa coluna sobre um painel opaco
+    (`--color-bg`), nunca direto sobre a imagem; botões do site (o principal amarelo, o secundário com fundo).
+  - O conteúdo começa abaixo do cabeçalho; a seção desconta `--header-h` da altura.
   - O status HTTP continua 404 (o SvelteKit renderiza este componente com o status do erro).
   Outros erros (500 etc.) usam a mesma página sem o vídeo.
 -->
@@ -124,15 +124,17 @@
     padding-block: clamp(32px, 7vh, 96px) var(--space-8);
   }
 
-  /* A coluna de texto é um painel grafite (92 % opaco): a leitura não depende da hora do vídeo. */
+  /* A coluna de texto é um painel do tema: a leitura não depende da hora do vídeo. */
   .nf__copy {
     display: grid;
     justify-items: start;
     gap: var(--space-5);
     max-width: 34rem;
     padding: var(--space-6);
-    background: color-mix(in oklab, var(--color-bg) 92%, transparent);
-    border: var(--border-hairline) solid var(--color-rule);
+    background: var(--color-bg);
+    border: var(--border-ink) solid var(--color-edge);
+    border-radius: 1.5rem;
+    box-shadow: 4px 5px 0 var(--color-edge);
   }
 
   .nf__title {
@@ -145,8 +147,7 @@
     display: block;
     font-size: clamp(5rem, 3rem + 12vw, 9rem);
     line-height: var(--leading-display);
-    letter-spacing: -0.04em;
-    color: var(--color-accent);
+    letter-spacing: -0.07em;
   }
 
   .nf__name {

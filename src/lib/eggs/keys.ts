@@ -8,7 +8,7 @@
  * (depois de uma pausa ou de um caractere que não é letra), para "logs" ou "pega" não mudarem de página.
  */
 export type GoTarget = 'writing' | 'projects' | 'about' | 'home'
-export type EggWord = 'clebs' | 'sudo' | 'rm' | 'comet' | 'rain'
+export type EggWord = 'clebs' | 'sudo' | 'rm'
 
 export type KeyAction =
   | { type: 'neon' }
@@ -24,14 +24,11 @@ export const LEADER_MS = 900
 
 const GO_KEYS: Record<string, GoTarget> = { a: 'writing', p: 'projects', s: 'about', h: 'home' }
 
-/** Palavras e o easter egg de cada uma. `comet` e `cometa` dão no mesmo: o buffer é limpo no primeiro acerto. */
+/** Palavras e o easter egg de cada uma. */
 const WORDS: readonly [string, EggWord][] = [
   ['clebs', 'clebs'],
   ['sudo', 'sudo'],
   ['rm -rf', 'rm'],
-  ['comet', 'comet'],
-  ['chuva', 'rain'],
-  ['rain', 'rain'],
 ]
 
 const BUFFER_MAX = 12

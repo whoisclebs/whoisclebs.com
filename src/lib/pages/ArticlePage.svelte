@@ -17,8 +17,8 @@
 <!-- Linha de progresso: só decorativa (aria-hidden), CSS scroll-driven, some com reduced motion. -->
 <div class="reading-progress" aria-hidden="true"></div>
 
-<!-- Leitura longa sobre o grafite liso. O cabeçalho é parte da grade de 12 colunas do artigo (título +
-     sumário fixo), não um hero à parte; o link de volta fica no topo, como no design. -->
+<!-- Leitura longa. O cabeçalho é parte da grade de 12 colunas do artigo (título +
+     sumário fixo), não um hero à parte; o link de volta fica no topo. -->
 <div class="page page-body">
 <p class="entry__back"><a class="link-arrow" href={pages.writing[data.locale]}><span aria-hidden="true">←</span> {t.writing.back}</a></p>
 <article class="entry" class:entry--with-toc={data.showToc}>

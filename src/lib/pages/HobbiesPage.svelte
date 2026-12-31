@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { Component } from 'svelte'
   import { onMount } from 'svelte'
+  import DeviceSection from '$lib/components/DeviceSection.svelte'
   import DieSvg from '$lib/eggs/dice/DieSvg.svelte'
   import { orientationFor } from '$lib/eggs/dice/d20'
   import { getMessages } from '$lib/i18n'
@@ -37,7 +38,6 @@
 
 <header class="page-header">
   <div class="page">
-    <p class="eyebrow">HOBBIES</p>
     <h1>{copy.title}</h1>
     <p class="lead">{copy.description}</p>
   </div>
@@ -76,7 +76,7 @@
 </section>
 
 <section class="section" aria-labelledby="games-title">
-  <h2 id="games-title">{copy.collection}</h2>
+  <h2 id="games-title" class="games__title">{copy.collection}</h2>
   <ul class="grid list-reset">
     {#each data.boardGames as game (game.title)}
       <li class="games__item">
@@ -88,6 +88,8 @@
     {/each}
   </ul>
 </section>
+
+<DeviceSection locale={data.locale} catalog={data.terminal} />
 </div>
 
 <style>
@@ -157,13 +159,17 @@
 
   .dice__still > :global(svg) {
     grid-row: 2;
-    filter: drop-shadow(0 16px 14px rgb(0 0 0 / 0.45));
+    filter: drop-shadow(0 12px 10px rgb(25 24 36 / 0.22));
   }
 
   @media (min-width: 960px) {
     .dice {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
+  }
+
+  .games__title {
+    font-size: var(--step-3);
   }
 
   /* Coleção: sem caixa; a capa do jogo já separa cada item. */
@@ -182,5 +188,7 @@
     width: 100%;
     aspect-ratio: 1;
     object-fit: cover;
+    border: 1.6px solid var(--p-black);
+    border-radius: var(--radius-media);
   }
 </style>

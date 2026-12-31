@@ -1,9 +1,9 @@
 <!--
-  Seção do terminal na home. O aparelho (`$lib/eggs/terminal/TerminalDevice.svelte`: notebook acima de 720 px de
+  Bancada da página Hobbies: o terminal do site num aparelho. O aparelho (`$lib/eggs/terminal/TerminalDevice.svelte`: notebook acima de 720 px de
   contêiner, celular até 720 px) é uma ilha: só é baixado quando a seção chega a 400 px da tela, fora do JS de
-  entrada da home. A caixa reserva a altura do aparelho antes de ele chegar (as mesmas fórmulas em `cqi` de
+  entrada da página. A caixa reserva a altura do aparelho antes de ele chegar (as mesmas fórmulas em `cqi` de
   `Laptop.svelte` e `Phone.svelte`), e a do notebook já é a da pose aberta: nada se move quando ele abre.
-  Título e texto mudam com o aparelho por container query, sem JS e sem piscar.
+  O texto muda com o aparelho por container query, sem JS e sem piscar.
   Sem JS a seção fica só com o título e uma linha dizendo que precisa de JavaScript: um aparelho desenhado que
   não responde ao clique seria pior que nenhum, e a altura reservada viraria um buraco na página.
 -->
@@ -45,17 +45,14 @@
   })
 </script>
 
-<section class="terminal page" id="terminal" aria-labelledby="terminal-title">
+<section class="terminal section" id="terminal" aria-labelledby="terminal-title">
   <div class="terminal__head">
-    <h2 id="terminal-title">
-      <span class="for-laptop">{t.home.terminal.title}</span>
-      <span class="for-phone">{t.home.terminal.phoneTitle}</span>
-    </h2>
+    <h2 id="terminal-title">{t.desk.section}</h2>
     <p class="terminal__text">
-      <span class="for-laptop">{t.home.terminal.text}</span>
-      <span class="for-phone">{t.home.terminal.phoneText}</span>
+      <span class="for-laptop">{t.desk.text}</span>
+      <span class="for-phone">{t.desk.phoneText}</span>
     </p>
-    <noscript><p class="terminal__text">{t.home.terminal.noScript}</p></noscript>
+    <noscript><p class="terminal__text">{t.desk.noScript}</p></noscript>
   </div>
   <div class="terminal__device">
     <div class="terminal__frame" bind:this={slot}>
@@ -69,8 +66,6 @@
 <style>
   .terminal {
     container: terminal / inline-size;
-    padding-block-start: var(--space-section);
-    scroll-margin-top: var(--header-h);
   }
 
   .terminal__head {
@@ -80,10 +75,6 @@
     justify-content: space-between;
     gap: var(--space-5);
     margin-block-end: 40px;
-  }
-
-  h2 {
-    letter-spacing: -0.01em;
   }
 
   .terminal__text {

@@ -216,7 +216,7 @@
     --hinge-y: calc(var(--top) + var(--lid-h));
     /* Folga entre a tampa fechada e o deck (a borracha): a tampa gira 1,5 px acima da base. */
     --gap: 1.5px;
-    /* Altura do palco = pose aberta (a home reserva o mesmo valor: `HomeTerminal.svelte`). */
+    /* Altura do palco = pose aberta (a página reserva o mesmo valor: `DeviceSection.svelte`). */
     --stage-h: calc(var(--w) * 0.9);
 
     --open-ms: 950ms;
@@ -233,7 +233,7 @@
     --alu-deep: #1b1c20;
     --key: #111215;
     --glass: #050608;
-    --rim-cyan: var(--p-cyan);
+    --rim-cyan: var(--p-sky);
     --rim-pink: var(--p-pink);
 
     position: relative;
@@ -245,7 +245,7 @@
   .stage::before {
     position: absolute;
     inset: 0;
-    background: radial-gradient(42% 46% at 50% 46%, rgb(239 233 224 / 0.035), transparent 72%);
+    background: radial-gradient(42% 46% at 50% 46%, rgb(255 249 237 / 0.035), transparent 72%);
     content: '';
   }
 
@@ -324,7 +324,7 @@
     height: calc(var(--deck) * 0.16);
     transform: translate3d(0, calc(var(--base-t) + 0.5px), var(--deck)) rotateX(90deg);
     background:
-      linear-gradient(90deg, transparent 6%, rgb(239 233 224 / 0.06) 25%, rgb(239 233 224 / 0.07) 60%, rgb(237 26 160 / 0.2) 92%, transparent 99%);
+      linear-gradient(90deg, transparent 6%, rgb(255 249 237 / 0.06) 25%, rgb(255 249 237 / 0.07) 60%, rgb(237 26 160 / 0.2) 92%, transparent 99%);
     mask-image: linear-gradient(180deg, #000, transparent);
     opacity: 0.9;
   }
@@ -342,13 +342,13 @@
     transform-origin: 50% 0;
     transform: rotateX(90deg);
     background:
-      radial-gradient(60% 50% at 92% 8%, rgb(95 211 230 / 0.08), transparent 70%),
+      radial-gradient(60% 50% at 92% 8%, rgb(156 189 247 / 0.08), transparent 70%),
       radial-gradient(45% 40% at 98% 100%, rgb(237 26 160 / 0.14), transparent 70%),
       linear-gradient(180deg, #34363b 0%, #3c3f45 45%, #44474e 100%);
     /* Chanfro: fio claro na aresta da frente e um fio ciano na lateral direita. */
     box-shadow:
       inset 0 calc(var(--w) * -0.003) 0 rgb(255 255 255 / 0.2),
-      inset calc(var(--w) * -0.0025) 0 0 rgb(95 211 230 / 0.35),
+      inset calc(var(--w) * -0.0025) 0 0 rgb(156 189 247 / 0.35),
       inset 0 0 0 1px rgb(255 255 255 / 0.05);
   }
 
@@ -367,7 +367,7 @@
   .deck__spill {
     position: absolute;
     inset: 0;
-    background: radial-gradient(70% 38% at 50% 0%, rgb(95 211 230 / 0.13), transparent 75%);
+    background: radial-gradient(70% 38% at 50% 0%, rgb(156 189 247 / 0.13), transparent 75%);
     opacity: 0;
     transition: opacity 600ms var(--ease-out);
   }
@@ -475,7 +475,7 @@
     height: calc(var(--w) * 0.003);
     border-radius: 2px;
     background: var(--color-text);
-    box-shadow: 0 0 6px 1px rgb(239 233 224 / 0.6);
+    box-shadow: 0 0 6px 1px rgb(255 249 237 / 0.6);
     transform: translateZ(calc(var(--deck) + 0.6px));
     animation: breathe 3.6s ease-in-out infinite;
     transition: opacity var(--dur-ui) ease;
@@ -540,12 +540,12 @@
     /* Faixa de brilho larga e fraca atravessando a tampa: o alumínio jateado devolve a luz sem espelhar. */
     background:
       linear-gradient(104deg, transparent 30%, rgb(255 255 255 / 0.045) 47%, rgb(255 255 255 / 0.02) 56%, transparent 70%),
-      radial-gradient(90% 70% at 0% 100%, rgb(95 211 230 / 0.16), transparent 60%),
+      radial-gradient(90% 70% at 0% 100%, rgb(156 189 247 / 0.16), transparent 60%),
       radial-gradient(120% 90% at 10% 100%, rgb(255 255 255 / 0.1), transparent 70%),
       linear-gradient(0deg, #575a61 0%, #4a4d54 35%, #3c3f45 75%, #33353a 100%);
     box-shadow:
       inset 0 calc(var(--w) * -0.003) 0 rgb(255 255 255 / 0.22),
-      inset calc(var(--w) * 0.003) 0 0 rgb(95 211 230 / 0.45),
+      inset calc(var(--w) * 0.003) 0 0 rgb(156 189 247 / 0.45),
       inset 0 0 0 1px rgb(255 255 255 / 0.04);
   }
 
@@ -567,7 +567,7 @@
     box-shadow:
       inset 0 0 0 calc(var(--w) * 0.003) #565a61,
       inset 0 0 0 calc(var(--w) * 0.0042) #1a1b1f,
-      inset calc(var(--w) * -0.0022) calc(var(--w) * 0.0022) 0 calc(var(--w) * 0.0008) rgb(95 211 230 / 0.45);
+      inset calc(var(--w) * -0.0022) calc(var(--w) * 0.0022) 0 calc(var(--w) * 0.0008) rgb(156 189 247 / 0.45);
   }
 
   .glass__cam {
@@ -625,7 +625,7 @@
 
   /* Brilho leve da tela acesa sobre o grafite em volta. */
   [data-phase='on'] .display .glass__panel {
-    box-shadow: 0 0 60px rgb(95 211 230 / 0.06);
+    box-shadow: 0 0 60px rgb(156 189 247 / 0.06);
   }
 
   /* Esmaecido no alto da tela: a linha que rola para fora some em vez de aparecer cortada. */
@@ -640,7 +640,7 @@
 
   .display .glass__panel {
     background:
-      radial-gradient(120% 80% at 50% 0%, rgb(95 211 230 / 0.05), transparent 60%),
+      radial-gradient(120% 80% at 50% 0%, rgb(156 189 247 / 0.05), transparent 60%),
       var(--color-band);
   }
 

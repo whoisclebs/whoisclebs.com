@@ -5,8 +5,8 @@
  * valores de src/styles/tokens.css, e sai com código 1 se algum par ficar abaixo
  * do mínimo (AA: 4,5:1 texto normal; 3:1 texto grande, foco e componentes de interface).
  *
- * A paleta é única e escura (grafite, creme, acento ciano): não há tema claro nem `prefers-color-scheme`.
- * Também falha se um bloco de tema claro/escuro voltar a aparecer em tokens.css.
+ * Mede os dois temas: claro (`:root`, padrão) e escuro (`[data-theme='dark']`, que é também o das ilhas
+ * `.on-dark` e dos blocos de código), cada um nas suas superfícies reais.
  *
  * Uso: node scripts/check-contrast.mjs [caminho/para/tokens.css]
  */
@@ -32,16 +32,15 @@ function block(selectorRe) {
   return vars
 }
 
-const root = block(/(^|\n)\s*:root\s*\{/)
-/**
- * Superfícies reais do site. O hero da home põe texto sobre o vídeo: ali o contraste é medido no e2e, contra os
- * pixels atrás de cada texto; aqui entra o fundo sólido por baixo do vídeo (`--color-band`).
- */
-const themes = {
-  página: root,
-  'superfície elevada (painéis)': { ...root, '--color-bg': 'var(--color-surface)' },
-  'superfície funda (hero, código, telas)': { ...root, '--color-bg': 'var(--color-band)' },
-}
+const light = block(/(^|\n)\s*:root\s*\{/)
+const dark = { ...light, ...block(/\[data-theme='dark'\]/) }
+/** Superfícies reais de cada tema: página, painel, faixa e (sempre escuro) bloco de código. */
+const surfaces = (name, vars) => ({
+  [`${name}: página`]: vars,
+  [`${name}: painel`]: { ...vars, '--color-bg': 'var(--color-surface)' },
+  [`${name}: faixa`]: { ...vars, '--color-bg': 'var(--color-band)' },
+})
+const themes = { ...surfaces('claro', light), ...surfaces('escuro', dark), 'escuro: bloco de código': { ...dark, '--color-bg': 'var(--color-code)' } }
 
 function resolve(vars, name, seen = new Set()) {
   if (seen.has(name)) throw new Error(`Referência circular em ${name}`)
@@ -76,14 +75,21 @@ const pairs = [
   ['--color-text-faint', '--color-bg', TEXT, 'metadados 12–14 px'],
   ['--color-link', '--color-bg', TEXT, 'link'],
   ['--color-link-hover', '--color-bg', TEXT, 'link hover'],
-  ['--color-accent', '--color-bg', TEXT, 'rótulo em caixa alta (ciano)'],
-  ['--color-on-button', '--color-button', TEXT, 'botão principal (pílula branca)'],
-  ['--color-bg', '--color-text', TEXT, 'filtro ativo (pílula creme)'],
-  ['--color-button', '--color-bg', LARGE, 'contorno do botão principal'],
+  ['--color-accent', '--color-bg', TEXT, 'destaque'],
+  ['--color-hot', '--color-bg', TEXT, 'texto dos easter eggs'],
+  ['--color-on-accent', '--color-accent', TEXT, 'texto sobre o destaque'],
+  ['--color-on-button', '--color-button', TEXT, 'botão principal e filtro ativo (amarelo)'],
+  ['--color-bg', '--color-text', TEXT, 'botão Contato (invertido)'],
+  ['--color-edge', '--color-bg', LARGE, 'contorno dos botões e do campo de busca'],
   ['--color-status-live', '--color-bg', TEXT, 'rótulo de estado'],
   ['--color-focus', '--color-bg', LARGE, 'anel de foco'],
   ['--color-mark', '--color-bg', LARGE, 'símbolo (componente gráfico)'],
   ['--color-print-ink', '--color-print', TEXT, 'legenda das fotos em papel'],
+  ['--p-black', '--p-sky', TEXT, 'texto sobre a faixa azul'],
+  ['--p-black', '--p-lime', TEXT, 'texto sobre cartão verde'],
+  ['--p-black', '--p-peach', TEXT, 'texto sobre cartão pêssego'],
+  ['--p-black', '--p-ice', TEXT, 'texto sobre cartão azul'],
+  ['--color-dot', '--color-bg', 1, 'ponto final dos títulos (decorativo)'],
   ['--color-rule', '--color-bg', 1, 'fio decorativo (informativo)'],
   ['--color-text-mute', '--color-bg', 1, 'separador decorativo (informativo; não usar em texto)'],
 ]
@@ -102,11 +108,6 @@ for (const [theme, vars] of Object.entries(themes)) {
       `${ok ? 'ok   ' : 'FALHA'} ${r.toFixed(2).padStart(5)}:1 (mín ${min}) ${fg} ${a} sobre ${bg} ${b} — ${use}`,
     )
   }
-}
-
-if (/data-theme|prefers-color-scheme/.test(css)) {
-  failures++
-  console.log('\nFALHA tokens.css voltou a declarar tema claro/escuro (data-theme ou prefers-color-scheme)')
 }
 
 console.log(failures ? `\n${failures} falha(s) de contraste.` : `\nTodos os ${pairs.length * Object.keys(themes).length} pares passam em AA.`)

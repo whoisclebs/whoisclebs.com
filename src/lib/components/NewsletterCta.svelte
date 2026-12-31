@@ -38,8 +38,8 @@
     min-width: 0;
     min-height: 48px;
     padding-inline: var(--space-5);
-    border: var(--border-hairline) solid color-mix(in oklab, var(--color-text) 35%, transparent);
-    border-radius: var(--radius-pill);
+    border: 1.6px solid var(--color-edge);
+    border-radius: var(--radius-control);
     background: var(--color-surface);
     color: var(--color-text);
     font: inherit;

@@ -112,7 +112,7 @@
     border-radius: var(--pr);
     /* Faixa estreita na lateral direita: ciano no alto, magenta embaixo (as duas luzes da cena). */
     background:
-      linear-gradient(180deg, rgb(95 211 230 / 0.95) 0%, rgb(95 211 230 / 0.35) 30%, transparent 50%, rgb(237 26 160 / 0.4) 72%, rgb(237 26 160 / 0.95) 100%) right / calc(var(--rim) * 1.1) 100% no-repeat,
+      linear-gradient(180deg, rgb(156 189 247 / 0.95) 0%, rgb(156 189 247 / 0.35) 30%, transparent 50%, rgb(237 26 160 / 0.4) 72%, rgb(237 26 160 / 0.95) 100%) right / calc(var(--rim) * 1.1) 100% no-repeat,
       linear-gradient(90deg, #1d1e22 0%, #5a5d64 1.6%, #3a3c42 4%, #34363b 50%, #44474e 96%, #7d828a 98.6%, #2a2c30 100%);
     box-shadow:
       inset 0 1px 0 rgb(255 255 255 / 0.28),

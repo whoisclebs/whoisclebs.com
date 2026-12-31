@@ -8,7 +8,8 @@
   import { onMount } from 'svelte'
   import { goto } from '$app/navigation'
   import { getMessages, type Locale } from '$lib/i18n'
-  import { eggs, say, setHeroScene } from '../state.svelte'
+  import { theme, toggleTheme } from '$lib/theme.svelte'
+  import { eggs, say } from '../state.svelte'
   import AppIcon from './AppIcon.svelte'
   import type { App } from './model'
 
@@ -65,10 +66,8 @@
       say(eggs.neon ? t.toast.neonOn : t.toast.neonOff)
       return
     }
-    const next = eggs.heroScene === 'rain' ? 'comet' : 'rain'
-    setHeroScene(next)
-    say(next === 'comet' ? t.toast.comet : t.toast.rain)
-    window.scrollTo({ top: 0, behavior: quiet ? 'auto' : 'smooth' })
+    toggleTheme()
+    say(t.toast[theme.current])
   }
 </script>
 
@@ -80,7 +79,7 @@
     {#each apps as app, index (app.id)}
       <li class="drawer__cell" style:--i={index}>
         {#if app.kind === 'action'}
-          <button class="app" class:app--launching={launching === app.id} type="button" aria-pressed={app.action === 'neon' ? eggs.neon : undefined} onclick={() => onAction(app)}>
+          <button class="app" class:app--launching={launching === app.id} type="button" aria-pressed={app.action === 'neon' ? eggs.neon : theme.current === 'dark'} onclick={() => onAction(app)}>
             <AppIcon glyph={app.glyph} tint={app.tint} />
             <span class="app__label">{app.label}</span>
           </button>
@@ -117,7 +116,7 @@
     outline: none;
     /* Papel de parede: o grafite fundo com as duas luzes do site, bem baixas. */
     background:
-      radial-gradient(90% 45% at 100% 0%, rgb(95 211 230 / 0.16), transparent 70%),
+      radial-gradient(90% 45% at 100% 0%, rgb(156 189 247 / 0.16), transparent 70%),
       radial-gradient(80% 40% at 0% 100%, rgb(237 26 160 / 0.12), transparent 70%),
       linear-gradient(180deg, #0f1116, #0a0b0f);
   }
@@ -212,7 +211,7 @@
     height: 4px;
     margin: auto auto 2.4%;
     border-radius: 2px;
-    background: rgb(239 233 224 / 0.75);
+    background: rgb(255 249 237 / 0.75);
   }
 
   @keyframes cell-in {

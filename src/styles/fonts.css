@@ -1,31 +1,22 @@
 /*
  * Fontes locais em WOFF2 variável (eixo de peso), subset latin (cobre pt-BR e en), SIL OFL 1.1 — ver
- * src/lib/assets/fonts/OFL.txt. Um arquivo por família cobre todos os pesos usados.
- * Preload só das duas críticas (Space Grotesk, H1/LCP; Inter Tight, texto acima da dobra); as outras entram
- * com font-display: swap.
+ * src/lib/assets/fonts/OFL.txt. Um arquivo por estilo cobre todos os pesos usados.
+ * Preload só da Figtree normal (H1/LCP e todo o texto acima da dobra); as outras entram com font-display: swap.
  */
 @font-face {
-  font-family: 'Space Grotesk';
+  font-family: 'Figtree';
   font-style: normal;
-  font-weight: 300 700;
+  font-weight: 300 900;
   font-display: swap;
-  src: url('../lib/assets/fonts/space-grotesk-latin-wght-normal.woff2') format('woff2');
+  src: url('../lib/assets/fonts/figtree-latin-wght-normal.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Inter Tight';
-  font-style: normal;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url('../lib/assets/fonts/inter-tight-latin-wght-normal.woff2') format('woff2');
-}
-
-@font-face {
-  font-family: 'Inter Tight';
+  font-family: 'Figtree';
   font-style: italic;
-  font-weight: 100 900;
+  font-weight: 300 900;
   font-display: swap;
-  src: url('../lib/assets/fonts/inter-tight-latin-wght-italic.woff2') format('woff2');
+  src: url('../lib/assets/fonts/figtree-latin-wght-italic.woff2') format('woff2');
 }
 
 @font-face {
@@ -37,28 +28,29 @@
 }
 
 /*
- * Fallbacks com métricas ajustadas. Valores medidos com fontkit nos WOFF2 acima e nas fontes do sistema
- * (Arial e Courier New; no Linux, Liberation Sans/Mono, que têm as mesmas métricas):
+ * Fallbacks com métricas ajustadas. Valores medidos com fontTools nos WOFF2 acima e nas fontes do sistema
+ * (Arial, Arial Bold e Courier New; no Linux, Liberation, que tem as mesmas métricas):
  *   size-adjust     = largura média ponderada (a–z + espaço) da web font ÷ a do fallback
- *   ascent/descent  = métrica hhea da web font (÷ unitsPerEm) ÷ size-adjust; line-gap 0 nas três.
- * Space Grotesk 600 0,4973 vs Arial 0,4470 · Inter Tight 400 0,4334 vs Arial 0,4470 · JetBrains Mono 0,600 vs
- * Courier New 0,600. Sistemas sem essas fontes locais pulam a face e caem no genérico da pilha em tokens.css.
+ *   ascent/descent  = métrica hhea da web font (÷ unitsPerEm) ÷ size-adjust; line-gap 0.
+ * Figtree 500 vs Arial · Figtree 830 vs Arial Bold · JetBrains Mono vs Courier New.
  */
 @font-face {
-  font-family: 'Space Grotesk Fallback';
+  font-family: 'Figtree Fallback';
+  font-weight: 300 600;
   src: local('Arial'), local('Liberation Sans');
-  size-adjust: 111.26%;
-  ascent-override: 88.44%;
-  descent-override: 26.24%;
+  size-adjust: 102.32%;
+  ascent-override: 92.85%;
+  descent-override: 24.43%;
   line-gap-override: 0%;
 }
 
 @font-face {
-  font-family: 'Inter Tight Fallback';
-  src: local('Arial'), local('Liberation Sans');
-  size-adjust: 96.96%;
-  ascent-override: 99.91%;
-  descent-override: 24.88%;
+  font-family: 'Figtree Fallback';
+  font-weight: 601 900;
+  src: local('Arial Bold'), local('Liberation Sans Bold');
+  size-adjust: 98.46%;
+  ascent-override: 96.48%;
+  descent-override: 25.39%;
   line-gap-override: 0%;
 }
 

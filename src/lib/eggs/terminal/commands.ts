@@ -1,14 +1,14 @@
 /**
  * Interpretador do terminal da home. Puro e testado: recebe a linha digitada e um contexto (catálogo do site,
  * textos do idioma e o que o navegador mediu) e devolve as linhas de saída e, às vezes, um efeito para o
- * componente executar (navegar, limpar, trocar a cena do hero, neon, painel de atalhos).
+ * componente executar (navegar, limpar, trocar o tema, neon, painel de atalhos).
  *
  * Toda saída vem do catálogo (`terminalCatalog` no servidor) ou do i18n: nada inventado sobre o autor.
  */
 import type { BuildInfo } from '$lib/build-info'
 import { format, formatDate, type Messages } from '$lib/i18n'
 import { absoluteUrl } from '$lib/routing/paths'
-import type { HeroScene } from '../state.svelte'
+import type { Theme } from '$lib/theme.svelte'
 import type { TerminalCatalog } from './catalog'
 
 export type Tone = 'muted' | 'accent' | 'error'
@@ -19,7 +19,7 @@ export type Line = Segment[]
 export type Effect =
   | { type: 'navigate'; href: string }
   | { type: 'clear' }
-  | { type: 'hero'; scene: HeroScene }
+  | { type: 'theme'; theme: Theme }
   | { type: 'neon' }
   | { type: 'shortcuts' }
   /** Fecha o aparelho que hospeda o terminal (a tampa do notebook). */
@@ -42,6 +42,8 @@ export interface TerminalContext {
   build: BuildInfo | null
   /** Estado atual do modo neon, para dizer se o comando liga ou desliga. */
   neon: boolean
+  /** Tema em uso, para `theme` sem argumento alternar. */
+  theme: Theme
   /** Fonte de aleatoriedade dos dados (`Math.random` no navegador; fixa nos testes). */
   random: () => number
 }
@@ -340,14 +342,13 @@ const COMMANDS: readonly Command[] = [
   },
   { name: 'roll', aliases: ['rolar', 'dados'], help: 'roll', run: roll },
   {
-    name: 'hero',
-    aliases: ['cena'],
-    help: 'hero',
+    name: 'theme',
+    aliases: ['tema'],
+    help: 'theme',
     run: (args, ctx) => {
       const wanted = normalize(args)
-      const scene: HeroScene | null = ['chuva', 'rain'].includes(wanted) ? 'rain' : ['cometa', 'comet'].includes(wanted) ? 'comet' : null
-      if (!scene) return say(plain(ctx.t.terminal.usage.hero, 'muted'))
-      return { lines: [plain(scene === 'comet' ? ctx.t.toast.comet : ctx.t.toast.rain)], effect: { type: 'hero', scene } }
+      const theme: Theme = ['claro', 'light'].includes(wanted) ? 'light' : ['escuro', 'dark'].includes(wanted) ? 'dark' : ctx.theme === 'dark' ? 'light' : 'dark'
+      return { lines: [plain(ctx.t.toast[theme])], effect: { type: 'theme', theme } }
     },
   },
   {
@@ -458,8 +459,8 @@ function argumentOptions(command: string, catalog: TerminalCatalog): string[] {
         ...catalog.projects.map((item) => item.slug),
         ...catalog.notes.map((item) => item.slug),
       ]
-    case 'hero':
-      return catalog.locale === 'en' ? ['rain', 'comet'] : ['chuva', 'cometa']
+    case 'theme':
+      return catalog.locale === 'en' ? ['light', 'dark'] : ['claro', 'escuro']
     case 'roll':
       return ['d4', 'd6', 'd8', 'd10', 'd12', 'd20', 'd100']
     default:
@@ -477,7 +478,7 @@ function commonPrefix(values: readonly string[]): string {
 }
 
 /**
- * Completa o comando (ou o argumento de `ls`, `cat`, `open`, `cd`, `hero`, `roll`). Com uma opção, completa
+ * Completa o comando (ou o argumento de `ls`, `cat`, `open`, `cd`, `theme`, `roll`). Com uma opção, completa
  * e põe o espaço; com várias, avança até o prefixo comum e devolve as opções para listar.
  */
 export function complete(input: string, catalog: TerminalCatalog): { value: string; options: string[] } {

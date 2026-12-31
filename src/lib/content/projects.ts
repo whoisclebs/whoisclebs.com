@@ -3,7 +3,7 @@
  * Status conferido na API pública do GitHub (baseline, 2026-09-27); evidência = repositório/docs.
  */
 import { z } from 'zod'
-import { projectSchema, type Project } from './schema'
+import { projectSchema, type Project } from './schema.ts'
 
 const rawProjects: Project[] = [
   {

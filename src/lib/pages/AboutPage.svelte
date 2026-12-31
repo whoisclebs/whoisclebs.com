@@ -291,8 +291,8 @@
     margin: 0;
     background: var(--p-print);
     box-shadow:
-      0 18px 40px rgb(0 0 0 / 0.45),
-      0 2px 4px rgb(0 0 0 / 0.3);
+      0 14px 30px rgb(25 24 36 / 0.2),
+      0 1px 3px rgb(25 24 36 / 0.25);
     transition: transform var(--dur-scene) var(--ease-out);
   }
 
@@ -305,7 +305,7 @@
 
   .print figcaption {
     font-family: var(--font-display);
-    font-weight: 500;
+    font-weight: 700;
     text-align: center;
     color: var(--p-print-ink);
   }
@@ -373,7 +373,7 @@
     border-radius: 6px 6px 3px 3px;
     background: var(--p-shell);
     box-shadow:
-      0 10px 24px rgb(0 0 0 / 0.5),
+      0 8px 18px rgb(25 24 36 / 0.3),
       inset 0 1px 0 rgb(255 255 255 / 0.08);
     transform: rotate(8deg);
     transition: transform var(--dur-scene) var(--ease-out);
@@ -385,7 +385,7 @@
     place-items: center;
     width: 52px;
     height: 40px;
-    border: 1px solid rgb(95 211 230 / 0.35);
+    border: 1px solid var(--color-rule);
     background: var(--color-band);
     font-family: var(--font-mono);
     font-size: 9px;
@@ -434,7 +434,7 @@
   .sec h2 {
     font-size: var(--step-4);
     line-height: var(--leading-heading);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.057em;
   }
 
   .sec__head {
@@ -454,8 +454,7 @@
 
   .label {
     font-size: var(--step--2);
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-weight: 700;
     color: var(--color-text-faint);
   }
 
@@ -519,7 +518,8 @@
     width: 100%;
     max-width: 48rem;
     height: auto;
-    border: 1px solid var(--color-rule);
+    border: 1.6px solid var(--p-black);
+    border-radius: var(--radius-media);
   }
 
   /* ---------- Arquitetura ---------- */
@@ -642,7 +642,8 @@
     height: auto;
     aspect-ratio: 1;
     object-fit: cover;
-    border: 1px solid var(--color-rule);
+    border: 1.6px solid var(--p-black);
+    border-radius: var(--radius-media);
   }
 
   @media (max-width: 520px) {

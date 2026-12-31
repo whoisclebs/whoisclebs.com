@@ -1,6 +1,7 @@
 /*
- * Base do site. Só tokens semânticos de src/styles/tokens.css (paleta única, escura). O desenho vem do projeto
- * no Claude Design: títulos em Space Grotesk 600, texto em Inter Tight, fios de 1 px e pílulas nos controles.
+ * Base do site. Só tokens semânticos de src/styles/tokens.css (tema claro de papel, tema escuro de tinta).
+ * Desenho "O Curioso": Figtree muito pesada nos títulos com ponto final laranja, contornos de tinta, sombra dura
+ * nos objetos clicáveis e um grão de papel bem leve por cima de tudo.
  */
 @layer reset, base, layout, components;
 
@@ -46,8 +47,7 @@
     background: var(--color-page);
     color: var(--color-text);
     font-family: var(--font-text);
-    /* O cabeçalho é fixo: âncoras e foco param abaixo dele. */
-    scroll-padding-top: calc(var(--header-h) + var(--space-4));
+    scroll-padding-top: var(--space-4);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -62,9 +62,22 @@
     display: flex;
     flex-direction: column;
     background: var(--color-page);
+    min-width: 290px;
     font-size: var(--step-body);
+    font-weight: var(--weight-text);
     line-height: var(--leading-text);
     overflow-wrap: break-word;
+  }
+
+  /* Grão de papel: decorativo, não recebe cliques. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 4;
+    background: url('/art/paper.svg');
+    opacity: 0.042;
+    pointer-events: none;
   }
 
   h1,
@@ -96,19 +109,22 @@
     text-wrap: pretty;
   }
 
-  /* Links: creme sem sublinhado na interface; no hover, ciano. Dentro de texto corrido o sublinhado fica
-     (um fio creme a 35 %), porque ali a cor sozinha não distingue o link (WCAG 1.4.1). */
+  /* Links: cor da tinta, sem sublinhado na interface. Dentro de texto corrido o sublinhado fica (amarelo e
+     grosso no hover), porque ali a cor sozinha não distingue o link (WCAG 1.4.1). */
   a {
     color: var(--color-link);
     text-decoration: none;
     text-underline-offset: 0.22em;
-    text-decoration-thickness: 1px;
-    transition: color var(--dur-ui) ease;
+    text-decoration-thickness: 2px;
+    transition:
+      color var(--dur-ui) ease,
+      text-decoration-color var(--dur-ui) ease;
+    -webkit-tap-highlight-color: transparent;
   }
 
   :where(p, dd, figcaption, .prose li) > a {
     text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, var(--color-text) 35%, transparent);
+    text-decoration-color: var(--color-text-mute);
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -121,11 +137,16 @@
   :focus-visible {
     outline: var(--focus-width) solid var(--color-focus);
     outline-offset: var(--focus-offset);
+    border-radius: 4px;
   }
 
   ::selection {
-    background: var(--color-accent);
-    color: var(--color-on-accent);
+    background: var(--p-gold);
+    color: var(--p-black);
+  }
+
+  dialog {
+    color: var(--color-text);
   }
 
   code,
@@ -139,24 +160,18 @@
 @layer layout {
   .page {
     width: 100%;
-    max-width: var(--page-max);
+    max-width: calc(var(--page-max) + 2 * var(--page-gutter));
     margin-inline: auto;
     padding-inline: var(--page-gutter);
   }
 
+  /* Cada seção traz o próprio `.page`; o `main` só ocupa a altura que sobra. */
   main {
     flex: 1;
-    padding-block: var(--space-7) var(--space-9);
   }
 
-  /* Toda página é `main--bleed`: cada seção traz o próprio `.page`. O cabeçalho é fixo (56 px): as páginas
-     internas começam abaixo dele; a home (`main--home`) começa no topo, com o hero por baixo do cabeçalho. */
-  main.main--bleed {
-    padding-block: var(--header-h) 0;
-  }
-
-  main.main--home {
-    padding-block-start: 0;
+  main:focus:not(:focus-visible) {
+    outline: none;
   }
 
   .stack > * + * {
@@ -167,11 +182,9 @@
     max-width: var(--measure);
   }
 
-  /* Corpo de leitura das páginas internas: o `main--bleed` não tem mais padding vertical nem gutter
-     próprios (cada página traz o que precisa), então quem substitui o `.page-header` por baixo usa
-     `.page.page-body` para recuperar os dois. */
+  /* Corpo das páginas internas, logo abaixo do `.page-header`. */
   .page-body {
-    padding-block: var(--space-7) var(--space-9);
+    padding-block: var(--space-6) var(--space-9);
   }
 
   .grid {
@@ -204,14 +217,21 @@
     white-space: nowrap;
   }
 
-  /* Rótulo em caixa alta, ciano: a categoria acima de um título (artigo, página, seção). */
+  /* Rótulo em mono: a categoria perto de um título. */
   .eyebrow {
-    font-size: var(--step--2);
-    font-weight: 500;
-    letter-spacing: var(--tracking-label);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    font-weight: 550;
+    letter-spacing: 0;
     line-height: var(--leading-ui);
-    text-transform: uppercase;
-    color: var(--color-accent);
+    color: var(--color-text-faint);
+  }
+
+  /* Ponto final laranja dos títulos. Decorativo: texto alternativo vazio, fora do nome lido. */
+  :is(.page-header h1, .dot)::after {
+    content: '.';
+    content: '.' / '';
+    color: var(--color-dot);
   }
 
   /* Metadado em mono: datas, versões, contagens. */
@@ -222,13 +242,37 @@
     color: var(--color-text-faint);
   }
 
-  /* Link de apoio com seta: "Ler artigo →", "Conhecer projeto ↗". A seta (um <span aria-hidden>) é ciano. */
+  /* Link de ação ("Todos os projetos"): negrito com sublinhado de tinta, laranja no hover. */
+  .text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1.08rem;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.105em;
+    text-underline-offset: 0.25em;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .text-link:hover {
+      color: var(--color-text);
+      text-decoration-color: var(--color-dot);
+    }
+  }
+
+  /* Link de apoio com seta: "Voltar", "Ler o texto". A seta (um <span aria-hidden>) é o acento. */
   .link-arrow {
     display: inline-flex;
     align-items: center;
     gap: var(--space-2);
     min-height: 44px;
-    font-size: var(--step--1);
+    font-size: var(--step-0);
+    font-weight: 700;
+    letter-spacing: -0.01em;
     color: var(--color-text);
     text-decoration: none;
   }
@@ -244,39 +288,41 @@
     }
   }
 
-  /* O link principal de um bloco, em ciano (antes: a "luz da lâmpada"). */
+  /* O link principal de um bloco, na cor de acento. */
   .link-lit {
-    color: var(--color-accent);
+    font-weight: 650;
+    color: var(--color-text);
     text-decoration: underline;
-    text-decoration-color: currentColor;
+    text-decoration-color: var(--p-orange);
+    text-decoration-thickness: 2px;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .link-lit:hover {
-      color: var(--color-text);
+      color: var(--color-link-hover);
     }
   }
 
   .lead {
     font-size: var(--step-2);
     line-height: 1.55;
-    color: var(--color-text-soft);
-    max-width: 35rem;
+    letter-spacing: -0.012em;
+    color: var(--color-text-body);
+    max-width: 56ch;
   }
 
   /*
-   * Abertura das páginas internas: rótulo ciano, título grande em Space Grotesk e apoio, direto no grafite.
-   * 140 px do topo da janela no desktop (84 + os 56 do cabeçalho fixo), como no design.
-   * `.page-header > .page` centraliza o conteúdo na mesma coluna do resto.
+   * Abertura das páginas internas: título enorme com ponto laranja e apoio; à direita, uma ilustração opcional
+   * (`.page-header__art`). `.page-header > .page` centraliza o conteúdo na mesma coluna do resto.
    */
   .page-header {
-    padding-block: clamp(48px, 7vw, 84px) clamp(32px, 4vw, 56px);
+    padding-block: clamp(2.5rem, 6.8vw, 6.4rem) clamp(1.2rem, 2.6vw, 2.4rem);
   }
 
   .page-header h1 {
     font-size: var(--step-5);
     line-height: var(--leading-display);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.065em;
   }
 
   .page-header > .page {
@@ -284,86 +330,204 @@
     gap: var(--space-5);
   }
 
-  /* Botão: pílula. O principal é branco (um por tela); o secundário, só o contorno. */
+  .page-header--art > .page {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-6);
+  }
+
+  .page-header--art .page-header__text {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 46rem;
+  }
+
+  .page-header__art {
+    width: clamp(8rem, 13vw, 11rem);
+    height: auto;
+  }
+
+  @media (max-width: 760px) {
+    .page-header--art > .page {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-header__art {
+      display: none;
+    }
+  }
+
+  /* Ilustrações vetoriais têm a figura em tinta preta: no tema escuro ganham um contorno de papel. */
+  [data-theme='dark'] .art-ink {
+    filter: drop-shadow(1.2px 1.2px 0 var(--p-cream)) drop-shadow(-1.2px -1.2px 0 var(--p-cream));
+  }
+
+  /* Botão: retângulo de cantos redondos com contorno de tinta. O principal é amarelo com sombra dura. */
   .button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-2);
-    min-height: 48px;
-    padding: 0 var(--space-5);
-    border: var(--border-hairline) solid color-mix(in oklab, var(--color-text) 35%, transparent);
-    border-radius: var(--radius-pill);
+    gap: 0.66rem;
+    min-height: 3.2rem;
+    padding: 0 1.35rem;
+    border: var(--border-ink) solid var(--color-text);
+    border-radius: var(--radius-control);
     font-family: var(--font-text);
-    font-size: var(--step-0);
-    font-weight: 500;
-    line-height: 1.5;
+    font-size: 1.06rem;
+    font-weight: 800;
+    letter-spacing: -0.016em;
+    line-height: 1.15;
     white-space: nowrap;
     color: var(--color-text);
     text-decoration: none;
     background: transparent;
     cursor: pointer;
+    touch-action: manipulation;
     transition:
-      transform var(--dur-press) var(--ease-out),
-      border-color var(--dur-ui) ease,
-      background-color var(--dur-ui) ease;
-  }
-
-  .button:active {
-    transform: scale(var(--press-scale));
+      translate 0.34s cubic-bezier(0.15, 0.77, 0.23, 1.15),
+      transform 0.18s,
+      box-shadow 0.18s,
+      background-color 0.18s;
   }
 
   .button--primary {
+    border-color: var(--p-black);
     background: var(--color-button);
-    border-color: var(--color-button);
+    box-shadow: var(--shadow-hard);
     color: var(--color-on-button);
+  }
+
+  .button:active {
+    transform: translateY(2px);
+    box-shadow: none;
   }
 
   @media (hover: hover) and (pointer: fine) {
     .button:hover {
       color: var(--color-text);
-      border-color: var(--color-text);
+      background: var(--color-surface);
+      box-shadow: var(--shadow-hard);
+      transform: translateY(-3px);
     }
 
     .button--primary:hover {
       color: var(--color-on-button);
-      background: var(--color-text);
-      border-color: var(--color-text);
+      background: #ffd960;
+      box-shadow: 2px 5px 0 var(--color-edge);
+    }
+
+    .button:active {
+      transform: translateY(2px);
+      box-shadow: none;
     }
   }
 
-  /* Filtro em pílula (assuntos): contorno fino; o atual fica creme cheio. */
+  /* Botão de ícone, redondo e sem contorno. */
+  .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition:
+      color 0.18s,
+      background-color 0.18s;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .icon-button:hover {
+      color: var(--color-link-hover);
+    }
+  }
+
+  /* Filtro em pílula: sem contorno; o atual fica amarelo com contorno de tinta. */
   .chip {
     display: inline-flex;
     align-items: center;
-    height: 36px;
-    padding: 0 var(--space-4);
-    border: var(--border-hairline) solid color-mix(in oklab, var(--color-text) 22%, transparent);
+    min-height: 2.5rem;
+    padding: 0 0.85rem;
+    border: 1.5px solid transparent;
     border-radius: var(--radius-pill);
     background: transparent;
-    color: var(--color-text-soft);
+    color: var(--color-text);
     font: inherit;
-    font-size: 0.8125rem;
+    font-size: 1rem;
+    font-weight: 700;
     line-height: 1;
     text-decoration: none;
     cursor: pointer;
-    transition:
-      background-color var(--dur-ui) ease,
-      border-color var(--dur-ui) ease,
-      color var(--dur-ui) ease;
+    transition: background-color var(--dur-ui) ease;
   }
 
   .chip:is([aria-pressed='true'], [aria-current]) {
-    border-color: var(--color-text);
-    background: var(--color-text);
-    color: var(--color-bg);
+    border-color: var(--p-black);
+    background: var(--p-gold);
+    color: var(--p-black);
   }
 
   @media (hover: hover) and (pointer: fine) {
     .chip:hover:not([aria-pressed='true'], [aria-current]) {
-      border-color: var(--color-text);
+      background: var(--color-band);
       color: var(--color-text);
     }
+  }
+
+  /* Busca: rótulo que contém a lupa e o campo. */
+  .search {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex: 1 1 235px;
+    max-width: 34rem;
+    padding: 0 0.9rem;
+    border: 1.6px solid var(--color-edge);
+    border-radius: 0.85rem;
+    background: var(--color-surface);
+  }
+
+  .search input {
+    width: 100%;
+    min-width: 0;
+    min-height: 3rem;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 600;
+  }
+
+  .search input::placeholder {
+    color: var(--color-text-faint);
+    opacity: 1;
+  }
+
+  .search:focus-within {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.4rem;
+  }
+
+  /* Cartão de papel: contorno fino que vira tinta com sombra dura quando dá para clicar. */
+  .card {
+    border: 1.5px solid var(--color-rule);
+    border-radius: var(--radius-card);
+    background: var(--color-surface);
   }
 
   .tags {
@@ -375,16 +539,15 @@
   }
 
   .tags li {
-    padding: 2px var(--space-3);
-    border: var(--border-hairline) solid var(--color-rule);
-    border-radius: var(--radius-pill);
-    font-family: var(--font-mono);
-    font-size: var(--step--2);
-    color: var(--color-text-soft);
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.6rem;
+    background: var(--color-band);
+    font-size: 0.9rem;
+    font-weight: 650;
+    color: var(--color-text);
   }
 
-  /* Texto de leitura: 18 px / 1,75 em Inter Tight, coluna de 604 px (o contêiner de 700 px do design), o que dá
-     ~75 caracteres por linha. `--measure-article` é em `em` para acompanhar o tamanho da fonte (teste e2e). */
+  /* Texto de leitura: 18–20 px / 1,75 em Figtree, ~74 caracteres por linha. `--measure-article` é em `em` para acompanhar o tamanho da fonte (teste e2e). */
   .prose {
     max-width: var(--measure-article);
     font-size: var(--step-1);
@@ -401,10 +564,9 @@
   }
 
   .prose h2 {
-    margin-block-start: var(--space-8);
+    margin-block-start: 2.5rem;
     font-size: var(--step-3);
     line-height: var(--leading-heading);
-    letter-spacing: -0.01em;
   }
 
   .prose h3 {
@@ -412,17 +574,26 @@
   }
 
   .prose a {
+    font-weight: 650;
     text-decoration: underline;
-    text-decoration-color: color-mix(in oklab, var(--color-text) 35%, transparent);
+    text-decoration-color: var(--color-underline);
   }
 
-  /* Nota em destaque dentro do texto: fundo e borda ciano bem leves. */
+  @media (hover: hover) and (pointer: fine) {
+    .prose a:hover {
+      background: var(--color-band);
+      color: var(--color-text);
+    }
+  }
+
+  /* Nota em destaque dentro do texto: um cartão de papel. */
   .prose blockquote {
     margin-inline: 0;
     padding: 20px var(--space-5);
-    border: var(--border-hairline) solid color-mix(in oklab, var(--color-accent) 20%, transparent);
-    background: color-mix(in oklab, var(--color-accent) 6%, transparent);
-    font-size: var(--step-0);
+    border: 1.5px solid var(--color-rule);
+    border-radius: var(--radius-media);
+    background: var(--color-surface);
+    font-size: 1em;
     line-height: 1.6;
   }
 
@@ -441,20 +612,27 @@
   }
 
   .prose :not(pre) > code {
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: var(--color-surface);
+    padding: 0.08rem 0.4rem;
+    border-radius: 6px;
+    background: var(--color-band);
     color: var(--color-text);
     font-size: 0.85em;
     overflow-wrap: anywhere;
   }
 
-  /* O bloco de código fica no tom mais fundo da paleta, com cantos retos. */
+  /* O bloco de código é sempre escuro (tokens de ilha escura em tokens.css). */
   .code-block {
     max-width: 100%;
     min-width: 0;
-    border: var(--border-hairline) solid var(--color-rule);
-    background: var(--color-code);
+    overflow: hidden;
+    border: var(--border-hairline) solid var(--color-rule-soft);
+    border-radius: 15px;
+    background: var(--p-black);
+    color: var(--color-text);
+  }
+
+  [data-theme='dark'] .code-block {
+    background: var(--p-black-deep);
   }
 
   .code-block figcaption {
@@ -498,7 +676,7 @@
     user-select: none;
   }
 
-  /* Só o tema escuro do Shiki: a paleta é única e escura. */
+  /* Só o tema escuro do Shiki: o bloco de código é escuro nos dois temas. */
   .shiki span {
     color: var(--shiki-dark);
   }
@@ -519,19 +697,20 @@
   }
 
   .entry__topic {
-    font-size: var(--step--2);
-    font-weight: 500;
-    letter-spacing: var(--tracking-label);
-    text-transform: uppercase;
+    font-size: var(--step--1);
+    font-weight: 750;
   }
 
   .entry__topic a {
-    color: var(--color-accent);
+    color: var(--color-text);
+    text-decoration: none;
   }
 
   .entry__title {
-    font-size: clamp(2.5rem, 1.2rem + 5vw, 4.5rem);
-    letter-spacing: -0.015em;
+    font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.2rem);
+    line-height: 1.04;
+    letter-spacing: -0.052em;
+    overflow-wrap: anywhere;
   }
 
   .entry__lead {
@@ -554,7 +733,8 @@
     max-width: var(--measure-article);
     aspect-ratio: 16 / 9;
     object-fit: cover;
-    border: var(--border-hairline) solid var(--color-rule);
+    border: 1.6px solid var(--color-edge);
+    border-radius: var(--radius-media);
   }
 
   .entry__toc {
@@ -630,7 +810,7 @@
       grid-column: 9 / span 3;
       grid-row: 2;
       position: sticky;
-      top: calc(var(--header-h) + var(--space-5));
+      top: var(--space-6);
     }
   }
 
@@ -656,8 +836,8 @@
         position: fixed;
         inset: 0 0 auto;
         z-index: 50;
-        height: 2px;
-        background: var(--color-accent);
+        height: 4px;
+        background: var(--p-orange);
         transform-origin: 0 50%;
         animation: reading-progress auto linear;
         animation-timeline: scroll(root block);
