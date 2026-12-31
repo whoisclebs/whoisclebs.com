@@ -6,7 +6,7 @@
   `onclose`: o aparelho fecha (comando `exit` ou Esc na linha de comando).
 -->
 <script lang="ts">
-  import { tick } from 'svelte'
+  import { tick, type Snippet } from 'svelte'
   import { goto } from '$app/navigation'
   import { buildInfo } from '$lib/build-info'
   import { getMessages } from '$lib/i18n'
@@ -15,11 +15,12 @@
   import type { TerminalCatalog } from './catalog'
   import { complete, run, type Effect, type Line } from './commands'
 
-  let { catalog, onclose }: { catalog: TerminalCatalog; onclose?: () => void } = $props()
+  /** `intro`: apresentação no lugar da linha de boas-vindas; some com `clear`. */
+  let { catalog, onclose, intro }: { catalog: TerminalCatalog; onclose?: () => void; intro?: Snippet } = $props()
 
   const t = $derived(getMessages(catalog.locale).eggs)
   const build = buildInfo()
-  const PROMPT = 'clebs@whoisclebs:~$'
+  const PROMPT = 'clebs@joaopessoa:~$'
   /** A saída guarda só as últimas entradas: a ilha continua leve numa sessão longa. */
   const MAX_ENTRIES = 120
   const uid = $props.id()
@@ -82,11 +83,16 @@
     }
   }
 
-  function execute(event: SubmitEvent): void {
+  function submit(event: SubmitEvent): void {
     event.preventDefault()
     const command = value
     value = ''
     draft = ''
+    execute(command)
+  }
+
+  /** Roda um comando como se tivesse sido digitado (as teclas de atalho do diálogo da home chamam). */
+  export function execute(command: string): void {
     if (command.trim()) history.push(command)
     cursor = history.length
     const result = run(command, {
@@ -175,7 +181,7 @@
   <div class="term__scroll" bind:this={scroller}>
     <div class="term__log" role="log" aria-live="polite" aria-label={t.terminal.device}>
       {#if welcome}
-        <div class="ln tone-muted">{t.terminal.welcome}</div>
+        {#if intro}{@render intro()}{:else}<div class="ln tone-muted">{t.terminal.welcome}</div>{/if}
       {/if}
       {#each entries as entry (entry.id)}
         {#if entry.command !== undefined}
@@ -186,7 +192,7 @@
         {/each}
       {/each}
     </div>
-    <form class="term__line" onsubmit={execute}>
+    <form class="term__line" onsubmit={submit}>
       <label class="term__prompt" for={inputId}>
         <span aria-hidden="true">{PROMPT}</span>
         <span class="visually-hidden">{t.terminal.input}</span>
@@ -238,6 +244,11 @@
     white-space: nowrap;
   }
 
+  /* Sem foco a linha de comando apaga; com foco acende e o cursor pisca. */
+  .term__line:not(:focus-within) .term__prompt {
+    color: var(--color-text-mute);
+  }
+
   .term__line {
     display: flex;
     align-items: baseline;
@@ -255,17 +266,11 @@
     color: var(--color-text);
     font: inherit;
     caret-color: var(--color-accent);
+    caret-shape: block;
   }
 
-  /* O foco aparece na linha toda (o cursor piscando já marca onde se digita). */
   .term__input:focus-visible {
     outline: none;
-  }
-
-  .term__line:focus-within {
-    outline: 1px solid color-mix(in srgb, var(--color-focus) 55%, transparent);
-    outline-offset: 2px;
-    border-radius: var(--radius-control);
   }
 
   .tone-muted {

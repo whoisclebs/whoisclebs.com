@@ -127,7 +127,7 @@
     <div class="story__text">
       {#each copy.paragraphs as paragraph (paragraph)}<p>{paragraph}</p>{/each}
     </div>
-    <img class="dnd" src="/cover/d&d.png" alt={copy.dndAlt} loading="lazy" width="1200" height="675" />
+    <img class="play" src="/art/arcade.webp" alt={copy.playAlt} loading="lazy" width="768" height="512" />
   </div>
 </section>
 
@@ -514,7 +514,7 @@
     color: var(--color-text);
   }
 
-  .dnd {
+  .play {
     width: 100%;
     max-width: 48rem;
     height: auto;

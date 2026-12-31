@@ -26,13 +26,35 @@ const letters = (ink) =>
 const icon = (radius, extra = '') =>
   svg('0 0 256 256', `<rect width="256" height="256" rx="${radius}" fill="${GOLD}"/><g fill="${BLACK}" transform="translate(14.08 14.08) scale(.89) rotate(4 128 128)"><path fill-rule="evenodd" d="${ICON_PATH}"/><path d="${ICON_DOT}"/></g>`, extra)
 
+/** Contêiner ICO com PNGs dentro: cabeçalho de 6 bytes, uma entrada de 16 por tamanho e os arquivos em seguida. */
+function ico(images) {
+  const header = Buffer.alloc(6 + 16 * images.length)
+  header.writeUInt16LE(1, 2)
+  header.writeUInt16LE(images.length, 4)
+  let offset = header.length
+  images.forEach(([size, data], index) => {
+    const at = 6 + 16 * index
+    header.writeUInt8(size, at)
+    header.writeUInt8(size, at + 1)
+    header.writeUInt16LE(1, at + 4)
+    header.writeUInt16LE(32, at + 6)
+    header.writeUInt32LE(data.length, at + 8)
+    header.writeUInt32LE(offset, at + 12)
+    offset += data.length
+  })
+  return Buffer.concat([header, ...images.map(([, data]) => data)])
+}
+
 writeFileSync(join(out, 'favicon.svg'), icon(52))
 writeFileSync(join(out, 'symbol.svg'), svg('0 0 256 256', title + symbol(BLACK, ORANGE), ' role="img"'))
 writeFileSync(join(out, 'lockup-horizontal.svg'), svg(WORDMARK_VIEWBOX, title + symbol(BLACK, ORANGE) + letters(BLACK), ' role="img"'))
 writeFileSync(join(out, 'lockup-horizontal-dark.svg'), svg(WORDMARK_VIEWBOX, title + symbol(CREAM, GOLD) + letters(CREAM), ' role="img"'))
 
-const png = (size, radius, file) =>
-  sharp(Buffer.from(icon(radius, ` width="${size}" height="${size}"`))).png({ compressionLevel: 9, palette: true }).toFile(join(out, file))
+const raster = (size, radius) => sharp(Buffer.from(icon(radius, ` width="${size}" height="${size}"`))).png({ compressionLevel: 9, palette: true }).toBuffer()
+const png = async (size, radius, file) => writeFileSync(join(out, file), await raster(size, radius))
 await png(180, 0, 'apple-touch-icon.png')
 await png(32, 52, 'icon-32.png')
+// Na raiz: /icon.png é endereço antigo que continua valendo, e /favicon.ico é o que navegadores e leitores de feed pedem sozinhos.
+await png(500, 102, '../icon.png')
+writeFileSync(join(out, '..', 'favicon.ico'), ico(await Promise.all([16, 32, 48].map(async (size) => [size, await raster(size, 52)]))))
 console.log('ok', out)
