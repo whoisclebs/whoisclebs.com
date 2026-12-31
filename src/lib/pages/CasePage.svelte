@@ -140,11 +140,13 @@
 
   .case__head {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
   }
 
   .case__intro {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--space-5);
     align-content: start;
   }
@@ -154,7 +156,8 @@
   }
 
   .case__title {
-    font-size: var(--step-5);
+    /* Título de frase, com palavras longas ("microframework"): menor no celular, para caber em 320 px. */
+    font-size: clamp(2.2rem, 1.1rem + 5.4vw, 5.9rem);
     line-height: var(--leading-display);
     letter-spacing: -0.03em;
     max-width: 20ch;

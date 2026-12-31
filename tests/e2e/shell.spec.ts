@@ -28,7 +28,7 @@ const keyRoutes = [
   '/en/writing/github-actions-como-fazer-deploy/',
 ]
 
-const widths = [390, 768, 1440]
+const widths = [320, 390, 768, 1440]
 
 async function focusedInfo(page: Page) {
   return page.evaluate(() => {

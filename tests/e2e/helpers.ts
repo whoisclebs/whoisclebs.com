@@ -8,10 +8,12 @@ export async function preferTheme(page: Page, theme: 'light' | 'dark'): Promise<
 
 /** Violações critical/serious do axe na página como está agora (com o que estiver aberto). */
 export async function blockingViolations(page: Page): Promise<string[]> {
-  // Uma animação de entrada pela metade (diálogo surgindo) daria contraste falso.
-  await page.evaluate(async () => {
-    const entering = document.getAnimations().filter((a) => a.timeline === document.timeline && a.playState === 'running' && a.effect?.getComputedTiming().iterations === 1)
-    await Promise.allSettled(entering.map((a) => a.finished))
+  // Uma animação de entrada pela metade (diálogo surgindo) daria contraste falso: leva as finitas ao fim. Esperar
+  // por `finished` pode travar, porque sem quadro novo na tela o navegador não encerra a animação.
+  await page.evaluate(() => {
+    for (const animation of document.getAnimations()) {
+      if (animation.timeline === document.timeline && animation.effect?.getComputedTiming().iterations === 1) animation.finish()
+    }
   })
   const results = await new AxeBuilder({ page }).analyze()
   return results.violations

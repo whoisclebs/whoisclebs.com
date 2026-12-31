@@ -46,6 +46,22 @@ test('o botão Fechar e o clique fora também fecham o painel', async ({ page })
   await expect(dialog).toBeHidden()
 })
 
+test('? logo depois de fechar reabre o painel, sem esperar o evento `close`', async ({ page }) => {
+  await gotoWithEggs(page, '/sobre/')
+  await page.keyboard.press('?')
+  const dialog = page.getByRole('dialog', { name: 'Atalhos' })
+  await expect(dialog).toBeVisible()
+  // Na mesma tarefa: fecha e aperta `?` antes de o navegador avisar que fechou.
+  await page.evaluate(() => {
+    document.querySelector<HTMLDialogElement>('dialog[open]')?.close()
+    document.body.dispatchEvent(new KeyboardEvent('keydown', { key: '?', bubbles: true }))
+  })
+  await page.waitForTimeout(200)
+  await expect(dialog).toBeVisible()
+  await page.keyboard.press('?')
+  await expect(dialog).toBeHidden()
+})
+
 test('g + p navega para Projetos; g + a para o Blog (no idioma da página)', async ({ page }) => {
   await gotoWithEggs(page, '/')
   await page.keyboard.press('g')

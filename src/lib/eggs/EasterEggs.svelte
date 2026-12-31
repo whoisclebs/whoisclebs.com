@@ -40,7 +40,12 @@
       case 'help':
         event.preventDefault()
         // O evento `close` chega depois do fechamento: quem diz se o painel está aberto é o próprio <dialog>.
-        eggs.help = !dialog?.open
+        if (dialog?.open) dialog.close()
+        else {
+          eggs.help = true
+          // Reaberto antes do `close` anterior chegar, o estado não muda e o efeito não roda: abre aqui.
+          if (dialog && !dialog.open) dialog.showModal()
+        }
         break
       case 'close':
         eggs.help = false
@@ -84,7 +89,7 @@
   $effect(() => {
     const el = dialog
     if (!el) return
-    const onClose = () => (eggs.help = false)
+    const onClose = () => (eggs.help = el.open)
     // Clique fora do painel: o alvo é o próprio <dialog> (a área do ::backdrop).
     const onClick = (event: MouseEvent) => {
       if (event.target === el) el.close()
