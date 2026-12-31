@@ -71,8 +71,8 @@
   <div class="desk">
     <img
       class="office"
-      src="/art/oficina-768.webp"
-      srcset="/art/oficina-768.webp 768w, /art/oficina-1536.webp 1536w"
+      src="/art/oficina-768.avif"
+      srcset="/art/oficina-768.avif 768w, /art/oficina-1536.avif 1536w"
       sizes="(max-width: 760px) 92vw, (max-width: 1530px) 50vw, 770px"
       width="1536"
       height="1024"
