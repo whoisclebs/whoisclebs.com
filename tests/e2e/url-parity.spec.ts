@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
-import { expect, test, type APIResponse } from '@playwright/test'
+import { expect, type APIResponse } from '@playwright/test'
+import { test } from './test'
 
 /**
  * Paridade de URLs: toda URL do inventário do site antigo (tests/fixtures/url-inventory.json)

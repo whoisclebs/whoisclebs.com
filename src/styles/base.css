@@ -745,8 +745,7 @@
     line-height: 1.4;
   }
 
-  .entry__toc-title,
-  .entry__aside-title {
+  .entry__toc-title {
     font-family: var(--font-mono);
     font-size: var(--step--1);
     font-weight: 400;

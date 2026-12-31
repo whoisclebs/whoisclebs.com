@@ -8,7 +8,8 @@
  * Validado contra o schema oficial (`@jsonresume/schema`) nos testes e no portão do build.
  */
 import { getMessages } from '$lib/i18n'
-import { author, badges, contactEmail, socialLinks } from '$lib/content/library'
+import { contactEmail } from '$lib/content/identity'
+import { author, badges, socialLinks } from '$lib/content/library'
 import { projects } from '$lib/content/projects'
 import { absoluteUrl, pages } from '$lib/routing/paths'
 import { JOB_TITLE } from './structured-data'

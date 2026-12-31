@@ -4,7 +4,9 @@
  * páginas. Pessoas e agentes leem o mesmo texto canônico (spec §5.5); nada vem do D1.
  */
 import { getMessages, type Locale } from '$lib/i18n'
-import { author, badges, contactEmail, socialLinks } from '$lib/content/library'
+import { contactEmail } from '$lib/content/identity'
+import { legal } from '$lib/content/legal'
+import { author, badges, socialLinks } from '$lib/content/library'
 import { getPublishedNotes, type Note } from '$lib/content/notes'
 import { getPublishedPosts, getTranslation, type Post } from '$lib/content/posts'
 import { getProject, projects } from '$lib/content/projects'
@@ -91,8 +93,8 @@ export function llmsIndex(): string {
       .map((project) => item(project.name, absoluteUrl(projectPath(project.slug, 'pt-BR')), t.openSource.projects[project.slug as keyof typeof t.openSource.projects])),
     item(t['nav.books'], absoluteUrl(pages.books['pt-BR']), t.books.description),
     item(t['nav.hobbies'], absoluteUrl(pages.hobbies['pt-BR']), t.hobbies.seoDescription),
-    item(t.privacy.title, absoluteUrl(pages.privacy['pt-BR']), t.privacy.description),
-    item(t.terms.title, absoluteUrl(pages.terms['pt-BR']), t.terms.description),
+    item(legal['pt-BR'].privacy.title, absoluteUrl(pages.privacy['pt-BR']), legal['pt-BR'].privacy.description),
+    item(legal['pt-BR'].terms.title, absoluteUrl(pages.terms['pt-BR']), legal['pt-BR'].terms.description),
   ]
   return `${sections.join('\n')}\n`
 }

@@ -177,7 +177,7 @@
   const pad = (n: number) => String(n).padStart(5, '0')
 </script>
 
-<div class="console" role="group" aria-label="Pocket CLEBS">
+<div class="console on-dark" role="group" aria-label="Pocket CLEBS">
   <div class="screen">
     <p class="screen__top"><span>{labels.title}</span><span>{pad(game.score)}</span></p>
     <canvas

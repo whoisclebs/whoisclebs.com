@@ -1,10 +1,9 @@
 /**
- * Schemas Zod da camada de conteúdo. Autocontido (só importa `zod`) para ser reutilizado pelos scripts
+ * Schemas Zod da camada de conteúdo. Autocontido (só importa `zod` e o endereço do site) para ser reutilizado pelos scripts
  * de validação em Node (`scripts/validate-editorial.mjs`) sem bundler.
  */
 import { z } from 'zod'
-
-export const SITE_URL = 'https://whoisclebs.com'
+import { SITE_URL } from './identity.ts'
 
 export const localeSchema = z.enum(['pt-BR', 'en'])
 

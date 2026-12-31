@@ -39,7 +39,8 @@
         break
       case 'help':
         event.preventDefault()
-        eggs.help = !eggs.help
+        // O evento `close` chega depois do fechamento: quem diz se o painel está aberto é o próprio <dialog>.
+        eggs.help = !dialog?.open
         break
       case 'close':
         eggs.help = false

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { contactEmail } from '$lib/content/library'
+  import { contactEmail } from '$lib/content/identity'
   import { getMessages, locales, type Locale } from '$lib/i18n'
   import { magnet } from '$lib/motion'
   import { navItems } from '$lib/routing/nav'

@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './test'
 
 /**
  * Smoke local do fluxo completo no Worker real (`wrangler dev`, D1 local migrado do zero):

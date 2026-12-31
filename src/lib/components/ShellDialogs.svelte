@@ -4,7 +4,7 @@
 -->
 <script lang="ts">
   import { onNavigate } from '$app/navigation'
-  import { contactEmail, socialLinks } from '$lib/content/library'
+  import { contactEmail, mainProfiles } from '$lib/content/identity'
   import { getMessages, type Locale } from '$lib/i18n'
   import { lightDismiss, magnet } from '$lib/motion'
   import { navItems } from '$lib/routing/nav'
@@ -16,7 +16,6 @@
   let { locale, currentPath }: { locale: Locale; currentPath: string } = $props()
 
   const t = $derived(getMessages(locale))
-  const profiles = socialLinks.filter((link) => link.label === 'GitHub' || link.label === 'LinkedIn')
 
   let menu: HTMLDialogElement
   let contact: HTMLDialogElement
@@ -58,7 +57,7 @@
   <p>{t['dialog.contactText']}</p>
   <div class="contact__address"><a href="mailto:{contactEmail}">{contactEmail}</a><CopyButton value={contactEmail} {locale} /></div>
   <div class="contact__social">
-    {#each profiles as link (link.href)}
+    {#each mainProfiles as link (link.href)}
       <a href={link.href} rel="noopener noreferrer me"><Icon name={link.label === 'GitHub' ? 'github' : 'linkedin'} />{link.label}</a>
     {/each}
   </div>

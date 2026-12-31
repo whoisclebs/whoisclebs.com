@@ -10,7 +10,7 @@
   import TerminalDialog from '$lib/components/home/TerminalDialog.svelte'
   import Welcome from '$lib/components/home/Welcome.svelte'
   import { shell } from '$lib/components/shell.svelte'
-  import { contactEmail, socialLinks } from '$lib/content/library'
+  import { contactEmail, mainProfiles } from '$lib/content/identity'
   import { featuredProjects, homeSkill, skillsUrl } from '$lib/content/showcase'
   import { format, formatDate, getMessages } from '$lib/i18n'
   import { magnet } from '$lib/motion'
@@ -22,7 +22,6 @@
 
   const t = $derived(getMessages(data.locale))
   const copy = $derived(t.home)
-  const profiles = socialLinks.filter((link) => link.label === 'GitHub' || link.label === 'LinkedIn')
   /** Uma cena por projeto em destaque, na mesma ordem, e uma por texto recente. */
   const projectArt = ['investigacao', 'arcade', 'trilhos']
   const storyArt = ['leitura', 'trilhos', 'investigacao']
@@ -45,7 +44,7 @@
 
 {#snippet social()}
   <div class="profiles">
-    {#each profiles as link (link.href)}
+    {#each mainProfiles as link (link.href)}
       <a href={link.href} rel="noopener noreferrer me"><Icon name={link.label === 'GitHub' ? 'github' : 'linkedin'} />{link.label}</a>
     {/each}
   </div>

@@ -3,7 +3,9 @@
  * próprio (title, description, canonical com barra final, hreflang) — nenhuma herda o da home.
  */
 import { error } from '@sveltejs/kit'
-import { author, badges, boardGames, books, contactEmail, socialLinks } from '$lib/content/library'
+import { contactEmail } from '$lib/content/identity'
+import { legal } from '$lib/content/legal'
+import { author, badges, boardGames, books, socialLinks } from '$lib/content/library'
 import { legacyCommentTerm, projectsForEntry, shouldShowToc, writingForProject } from '$lib/content/editorial'
 import { getNote, getPublishedNotes, toNoteSummary } from '$lib/content/notes'
 import { getPost, getPublishedPosts, getTranslation, toSummary, type Post } from '$lib/content/posts'
@@ -486,8 +488,8 @@ export function hobbiesData(locale: Locale) {
 }
 
 export function legalData(key: 'privacy' | 'terms', locale: Locale) {
-  const copy = getMessages(locale)[key]
-  return { locale, kind: key, seo: staticSeo(key, locale, copy.title, copy.description, { jsonLd: webPageNode('WebPage', locale, pages[key][locale], copy.title) }) }
+  const copy = legal[locale][key]
+  return { locale, copy, seo: staticSeo(key, locale, copy.title, copy.description, { jsonLd: webPageNode('WebPage', locale, pages[key][locale], copy.title) }) }
 }
 
 export function articleEntries() {

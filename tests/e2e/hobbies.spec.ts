@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './test'
 
 /**
  * Hobbies: o d20 na mesa (ilha baixada perto da seção). Rola por clique e por teclado; o resultado aparece em

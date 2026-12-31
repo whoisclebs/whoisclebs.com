@@ -42,17 +42,6 @@ export function estimateReadingMinutes(markdown: string): number {
   return Math.max(1, Math.ceil(words / 200))
 }
 
-export function groupByYear<T extends { date: string }>(items: T[]): Array<{ year: string; items: T[] }> {
-  const groups: Array<{ year: string; items: T[] }> = []
-  for (const item of items) {
-    const year = item.date.slice(0, 4)
-    const last = groups.at(-1)
-    if (last && last.year === year) last.items.push(item)
-    else groups.push({ year, items: [item] })
-  }
-  return groups
-}
-
 /** Artigo "longo" o bastante para ganhar sumário: quatro seções ou mais. */
 export function shouldShowToc(toc: ReadonlyArray<unknown>): boolean {
   return toc.length >= 4

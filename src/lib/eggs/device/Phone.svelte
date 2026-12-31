@@ -61,7 +61,7 @@
     <div class="phone__frame" aria-hidden="true"></div>
     <div class="phone__bezel">
       <div class="phone__screen">
-        <div class="phone__lit" inert={!on}>
+        <div class="phone__lit on-dark" inert={!on}>
           {#if phase === 'on'}
             <AppDrawer bind:this={drawer} {apps} locale={catalog.locale} quiet={quiet.motion} />
           {/if}

@@ -1,5 +1,6 @@
 import { createRequire } from 'node:module'
-import { expect, test } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './test'
 import {
   canonicalIssue,
   dynamicEndpointFor,
@@ -73,9 +74,9 @@ for (const path of keyRoutes) {
       return []
     })
     if (path === '/' || path === '/en/') {
-      // O H1 da home é o nome curto; o nome declarado no JSON-LD aparece por extenso na apresentação.
+      // O H1 da home é o nome curto; o nome declarado no JSON-LD aparece por extenso no rodapé.
       const person = nodes.find((node) => node['@type'] === 'Person')
-      await expect(page.getByRole('main')).toContainText(String(person?.name))
+      await expect(page.getByRole('contentinfo')).toContainText(String(person?.name))
       expect(h1).toBe('Clebson Fonseca')
     } else {
       expect(titled.length).toBeGreaterThan(0)

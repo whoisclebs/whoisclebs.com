@@ -40,7 +40,7 @@ const surfaces = (name, vars) => ({
   [`${name}: painel`]: { ...vars, '--color-bg': 'var(--color-surface)' },
   [`${name}: faixa`]: { ...vars, '--color-bg': 'var(--color-band)' },
 })
-const themes = { ...surfaces('claro', light), ...surfaces('escuro', dark), 'escuro: bloco de código': { ...dark, '--color-bg': 'var(--color-code)' } }
+const themes = { ...surfaces('claro', light), ...surfaces('escuro', dark), 'escuro: bloco de código': { ...dark, '--color-bg': 'var(--p-black-deep)' } }
 
 function resolve(vars, name, seen = new Set()) {
   if (seen.has(name)) throw new Error(`Referência circular em ${name}`)
@@ -77,14 +77,12 @@ const pairs = [
   ['--color-link-hover', '--color-bg', TEXT, 'link hover'],
   ['--color-accent', '--color-bg', TEXT, 'destaque'],
   ['--color-hot', '--color-bg', TEXT, 'texto dos easter eggs'],
-  ['--color-on-accent', '--color-accent', TEXT, 'texto sobre o destaque'],
   ['--color-on-button', '--color-button', TEXT, 'botão principal e filtro ativo (amarelo)'],
   ['--color-bg', '--color-text', TEXT, 'botão Contato (invertido)'],
   ['--color-edge', '--color-bg', LARGE, 'contorno dos botões e do campo de busca'],
-  ['--color-status-live', '--color-bg', TEXT, 'rótulo de estado'],
   ['--color-focus', '--color-bg', LARGE, 'anel de foco'],
   ['--color-mark', '--color-bg', LARGE, 'símbolo (componente gráfico)'],
-  ['--color-print-ink', '--color-print', TEXT, 'legenda das fotos em papel'],
+  ['--p-print-ink', '--p-print', TEXT, 'legenda das fotos em papel'],
   ['--p-black', '--p-sky', TEXT, 'texto sobre a faixa azul'],
   ['--p-black', '--p-lime', TEXT, 'texto sobre cartão verde'],
   ['--p-black', '--p-peach', TEXT, 'texto sobre cartão pêssego'],

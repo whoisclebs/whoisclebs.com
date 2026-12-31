@@ -11,7 +11,6 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "snapshots": "node scripts/capture-snapshots.mjs",
     "validate:editorial": "node scripts/validate-editorial.mjs",
     "validate:locale": "node scripts/verify-locale-parity.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",

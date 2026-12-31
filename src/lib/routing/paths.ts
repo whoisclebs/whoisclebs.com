@@ -1,5 +1,5 @@
 import type { Locale } from '$lib/i18n'
-import { SITE_URL } from '$lib/content/schema'
+import { SITE_URL } from '$lib/content/identity'
 
 export { SITE_URL }
 

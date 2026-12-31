@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './test'
 
 /**
  * Sobre: duas fotos em papel, as linhas Agora/Escrevo sobre/Contato, o cartucho que abre o console de bolso com a
@@ -6,7 +7,7 @@ import { expect, test, type Page } from '@playwright/test'
  * /agentes/ saiu: nada aponta para ela.
  */
 
-/** Célula da cabeça da serpente, lida dos pixels do canvas (a cabeça é creme; o corpo, ciano; a comida, rosa). */
+/** Célula da cabeça da serpente, lida dos pixels do canvas (a cabeça é creme; o corpo, azul; a comida, rosa). */
 async function snakeHead(page: Page): Promise<{ x: number; y: number } | null> {
   return page.getByRole('group', { name: 'Pocket CLEBS' }).locator('canvas').evaluate((canvas: HTMLCanvasElement) => {
     const CELL = canvas.width / 20
@@ -14,7 +15,7 @@ async function snakeHead(page: Page): Promise<{ x: number; y: number } | null> {
     for (let y = 0; y < 16; y += 1) {
       for (let x = 0; x < 20; x += 1) {
         const [r = 0, g = 0, b = 0] = ctx.getImageData(x * CELL + CELL / 2, y * CELL + CELL / 2, 1, 1).data
-        if (r === 0xef && g === 0xe9 && b === 0xe0) return { x, y }
+        if (r === 0xff && g === 0xf9 && b === 0xed) return { x, y }
       }
     }
     return null

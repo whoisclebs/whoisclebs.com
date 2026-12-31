@@ -1,4 +1,5 @@
-import { expect, test } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './test'
 
 /**
  * Cada página prerenderizada tem o próprio <title>, description e canonical com barra final
@@ -9,7 +10,7 @@ const pages: Array<{ path: string; lang: 'pt-BR' | 'en'; title: RegExp; hreflang
   { path: '/projetos/', lang: 'pt-BR', title: /^Projetos – /, hreflangEn: '/en/projects/' },
   // Case (pt-BR) e ficha (en) não são tradução uma da outra: sem hreflang.
   { path: '/projetos/tuxedo/', lang: 'pt-BR', title: /^tuxedo: estudo de caso – / },
-  { path: '/escrita/', lang: 'pt-BR', title: /^Escrita – /, hreflangEn: '/en/writing/' },
+  { path: '/escrita/', lang: 'pt-BR', title: /^Blog – /, hreflangEn: '/en/writing/' },
   { path: '/escrita/github-actions-como-fazer-deploy/', lang: 'pt-BR', title: /^GitHub Actions/, hreflangEn: '/en/writing/github-actions-como-fazer-deploy/' },
   { path: '/notas/', lang: 'pt-BR', title: /^Notas – / },
   { path: '/notas/docker-healthcheck-para-servicos/', lang: 'pt-BR', title: /^Docker healthcheck/ },
@@ -52,7 +53,7 @@ test('página PT continua em português num navegador en-US (sem troca por navig
   await page.waitForLoadState('networkidle')
   await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR')
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Quem está por aqui')
-  await expect(page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Artigos' })).toBeVisible()
+  await expect(page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name: 'Blog' })).toBeVisible()
 })
 
 test('artigo renderiza código destacado no build e sem JS', async ({ browser }) => {

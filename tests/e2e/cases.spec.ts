@@ -1,5 +1,6 @@
-import { expect, test } from '@playwright/test'
-import { blockingViolations } from './helpers'
+import { expect } from '@playwright/test'
+import { test } from './test'
+import { blockingViolations, preferTheme } from './helpers'
 
 /**
  * estudos de caso: navegação home → case → código, seções com título próprio e links no texto,
@@ -13,16 +14,16 @@ function isAllowedSource(href: string) {
   return url.protocol === 'https:' && ['github.com', 'whoisclebs.com'].includes(url.hostname)
 }
 
-test('home → case tuxedo → código no GitHub', async ({ page }) => {
+test('home → projetos → case tuxedo → código no GitHub', async ({ page }) => {
   // O GitHub é substituído por uma resposta local: o teste prova a navegação, não depende da rede.
   await page.route('https://github.com/**', (route) => route.fulfill({ status: 200, contentType: 'text/html', body: '<title>GitHub (fixture)</title>' }))
   await page.goto('/')
-  // Na home os projetos ficam em "Ideias em construção"; o link de um projeto com case leva ao estudo.
-  const projects = page.getByRole('region', { name: 'Ideias em construção' })
-  await expect(projects.getByRole('heading', { level: 3, name: 'tuxedo' })).toBeVisible()
-  await expect(projects.getByRole('heading', { level: 3, name: 'golpher' })).toBeVisible()
-  await expect(projects.getByRole('link', { name: /^Conhecer projeto\s*:\s*golpher$/ })).toHaveAttribute('href', '/projetos/golpher/')
-  await projects.getByRole('link', { name: /^Conhecer projeto\s*:\s*tuxedo$/ }).click()
+  await page.getByRole('main').getByRole('link', { name: 'Todos os projetos' }).click()
+  await expect(page).toHaveURL(/\/projetos\/$/)
+  // Os projetos com página própria ficam em "Como funcionam por dentro"; o de um com case leva ao estudo.
+  const projects = page.getByRole('region', { name: 'Como funcionam por dentro' })
+  await expect(projects.getByRole('link', { name: 'golpher', exact: true })).toHaveAttribute('href', '/projetos/golpher/')
+  await projects.getByRole('link', { name: 'tuxedo', exact: true }).click()
 
   await expect(page).toHaveURL(/\/projetos\/tuxedo\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toContainText('tuxedo')
@@ -125,7 +126,7 @@ test.describe('axe-core nos cases', () => {
   for (const scheme of ['light', 'dark'] as const) {
     for (const path of ['/projetos/', ...CASES, '/en/projects/']) {
       test(`sem violações critical/serious em ${path} (${scheme})`, async ({ page }) => {
-        await page.emulateMedia({ colorScheme: scheme })
+        await preferTheme(page, scheme)
         await page.goto(path)
         expect(await blockingViolations(page)).toEqual([])
       })

@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './test'
 
 /**
  * Livros: a estante. Sem JS, cada livro real é um link comum; com JS, a lombada vira botão e abre o livro num

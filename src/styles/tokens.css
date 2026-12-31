@@ -53,7 +53,6 @@
     --color-page: var(--p-cream);
     --color-surface: var(--p-cream-raised);
     --color-band: var(--p-cream-tint);
-    --color-code: var(--p-black);
     --color-text: var(--p-black);
     --color-text-body: #353342;
     --color-text-soft: #4a4854;
@@ -65,11 +64,9 @@
     --color-link: var(--p-black);
     --color-link-hover: var(--p-brick);
     --color-accent: var(--p-brick);
-    --color-on-accent: var(--p-cream);
     --color-button: var(--p-gold);        /* o CTA principal: amarelo com contorno e sombra dura */
     --color-on-button: var(--p-black);
     --color-focus: var(--p-blue);
-    --color-status-live: var(--p-green);
     --color-mark: var(--p-black);
     --color-mark-dot: var(--p-orange);
     --color-dot: var(--p-orange);
@@ -77,8 +74,6 @@
     --color-hot: var(--p-brick);
     --color-edge: var(--p-black);         /* contorno e sombra dura dos objetos "impressos" */
     --shadow-hard: 2px 3px 0 var(--color-edge);
-    --color-print: var(--p-print);
-    --color-print-ink: var(--p-print-ink);
   }
 
   /* ---------- Semânticos de cor: tema escuro e ilhas escuras ---------- */
@@ -90,7 +85,6 @@
     --color-page: var(--p-black);
     --color-surface: var(--p-black-raised);
     --color-band: var(--p-black-tint);
-    --color-code: var(--p-black-deep);
     --color-text: var(--p-cream);
     --color-text-body: #eee8dd;
     --color-text-soft: #d6d0d6;
@@ -102,11 +96,9 @@
     --color-link: var(--p-cream);
     --color-link-hover: var(--p-gold);
     --color-accent: var(--p-gold);
-    --color-on-accent: var(--p-black);
     --color-button: var(--p-gold);
     --color-on-button: var(--p-black);
     --color-focus: var(--p-sky);
-    --color-status-live: var(--p-mint);
     --color-mark: var(--p-cream);
     --color-mark-dot: var(--p-gold);
     --color-dot: var(--p-orange);
@@ -150,7 +142,6 @@
     --measure-narrow: 44ch;
 
     /* ---------- Espaço ---------- */
-    --cell: 8px;
     --space-1: 4px;
     --space-2: 8px;
     --space-3: 12px;
@@ -160,12 +151,10 @@
     --space-7: 48px;
     --space-8: 64px;
     --space-9: 96px;
-    --space-10: 128px;
     --space-section: clamp(3.8rem, 6.2vw, 7.3rem);
     --header-h: 5.5rem;                /* altura do cabeçalho, com o fio */
     --page-max: 1330px;
     --page-gutter: 6.5vw;
-    --grid-columns: 4;                 /* < 640 px */
     --grid-gap: clamp(20px, 3vw, 48px);
 
     /* ---------- Forma ---------- */
@@ -180,7 +169,6 @@
 
     /* ---------- Movimento ---------- */
     --dur-press: 120ms;
-    --dur-tip: 140ms;
     --dur-ui: 200ms;
     --dur-scene: 320ms;
     --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -199,18 +187,6 @@
     :root {
       --header-h: 4.5rem;
       --page-gutter: 5.25vw;
-    }
-  }
-
-  @media (min-width: 640px) {
-    :root {
-      --grid-columns: 6;
-    }
-  }
-
-  @media (min-width: 960px) {
-    :root {
-      --grid-columns: 12;
     }
   }
 

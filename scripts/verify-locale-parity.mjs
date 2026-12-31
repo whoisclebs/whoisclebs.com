@@ -1,7 +1,7 @@
 /**
  * scripts/verify-locale-parity.mjs
  *
- * Paridade profunda de chaves entre `src/lib/i18n/pt-BR.ts` e `src/lib/i18n/en.ts` (inclui arrays:
+ * Paridade profunda de chaves entre `src/lib/i18n/pt-BR.ts` e `src/lib/i18n/en.ts`, e entre os idiomas de `src/lib/content/legal.ts` (inclui arrays:
  * mesmo tamanho e mesmas chaves em cada item). O TypeScript já exige `typeof ptBR` em en.ts; este
  * script dá a mensagem legível antes do build.
  *
@@ -9,6 +9,7 @@
  */
 import { ptBR } from '../src/lib/i18n/pt-BR.ts'
 import { en } from '../src/lib/i18n/en.ts'
+import { legal } from '../src/lib/content/legal.ts'
 
 function compare(a, b, path, errors) {
   if (Array.isArray(a) || Array.isArray(b)) {
@@ -37,7 +38,7 @@ function compare(a, b, path, errors) {
 }
 
 const errors = []
-const total = compare(ptBR, en, 'messages', errors)
+const total = compare(ptBR, en, 'messages', errors) + compare(legal['pt-BR'], legal.en, 'legal', errors)
 if (errors.length > 0) {
   console.error(`✗ Paridade de locale: ${errors.length} erro(s)\n  ${errors.join('\n  ')}`)
   process.exit(1)

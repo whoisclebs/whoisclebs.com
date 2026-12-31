@@ -1,6 +1,6 @@
 <script lang="ts">
   import { buildInfo } from '$lib/build-info'
-  import { contactEmail, socialLinks } from '$lib/content/library'
+  import { contactEmail, mainProfiles } from '$lib/content/identity'
   import { say } from '$lib/eggs/state.svelte'
   import { getMessages, type Locale } from '$lib/i18n'
   import { pagePath, pagePathOrDefault, type PageKey } from '$lib/routing/paths'
@@ -34,7 +34,6 @@
     { href: pagePathOrDefault('terms', locale), label: t['footer.terms'] },
   ])
   // Só os dois perfis principais; os outros estão na página de contato.
-  const profiles = socialLinks.filter((link) => link.label === 'GitHub' || link.label === 'LinkedIn')
 
   // Easter egg: cinco toques seguidos na marca do rodapé.
   let taps = 0
@@ -68,7 +67,7 @@
         </ul>
         <ul class="legal">
           {#each legal as item (item.href)}<li><a href={item.href}>{item.label}</a></li>{/each}
-          {#each profiles as link (link.href)}
+          {#each mainProfiles as link (link.href)}
             <li><a href={link.href} rel="noopener noreferrer me">{link.label}</a></li>
           {/each}
         </ul>

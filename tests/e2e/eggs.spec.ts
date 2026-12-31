@@ -1,9 +1,10 @@
-import { expect, test } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './test'
 import { gotoWithEggs } from './helpers'
 
 /**
  * Easter eggs globais (ilha `EasterEggs.svelte`, baixada depois do load): painel de atalhos (`?`), `g` + tecla,
- * código Konami (neon), palavras digitadas, cinco cliques na marca do rodapé e a troca da cena do hero. Tudo
+ * código Konami (neon), palavras digitadas, cinco cliques na marca do rodapé. Tudo
  * exige um gesto; digitar num campo de texto não dispara nada.
  */
 
@@ -45,7 +46,7 @@ test('o botão Fechar e o clique fora também fecham o painel', async ({ page })
   await expect(dialog).toBeHidden()
 })
 
-test('g + p navega para Projetos; g + a para Artigos (no idioma da página)', async ({ page }) => {
+test('g + p navega para Projetos; g + a para o Blog (no idioma da página)', async ({ page }) => {
   await gotoWithEggs(page, '/')
   await page.keyboard.press('g')
   await page.keyboard.press('p')
@@ -102,31 +103,6 @@ test('cinco cliques na marca do rodapé mostram o aviso', async ({ page }) => {
   await expect(page.getByText(/Cinco cliques/)).toHaveCount(0)
   await brand.click()
   await expect(page.getByText('Cinco cliques. Você é persistente. Eu também.')).toBeVisible()
-})
-
-test('digitar "cometa" troca a cena do hero, grava whoisclebs.hero e a escolha persiste ao recarregar', async ({ page }) => {
-  const comet: string[] = []
-  page.on('request', (request) => {
-    if (/\/media\/hero-comet-v1/.test(request.url())) comet.push(request.url())
-  })
-  await gotoWithEggs(page, '/')
-  const scene = page.locator('section.hero [data-scene]')
-  await expect(scene).toHaveAttribute('data-scene', 'rain')
-  await page.keyboard.type('cometa')
-  await expect(page.getByText('O cometa voltou.')).toBeVisible()
-  await expect(scene).toHaveAttribute('data-scene', 'comet')
-  expect(await page.evaluate(() => localStorage.getItem('whoisclebs.hero'))).toBe('comet')
-
-  await page.reload({ waitUntil: 'load' })
-  await expect(scene).toHaveAttribute('data-scene', 'comet')
-  await expect(scene).toHaveAttribute('data-shown', 'true', { timeout: 10_000 })
-  expect(comet.length).toBeGreaterThan(0)
-
-  // "chuva" volta ao padrão e apaga a chave (nada fica guardado sem necessidade).
-  await gotoWithEggs(page, '/')
-  await page.keyboard.type('chuva')
-  await expect(scene).toHaveAttribute('data-scene', 'rain')
-  expect(await page.evaluate(() => localStorage.getItem('whoisclebs.hero'))).toBeNull()
 })
 
 test('nada é guardado no navegador sem um gesto', async ({ page }) => {

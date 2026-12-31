@@ -3,9 +3,8 @@
  *
  * Mede os chunks das ilhas carregadas por import dinâmico no build do cliente e falha acima do budget (gzip).
  * Cada ilha é achada por um texto que só existe no chunk dela:
- * - ciclo do farol na 404 (codec do WebM): 4 KiB;
  * - easter eggs globais: teclado, neon, atalhos, aviso (estilo da arte no console): 4 KiB;
- * - notebook e celular da home, com terminal, boot e gaveta de apps (nome do vídeo de boot): 16 KiB;
+ * - notebook e celular da página Hobbies, com terminal, boot e gaveta de apps (nome do vídeo de boot): 16 KiB;
  * - console de bolso com a serpente, no Sobre (modelo do aparelho): 4 KiB;
  * - d20 da página Hobbies (o sorteio): 4 KiB;
  * - estante da página Livros (o dialog do livro aberto): 7 KiB.
@@ -19,9 +18,8 @@ import { gzipSync } from 'node:zlib'
 
 const KIB = 1024
 const islands = [
-  { name: 'Ilha do ciclo do farol (404)', marker: 'av01.0.05M.08', budget: 4 * KIB },
   { name: 'Ilha dos easter eggs globais', marker: 'font-family:monospace', budget: 4 * KIB },
-  { name: 'Ilha do notebook e do celular (home)', marker: 'boot-v1', budget: 16 * KIB },
+  { name: 'Ilha do notebook e do celular (Hobbies)', marker: 'boot-v1', budget: 16 * KIB },
   { name: 'Ilha do console de bolso (Sobre)', marker: 'PC-01', budget: 4 * KIB },
   { name: 'Ilha do d20 (Hobbies)', marker: 'getRandomValues', budget: 4 * KIB },
   { name: 'Ilha da estante (Livros)', marker: 'aria-haspopup', budget: 7 * KIB },
