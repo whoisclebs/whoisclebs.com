@@ -3,8 +3,10 @@
  * próprio (title, description, canonical com barra final, hreflang) — nenhuma herda o da home.
  */
 import { error } from '@sveltejs/kit'
-import { author, badges, boardGames, books, contactEmail, socialLinks } from '$lib/content/library'
-import { groupByYear, legacyCommentTerm, projectsForEntry, shouldShowToc, writingForProject } from '$lib/content/editorial'
+import { contactEmail } from '$lib/content/identity'
+import { legal } from '$lib/content/legal'
+import { author, badges, boardGames, books, socialLinks } from '$lib/content/library'
+import { legacyCommentTerm, projectsForEntry, shouldShowToc, writingForProject } from '$lib/content/editorial'
 import { getNote, getPublishedNotes, toNoteSummary } from '$lib/content/notes'
 import { getPost, getPublishedPosts, getTranslation, toSummary, type Post } from '$lib/content/posts'
 import { getProject, projects } from '$lib/content/projects'
@@ -91,14 +93,12 @@ export function homeData(locale: Locale) {
   return {
     locale,
     seo,
-    // Seis: o destaque e cinco linhas, como no design; o filtro por assunto trabalha só sobre estes.
-    recent: recentWriting(locale, 6),
-    projects: projectCards(locale),
+    recent: recentWriting(locale, 3),
     terminal: terminalCatalog(locale),
   }
 }
 
-/** Dados que o terminal da home lista (`ls`, `cat`, `open`): tudo já publicado em alguma página do site. */
+/** Dados que o terminal (diálogo da home e aparelhos da página Hobbies) lista (`ls`, `cat`, `open`): tudo já publicado em alguma página do site. */
 export function terminalCatalog(locale: Locale): TerminalCatalog {
   const t = getMessages(locale)
   const pageLabels: [PageKey, string][] = [
@@ -274,17 +274,15 @@ export async function projectData(slug: string, locale: Locale) {
 }
 
 function writingIndex(locale: Locale, posts: Post[]) {
-  return groupByYear(
-    posts.map((post) => ({
-      slug: post.slug,
-      title: post.title,
-      excerpt: post.excerpt,
-      href: post.path,
-      date: post.date,
-      topic: { ...post.topic, href: topicPath(post.topic.slug, locale) },
-      readingMinutes: post.readingMinutes,
-    })),
-  )
+  return posts.map((post) => ({
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.excerpt,
+    href: post.path,
+    date: post.date,
+    topic: { ...post.topic, href: topicPath(post.topic.slug, locale) },
+    readingMinutes: post.readingMinutes,
+  }))
 }
 
 export function writingData(locale: Locale) {
@@ -298,7 +296,7 @@ export function writingData(locale: Locale) {
     lead: t['blog.description'],
     topics: topicsFor(locale),
     currentTopic: undefined as string | undefined,
-    years: writingIndex(locale, getPublishedPosts(locale)),
+    items: writingIndex(locale, getPublishedPosts(locale)),
   }
 }
 
@@ -328,7 +326,7 @@ export function topicData(slug: string, locale: Locale) {
     lead: format(t.writing.topicDescription, { topic: topic.label }),
     topics: topicsFor(locale),
     currentTopic: slug as string | undefined,
-    years: writingIndex(
+    items: writingIndex(
       locale,
       getPublishedPosts(locale).filter((post) => post.topic.slug === slug),
     ),
@@ -388,7 +386,7 @@ export function notesData() {
     seo: staticSeo('notes', 'pt-BR', t.notes.title, t['til.seoDescription'], {
       jsonLd: webPageNode('CollectionPage', 'pt-BR', pages.notes['pt-BR'], t.notes.title),
     }),
-    years: groupByYear(getPublishedNotes().map((note) => ({ ...toNoteSummary(note), href: notePath(note.slug) }))),
+    items: getPublishedNotes().map((note) => ({ ...toNoteSummary(note), kind: 'note' as const, href: notePath(note.slug) })),
   }
 }
 
@@ -484,13 +482,14 @@ export function hobbiesData(locale: Locale) {
   return {
     locale,
     boardGames,
+    terminal: terminalCatalog(locale),
     seo: staticSeo('hobbies', locale, 'Hobbies', t.hobbies.seoDescription, { jsonLd: webPageNode('WebPage', locale, pages.hobbies[locale], t.hobbies.title) }),
   }
 }
 
 export function legalData(key: 'privacy' | 'terms', locale: Locale) {
-  const copy = getMessages(locale)[key]
-  return { locale, kind: key, seo: staticSeo(key, locale, copy.title, copy.description, { jsonLd: webPageNode('WebPage', locale, pages[key][locale], copy.title) }) }
+  const copy = legal[locale][key]
+  return { locale, copy, seo: staticSeo(key, locale, copy.title, copy.description, { jsonLd: webPageNode('WebPage', locale, pages[key][locale], copy.title) }) }
 }
 
 export function articleEntries() {

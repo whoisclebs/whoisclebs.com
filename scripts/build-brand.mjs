@@ -1,96 +1,38 @@
 /**
  * scripts/build-brand.mjs
- * Gera os SVGs do símbolo WHOISCLEBS (bloco de terminal com C em espaço negativo + cursor sublinhado) e da assinatura horizontal com letreiro em células. Uso: node scripts/build-brand.mjs
- * O path vem de src/lib/brand/symbol.ts (fonte única, também usada no header do site).
- * Saída: static/brand/*.svg.
+ * Gera os arquivos da marca (`static/brand/`) a partir de src/lib/brand/symbol.ts: favicon, ícones PNG, símbolo e
+ * assinatura horizontal para fundo claro e escuro. Uso: node scripts/build-brand.mjs   (Node ≥ 22.18)
  */
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SYMBOL_PATH } from '../src/lib/brand/symbol.ts'
+import sharp from 'sharp'
+import { ICON_DOT, ICON_PATH, LETTERS, LETTERS_TRANSFORM, SYMBOL_DOT, SYMBOL_PATH, SYMBOL_TRANSFORM, WORDMARK_VIEWBOX } from '../src/lib/brand/symbol.ts'
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..')
-const out = join(root, 'static', 'brand')
+const out = join(dirname(fileURLToPath(import.meta.url)), '..', 'static', 'brand')
 mkdirSync(out, { recursive: true })
 
-const INK = '#16181d'
-const PAPER = '#eeeae1'
+const BLACK = '#191824'
+const CREAM = '#fff9ed'
+const GOLD = '#ffd447'
+const ORANGE = '#ef502c'
 
-// Grade 16×16: moldura de 2, C de traço 3 escavado, cursor sublinhado 4×2 na base.
+const svg = (viewBox, body, extra = '') => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"${extra}>${body}</svg>\n`
+const title = '<title>whoisclebs</title>'
+const symbol = (ink, dot) => `<g transform="${SYMBOL_TRANSFORM}"><path fill="${ink}" fill-rule="evenodd" d="${SYMBOL_PATH}"/><path fill="${dot}" d="${SYMBOL_DOT}"/></g>`
+const letters = (ink) =>
+  `<g transform="${LETTERS_TRANSFORM}" fill="${ink}" fill-rule="evenodd">${LETTERS.map(([x, d]) => `<path transform="translate(${x})" d="${d}"/>`).join('')}</g>`
+/** Quadrado amarelo do favicon; `radius` 0 para o iOS, que arredonda sozinho. */
+const icon = (radius, extra = '') =>
+  svg('0 0 256 256', `<rect width="256" height="256" rx="${radius}" fill="${GOLD}"/><g fill="${BLACK}" transform="translate(14.08 14.08) scale(.89) rotate(4 128 128)"><path fill-rule="evenodd" d="${ICON_PATH}"/><path d="${ICON_DOT}"/></g>`, extra)
 
-// Letreiro em células 5 linhas de altura (mesma lógica do símbolo: quadrado, sem curva).
-const GLYPHS = {
-  W: ['#...#', '#...#', '#.#.#', '#.#.#', '#####'],
-  H: ['#..#', '#..#', '####', '#..#', '#..#'],
-  O: ['####', '#..#', '#..#', '#..#', '####'],
-  I: ['#', '#', '#', '#', '#'],
-  S: ['####', '#...', '####', '...#', '####'],
-  C: ['####', '#...', '#...', '#...', '####'],
-  L: ['#...', '#...', '#...', '#...', '####'],
-  E: ['####', '#...', '###.', '#...', '####'],
-  B: ['###.', '#..#', '###.', '#..#', '###.'],
-}
+writeFileSync(join(out, 'favicon.svg'), icon(52))
+writeFileSync(join(out, 'symbol.svg'), svg('0 0 256 256', title + symbol(BLACK, ORANGE), ' role="img"'))
+writeFileSync(join(out, 'lockup-horizontal.svg'), svg(WORDMARK_VIEWBOX, title + symbol(BLACK, ORANGE) + letters(BLACK), ' role="img"'))
+writeFileSync(join(out, 'lockup-horizontal-dark.svg'), svg(WORDMARK_VIEWBOX, title + symbol(CREAM, GOLD) + letters(CREAM), ' role="img"'))
 
-/** Converte linhas de células em um único path (retângulos por sequência horizontal). */
-function cellsPath(rows, ox = 0, oy = 0, size = 1) {
-  let d = ''
-  rows.forEach((row, y) => {
-    let x = 0
-    while (x < row.length) {
-      if (row[x] !== '#') { x++; continue }
-      let end = x
-      while (row[end] === '#') end++
-      d += `M${+(ox + x * size).toFixed(3)} ${+(oy + y * size).toFixed(3)}h${+((end - x) * size).toFixed(3)}v${size}h${-((end - x) * size)}Z`
-      x = end
-    }
-  })
-  return d
-}
-
-function wordmark(text, ox, oy, size) {
-  let x = ox
-  let d = ''
-  for (const ch of text) {
-    const g = GLYPHS[ch]
-    d += cellsPath(g, x, oy, size)
-    x += (g[0].length + 1) * size
-  }
-  return { d, width: x - size - ox }
-}
-
-const svg = (viewBox, body, extra = '') =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"${extra}>${body}</svg>\n`
-
-const title = '<title>WHOISCLEBS</title>'
-
-// 1. Símbolo quadrado (currentColor: herda a cor do texto quando embutido inline).
-writeFileSync(join(out, 'symbol.svg'), svg('0 0 16 16', `${title}<path fill="currentColor" fill-rule="evenodd" d="${SYMBOL_PATH}"/>`, ' role="img"'))
-// 2. Símbolo em tinta fixa (para <img>, onde currentColor não se aplica).
-writeFileSync(join(out, 'symbol-ink.svg'), svg('0 0 16 16', `${title}<path fill="${INK}" fill-rule="evenodd" d="${SYMBOL_PATH}"/>`, ' role="img"'))
-// 3. Favicon: tinta no claro, papel no escuro.
-writeFileSync(
-  join(out, 'favicon.svg'),
-  svg(
-    '0 0 16 16',
-    `<style>path{fill:${INK}}@media (prefers-color-scheme:dark){path{fill:${PAPER}}}</style><path fill-rule="evenodd" d="${SYMBOL_PATH}"/>`,
-  ),
-)
-// 4. Assinatura horizontal: símbolo (16) + letreiro com células de 2 (10 de altura), centrado. Uso mínimo: 24 px de altura.
-const cell = 2
-const gap = 8
-const wm = wordmark('WHOISCLEBS', 16 + gap, (16 - 5 * cell) / 2, cell)
-const width = +(16 + gap + wm.width).toFixed(3)
-writeFileSync(
-  join(out, 'lockup-horizontal.svg'),
-  svg(`0 0 ${width} 16`, `${title}<g fill="currentColor"><path fill-rule="evenodd" d="${SYMBOL_PATH}"/><path d="${wm.d}"/></g>`, ' role="img"'),
-)
-console.log('ok', out, 'lockup width', width)
-
-// 5. PNGs para plataformas que não aceitam SVG: apple-touch-icon (180, papel com margem) e 32 px.
-const { default: sharp } = await import('sharp')
-const tile = (size, pad) =>
-  Buffer.from(
-    svg(`0 0 ${16 + pad * 2} ${16 + pad * 2}`, `<rect width="100%" height="100%" fill="#f5f2ea"/><path transform="translate(${pad} ${pad})" fill="${INK}" fill-rule="evenodd" d="${SYMBOL_PATH}"/>`, ` width="${size}" height="${size}"`),
-  )
-await sharp(tile(180, 4)).png({ compressionLevel: 9, palette: true }).toFile(join(out, 'apple-touch-icon.png'))
-await sharp(Buffer.from(svg('0 0 16 16', `<path fill="${INK}" fill-rule="evenodd" d="${SYMBOL_PATH}"/>`, ' width="32" height="32"'))).png({ compressionLevel: 9, palette: true }).toFile(join(out, 'icon-32.png'))
+const png = (size, radius, file) =>
+  sharp(Buffer.from(icon(radius, ` width="${size}" height="${size}"`))).png({ compressionLevel: 9, palette: true }).toFile(join(out, file))
+await png(180, 0, 'apple-touch-icon.png')
+await png(32, 52, 'icon-32.png')
+console.log('ok', out)

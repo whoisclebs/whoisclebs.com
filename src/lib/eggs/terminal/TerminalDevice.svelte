@@ -1,8 +1,8 @@
 <!--
-  Ilha da seção Terminal da home: escolhe o aparelho pela largura do contêiner e renderiza só um.
+  Ilha da bancada (página Hobbies): escolhe o aparelho pela largura do contêiner e renderiza só um.
   Acima de 720 px, o notebook com o terminal (`../device/Laptop.svelte`); até 720 px, o celular com a gaveta de
   aplicativos (`../device/Phone.svelte`). Contrato: `{ catalog }` (`TerminalCatalog`, vem de `data.terminal`
-  na home), carregado por import dinâmico. A altura de cada aparelho é a mesma que `HomeTerminal.svelte`
+  na página), carregado por import dinâmico. A altura de cada aparelho é a mesma que `DeviceSection.svelte`
   reserva (mesmas fórmulas em `cqi`), então a chegada da ilha não empurra nada.
 -->
 <script lang="ts">
@@ -12,7 +12,7 @@
 
   let { catalog }: { catalog: TerminalCatalog } = $props()
 
-  /** Corte entre os aparelhos, casado com a container query de `HomeTerminal.svelte`. */
+  /** Corte entre os aparelhos, casado com a container query de `DeviceSection.svelte`. */
   const WIDE_PX = 720
 
   let width = $state(0)

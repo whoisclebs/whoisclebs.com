@@ -39,7 +39,7 @@ const catalog: TerminalCatalog = {
 
 const labels = {
   boot: { articles: 'artigos', notes: 'notas', projects: 'projetos', pages: 'páginas', build: 'build', noData: 'sem dado' },
-  apps: { rss: 'RSS', snake: 'Snake', dice: 'Dados', neon: 'Neon', scene: 'Cena' },
+  apps: { rss: 'RSS', snake: 'Snake', dice: 'Dados', neon: 'Neon', theme: 'Tema' },
 }
 
 const closed: Machine = { phase: 'closed', booted: false }
@@ -137,7 +137,7 @@ describe('gaveta de aplicativos', () => {
     expect(apps.find((app) => app.id === 'snake')).toMatchObject({ kind: 'link', href: '/sobre/' })
     expect(apps.find((app) => app.id === 'dice')).toMatchObject({ kind: 'link', href: '/hobbies/' })
     expect(apps.find((app) => app.id === 'neon')).toMatchObject({ kind: 'action', action: 'neon' })
-    expect(apps.find((app) => app.id === 'scene')).toMatchObject({ kind: 'action', action: 'scene' })
+    expect(apps.find((app) => app.id === 'theme')).toMatchObject({ kind: 'action', action: 'theme' })
   })
 
   it('não inventa app para página que não existe no idioma', () => {

@@ -105,7 +105,7 @@ export type Glyph =
   | 'snake'
   | 'dice'
   | 'neon'
-  | 'scene'
+  | 'theme'
 
 /** Fundo do ícone, sempre na paleta do site. */
 export type Tint = 'ink' | 'cyan' | 'cream' | 'pink' | 'green'
@@ -118,14 +118,14 @@ type AppBase = { id: string; label: string; glyph: Glyph; tint: Tint }
  */
 export type App =
   | (AppBase & { kind: 'link' | 'feed' | 'external'; href: string })
-  | (AppBase & { kind: 'action'; action: 'neon' | 'scene' })
+  | (AppBase & { kind: 'action'; action: 'neon' | 'theme' })
 
 export interface AppLabels {
   rss: string
   snake: string
   dice: string
   neon: string
-  scene: string
+  theme: string
 }
 
 const PAGE_APPS: { key: string; glyph: Glyph; tint: Tint }[] = [
@@ -165,6 +165,6 @@ export function drawerApps(catalog: TerminalCatalog, labels: AppLabels): App[] {
   const hobbies = page('hobbies')
   if (hobbies) apps.push({ id: 'dice', label: labels.dice, glyph: 'dice', tint: 'cream', kind: 'link', href: hobbies.href })
   apps.push({ id: 'neon', label: labels.neon, glyph: 'neon', tint: 'pink', kind: 'action', action: 'neon' })
-  apps.push({ id: 'scene', label: labels.scene, glyph: 'scene', tint: 'cyan', kind: 'action', action: 'scene' })
+  apps.push({ id: 'theme', label: labels.theme, glyph: 'theme', tint: 'cyan', kind: 'action', action: 'theme' })
   return apps
 }

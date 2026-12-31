@@ -1,5 +1,6 @@
 /** Dados editoriais pequenos (livros, jogos, badges, autor, perfis), validados por Zod ao carregar. */
 import { z } from 'zod'
+import { profiles } from './identity'
 import { authorSchema, badgeSchema, boardGameSchema, bookSchema, socialLinkSchema } from './schema'
 
 export const author = authorSchema.parse({
@@ -9,14 +10,7 @@ export const author = authorSchema.parse({
   bio: 'Engenheiro de software sênior: sistemas distribuídos, backend de alta performance e IA agêntica.',
 })
 
-export const contactEmail = 'hello@whoisclebs.com'
-
-export const socialLinks = z.array(socialLinkSchema).parse([
-  { label: 'GitHub', href: 'https://github.com/whoisclebs' },
-  { label: 'LinkedIn', href: 'https://linkedin.com/in/whoisclebs' },
-  { label: 'Substack', href: 'https://whoisclebs.substack.com' },
-  { label: 'YouTube', href: 'https://www.youtube.com/@whoisclebs' },
-])
+export const socialLinks = z.array(socialLinkSchema).parse(profiles)
 
 // Estante da página Livros. `spine` é a cor da lombada tirada da capa; `note`, `noteEn`, `year` e
 // `pages` são opcionais (ver `bookSchema`) e aparecem no livro aberto quando preenchidos.

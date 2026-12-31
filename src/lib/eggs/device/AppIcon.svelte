@@ -34,7 +34,7 @@
       ],
     },
     neon: { d: 'M13.5 3.5 6.5 13h5l-1 7.5 7-9.5h-5z' },
-    scene: { d: 'M7.5 14.5a3.8 3.8 0 1 1 1-7.4 5 5 0 0 1 9.4 1.6 2.9 2.9 0 0 1-.4 5.8zM8.5 17.5l-1 2.5M12.5 17.5l-1 2.5M16.5 17.5l-1 2.5' },
+    theme: { d: 'M20.8 14a9.2 9.2 0 0 1-11-11 9.3 9.3 0 1 0 11 11Z' },
   }
 
   const shape = $derived(GLYPHS[glyph])
@@ -85,12 +85,12 @@
 
   .icon--cyan {
     background: linear-gradient(160deg, #8ae6f2, #2f9fb4);
-    color: var(--p-ink-deep);
+    color: var(--p-black);
   }
 
   .icon--cream {
     background: linear-gradient(160deg, #f6f1e8, #c9c1b3);
-    color: var(--p-ink);
+    color: var(--p-black);
   }
 
   .icon--pink {
@@ -100,6 +100,6 @@
 
   .icon--green {
     background: linear-gradient(160deg, #9ae8bb, #3b9364);
-    color: var(--p-ink-deep);
+    color: var(--p-black);
   }
 </style>

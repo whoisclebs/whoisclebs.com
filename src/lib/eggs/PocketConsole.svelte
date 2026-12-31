@@ -33,15 +33,15 @@
   /** Chave citada na política de privacidade: mudar aqui exige mudar lá. */
   const HI_KEY = 'whoisclebs.snake.hi'
 
-  // Cores do canvas: os tokens do site (--color-band, --p-cyan, --p-pink, --p-cream), fixos porque o desenho não
+  // Cores do canvas: os tokens do site (--color-band, --p-sky, --p-pink, --p-cream), fixos porque o desenho não
   // muda com tema. O canvas não lê custom properties.
-  const BG = '#0b0c10'
-  const CHECKER = 'rgb(95 211 230 / 0.06)'
+  const BG = '#100f18'
+  const CHECKER = 'rgb(156 189 247 / 0.06)'
   const FOOD = '#ed1aa0'
-  const HEAD = '#efe9e0'
-  const BODY = '#5fd3e6'
-  const OVERLAY = 'rgb(11 12 16 / 0.78)'
-  const FAINT = '#8e8a82'
+  const HEAD = '#fff9ed'
+  const BODY = '#9cbdf7'
+  const OVERLAY = 'rgb(25 24 36 / 0.78)'
+  const FAINT = '#c7c1cf'
 
   let game = $state<SnakeState>(reset(Math.random))
   let hi = $state(0)
@@ -177,7 +177,7 @@
   const pad = (n: number) => String(n).padStart(5, '0')
 </script>
 
-<div class="console" role="group" aria-label="Pocket CLEBS">
+<div class="console on-dark" role="group" aria-label="Pocket CLEBS">
   <div class="screen">
     <p class="screen__top"><span>{labels.title}</span><span>{pad(game.score)}</span></p>
     <canvas
@@ -282,7 +282,7 @@
     height: auto;
     aspect-ratio: 240 / 192;
     margin-inline: auto;
-    border: 1px solid rgb(95 211 230 / 0.25);
+    border: 1px solid rgb(156 189 247 / 0.25);
     image-rendering: pixelated;
     background: var(--color-band);
   }
@@ -352,7 +352,7 @@
     font-family: var(--font-text);
     font-size: 14px;
     font-weight: 600;
-    color: var(--p-ink);
+    color: var(--p-black);
     cursor: pointer;
     touch-action: manipulation;
   }

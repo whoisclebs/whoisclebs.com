@@ -1,10 +1,9 @@
 <script lang="ts">
-  import { getMessages } from '$lib/i18n'
   import type { legalData } from '$lib/server/pages'
 
   let { data }: { data: ReturnType<typeof legalData> } = $props()
 
-  const copy = $derived(getMessages(data.locale)[data.kind])
+  const copy = $derived(data.copy)
 </script>
 
 <header class="page-header">

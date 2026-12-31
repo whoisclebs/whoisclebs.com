@@ -1,8 +1,9 @@
-import { expect, test } from '@playwright/test'
-import { blockingViolations } from './helpers'
+import { expect } from '@playwright/test'
+import { test } from './test'
+import { blockingViolations, preferTheme } from './helpers'
 
 /**
- * Rodapé em duas linhas (Grafite Editorial): em cima, as páginas que não cabem no cabeçalho (Notas, Livros,
+ * Rodapé em duas linhas (edição ilustrada): em cima, as páginas que não cabem no cabeçalho (Notas, Livros,
  * Hobbies, Contato, RSS, currículo); embaixo, a marca, o jurídico e os perfis. Presente em todas as páginas,
  * inclusive a 404. Também: `/contato/` e os textos legais. Nenhuma página chama `/api/activity`.
  */
@@ -110,7 +111,7 @@ test('teclado: os controles do rodapé seguem a ordem visual e têm foco visíve
       return { id: el.getAttribute('href') ?? el.textContent?.trim() ?? '', outline: style.outlineStyle, width: style.outlineWidth, visible: rect.width > 0 && rect.bottom > 0 && rect.top < innerHeight }
     })
     expect(info.outline, info.id).toBe('solid')
-    expect(info.width, info.id).toBe('2px')
+    expect(info.width, info.id).toBe('3px')
     expect(info.visible, info.id).toBe(true)
     seen.push(info.id)
     await page.keyboard.press('Tab')
@@ -118,19 +119,19 @@ test('teclado: os controles do rodapé seguem a ordem visual e têm foco visíve
   expect(seen).toEqual(expected)
 })
 
-test('Política de Privacidade cita as duas chaves de localStorage; Termos sem formulário (PT e EN)', async ({ page }) => {
+test('Política de Privacidade cita as chaves de localStorage; Termos sem formulário (PT e EN)', async ({ page }) => {
   await page.goto('/privacy-policy/')
   const pt = page.getByRole('main')
   await expect(pt).toContainText('Cloudflare Workers')
   await expect(pt).toContainText('whoisclebs.snake.hi')
-  await expect(pt).toContainText('whoisclebs.hero')
+  await expect(pt).toContainText('whoisclebs.theme')
   await expect(pt).toContainText('Carregar comentários')
   await expect(pt).not.toContainText('GitHub Pages')
   await page.goto('/en/privacy-policy/')
   const en = page.getByRole('main')
   await expect(en).toContainText('Cloudflare Workers')
   await expect(en).toContainText('whoisclebs.snake.hi')
-  await expect(en).toContainText('whoisclebs.hero')
+  await expect(en).toContainText('whoisclebs.theme')
   await expect(en).toContainText('Load comments')
   await page.goto('/terms-of-use/')
   await expect(page.getByRole('main')).toContainText('Este site não tem formulário de contato próprio.')
@@ -151,7 +152,7 @@ const axeRoutes = ['/', '/contato/', '/privacy-policy/', '/en/privacy-policy/', 
 for (const scheme of ['light', 'dark'] as const) {
   test(`axe sem critical/serious com o rodapé à vista (${scheme})`, async ({ page }) => {
     test.setTimeout(60_000)
-    await page.emulateMedia({ colorScheme: scheme })
+    await preferTheme(page, scheme)
     for (const path of axeRoutes) {
       await page.goto(path)
       await page.getByRole('contentinfo').scrollIntoViewIfNeeded()

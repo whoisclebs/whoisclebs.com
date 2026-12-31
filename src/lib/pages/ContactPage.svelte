@@ -65,7 +65,10 @@
     font-family: var(--font-display);
     font-size: var(--step-4);
     line-height: var(--leading-heading);
-    letter-spacing: -0.02em;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    color: var(--color-text);
+    text-decoration-color: var(--color-underline);
     overflow-wrap: anywhere;
   }
 

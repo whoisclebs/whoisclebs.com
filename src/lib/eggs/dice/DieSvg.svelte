@@ -45,38 +45,35 @@
 </svg>
 
 <style>
-  /*
-   * Plástico grafite: o tom de cada face vai do escuro da carcaça (sombra) a um cinza de tecla levemente aquecido
-   * pelo creme (luz). Cores de objeto, fora da paleta da interface, como o console de bolso.
-   */
+  /* Resina amarela com tinta preta e aresta marcada, como as ilustrações. Cores de objeto, iguais nos dois temas. */
   .die {
-    --die-dark: var(--p-shell-dark);
-    --die-lit: color-mix(in oklab, var(--p-shell-key) 84%, var(--p-cream));
+    --die-dark: color-mix(in oklab, var(--p-gold) 62%, var(--p-orange));
+    --die-lit: color-mix(in oklab, var(--p-gold) 86%, var(--p-cream));
     display: block;
     overflow: visible;
   }
 
   .face {
     fill: color-mix(in oklab, var(--die-lit) var(--l), var(--die-dark));
-    stroke: color-mix(in oklab, var(--die-lit) var(--l), var(--p-cream) 10%);
-    stroke-width: 1;
+    stroke: var(--p-black);
+    stroke-width: 2;
     stroke-linejoin: round;
   }
 
   .num {
-    fill: var(--color-text);
+    fill: var(--p-black);
     font-family: var(--font-mono);
-    font-weight: 600;
+    font-weight: 700;
     text-anchor: middle;
     dominant-baseline: central;
   }
 
   .num--crit {
-    fill: var(--p-cyan);
+    fill: var(--p-brick);
   }
 
   .num--fumble {
-    fill: var(--p-pink);
+    fill: #a8106f;
   }
 
   /* 6 e 9 sublinhados, como nos dados de verdade, para não confundir de cabeça para baixo. */

@@ -3,8 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#141518" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fff9ed" />
+    <!-- Tema salvo aplicado antes da primeira pintura, para não piscar. O resto é src/lib/theme.svelte.ts. -->
+    <script>
+      try {
+        if (localStorage.getItem('whoisclebs.theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+          document.querySelector('meta[name="theme-color"]').content = '#191824'
+        }
+      } catch {}
+    </script>
     <link rel="icon" href="%sveltekit.assets%/brand/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="%sveltekit.assets%/brand/icon-32.png" sizes="32x32" type="image/png" />
     <link rel="apple-touch-icon" href="%sveltekit.assets%/brand/apple-touch-icon.png" />

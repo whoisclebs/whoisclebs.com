@@ -8,7 +8,7 @@ function radiusFactor(width: string): number {
 }
 
 const PINK = '237 26 160'
-const CYAN = '95 211 230'
+const CYAN = '156 189 247'
 
 /** Alfa do véu de cor chapada (`linear-gradient(rgb(c / a), rgb(c / a))`) no fundo de uma faceta. */
 function wash(tone: string | undefined, rgb: string): number {
@@ -53,7 +53,7 @@ describe('arestas da tampa', () => {
     expect(edges.filter((edge) => edge.side).map((edge) => edge.angle)).toEqual([0, 90, 180, 270])
   })
 
-  it('a aresta de cima (a da frente com a tampa fechada) acende em ciano à direita', () => {
-    expect(edges.find((edge) => edge.side && edge.angle === 0)?.tone).toContain('95 211 230')
+  it('a aresta de cima (a da frente com a tampa fechada) acende em azul à direita', () => {
+    expect(edges.find((edge) => edge.side && edge.angle === 0)?.tone).toContain('156 189 247')
   })
 })

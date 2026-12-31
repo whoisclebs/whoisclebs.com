@@ -1,5 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test, type APIRequestContext, type Page } from '@playwright/test'
+import { expect, type APIRequestContext, type Page } from '@playwright/test'
+import { test } from './test'
+import { preferTheme } from './helpers'
 
 /**
  * Escrita/Notas, RSS, metadados, coluna de leitura e comentários. A ordem das seções da home está em `home.spec.ts`.
@@ -120,13 +122,13 @@ test.describe('Escrita', () => {
     const context = await browser.newContext({ javaScriptEnabled: false })
     const page = await context.newPage()
     await page.goto('/escrita/')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Escrita')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Blog')
     const topics = page.getByRole('navigation', { name: 'Assuntos' })
     await expect(topics.getByRole('link', { name: /Todos/ })).toHaveAttribute('aria-current', 'page')
     const total = await page.locator('.writing-list > li').count()
     await topics.getByRole('link', { name: /Hackathon/ }).click()
     await expect(page).toHaveURL(/\/escrita\/assunto\/hackathon\/$/)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Escrita sobre Hackathon')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Textos sobre Hackathon')
     await expect(page.getByRole('navigation', { name: 'Assuntos' }).getByRole('link', { name: /Hackathon/ })).toHaveAttribute('aria-current', 'page')
     const filtered = await page.locator('.writing-list > li').count()
     expect(filtered).toBeGreaterThan(0)
@@ -139,7 +141,7 @@ test.describe('Escrita', () => {
     expect((await request.get('/escrita/assunto/nao-existe/')).status()).toBe(404)
   })
 
-  test('artigo longo: sumário, datas e tempo de leitura; prosa a 18 px/1,75 com 68–80 caracteres por linha', async ({ page }) => {
+  test('artigo longo: sumário, datas e tempo de leitura; prosa de 18 a 20,5 px/1,75 com 68–80 caracteres por linha', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/escrita/github-actions-como-fazer-deploy/')
     await expect(page.getByRole('navigation', { name: 'Neste texto' }).getByRole('link')).toHaveCount(9)
@@ -154,8 +156,9 @@ test.describe('Escrita', () => {
       const average = context.measureText(paragraph).width / paragraph.length
       return { fontSize: style.fontSize, lineHeight: parseFloat(style.lineHeight) / parseFloat(style.fontSize), chars: prose.clientWidth / average }
     })
-    // Coluna de leitura do Grafite Editorial: 604 px, cerca de 75 caracteres por linha (design.md, decisão 9).
-    expect(metrics.fontSize).toBe('18px')
+    // Coluna de leitura de 36,5em (tokens.css): cerca de 74 caracteres por linha.
+    expect(parseFloat(metrics.fontSize)).toBeGreaterThanOrEqual(18)
+    expect(parseFloat(metrics.fontSize)).toBeLessThanOrEqual(20.5)
     expect(metrics.lineHeight).toBeCloseTo(1.75, 2)
     expect(metrics.chars).toBeGreaterThanOrEqual(68)
     expect(metrics.chars).toBeLessThanOrEqual(80)
@@ -243,7 +246,7 @@ test.describe('axe-core nas rotas novas', () => {
   for (const scheme of ['light', 'dark'] as const) {
     for (const path of routes) {
       test(`sem violações critical/serious em ${path} (${scheme})`, async ({ page }) => {
-        await page.emulateMedia({ colorScheme: scheme })
+        await preferTheme(page, scheme)
         await page.goto(path)
         const results = await new AxeBuilder({ page }).analyze()
         const blocking = results.violations

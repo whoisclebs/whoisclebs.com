@@ -2,11 +2,11 @@
   import '../styles/tokens.css'
   import '../styles/fonts.css'
   import '../styles/base.css'
-  import displayFontUrl from '$lib/assets/fonts/space-grotesk-latin-wght-normal.woff2?url'
-  import textFontUrl from '$lib/assets/fonts/inter-tight-latin-wght-normal.woff2?url'
+  import fontUrl from '$lib/assets/fonts/figtree-latin-wght-normal.woff2?url'
   import type { Component } from 'svelte'
   import { page } from '$app/state'
   import Seo from '$lib/components/Seo.svelte'
+  import ShellDialogs from '$lib/components/ShellDialogs.svelte'
   import SiteFooter from '$lib/components/SiteFooter.svelte'
   import SiteHeader from '$lib/components/SiteHeader.svelte'
   import { localeFromPath, type Locale } from '$lib/i18n'
@@ -16,7 +16,7 @@
 
   const locale = $derived(localeFromPath(page.url.pathname))
   const seo = $derived((page.data as { seo?: SeoData }).seo)
-  // A home abre com o hero em tela cheia, por baixo do cabeçalho fixo; as demais páginas começam abaixo dele.
+  // Na home o rodapé emenda na faixa preta de contato.
   const isHome = $derived(!page.error && (page.route.id === '/' || page.route.id === '/en'))
 
   // O `lang` do <html> vem do servidor (hooks.server.ts) só na primeira carga. Na navegação pelo cliente
@@ -49,10 +49,9 @@
 </script>
 
 <svelte:head>
-  <!-- Críticas: Space Grotesk (H1, LCP) e Inter Tight (texto acima da dobra). A mono continua sem preload,
-       com fallback de métricas ajustadas (fonts.css). -->
-  <link rel="preload" href={displayFontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
-  <link rel="preload" href={textFontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+  <!-- Crítica: a Figtree normal cobre o H1 (LCP) e todo o texto acima da dobra. A itálica e a mono ficam sem
+       preload, com fallback de métricas ajustadas (fonts.css). -->
+  <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin="anonymous" />
 </svelte:head>
 
 {#if seo && !page.error}
@@ -60,11 +59,12 @@
 {/if}
 
 <SiteHeader {locale} currentPath={page.url.pathname} alternates={page.error ? undefined : seo?.alternates} />
-<!-- Toda página é `main--bleed`: cada seção traz o próprio `.page` para centralizar o conteúdo. -->
-<main id="conteudo" class="main--bleed" class:main--home={isHome} tabindex="-1">
+<!-- Cada seção traz o próprio `.page` para centralizar o conteúdo. -->
+<main id="conteudo" tabindex="-1">
   {@render children()}
 </main>
-<SiteFooter {locale} />
+<SiteFooter {locale} home={isHome} />
+<ShellDialogs {locale} currentPath={page.url.pathname} />
 {#if Eggs}
   <Eggs {locale} />
 {/if}

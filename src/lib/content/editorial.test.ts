@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
   estimateReadingMinutes,
-  groupByYear,
   legacyCommentTerm,
   projectsForEntry,
   readingMinutes,
@@ -44,20 +43,6 @@ describe('tempo de leitura', () => {
   it('não conta cercas de código como palavras', () => {
     const code = '```yaml\n' + Array.from({ length: 1000 }, () => 'x').join(' ') + '\n```'
     expect(estimateReadingMinutes(`texto ${code}`)).toBe(1)
-  })
-})
-
-describe('agrupamento por ano', () => {
-  it('mantém a ordem recebida e agrupa por ano de publicação', () => {
-    const groups = groupByYear([
-      { slug: 'c', date: '2025-09-16' },
-      { slug: 'b', date: '2022-10-28' },
-      { slug: 'a', date: '2022-08-06' },
-    ])
-    expect(groups.map((group) => [group.year, group.items.map((item) => item.slug)])).toEqual([
-      ['2025', ['c']],
-      ['2022', ['b', 'a']],
-    ])
   })
 })
 

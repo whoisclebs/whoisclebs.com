@@ -69,13 +69,6 @@ describe('createKeyTracker', () => {
     expect(type(chars('CLEBS'))).toEqual([{ type: 'word', word: 'clebs' }])
     expect(type(chars('sudo'))).toEqual([{ type: 'word', word: 'sudo' }])
     expect(type(chars('rm -rf'))).toEqual([{ type: 'word', word: 'rm' }])
-    expect(type(chars('chuva'))).toEqual([{ type: 'word', word: 'rain' }])
-    expect(type(chars('rain'))).toEqual([{ type: 'word', word: 'rain' }])
-  })
-
-  it('cometa dispara uma vez só (comet é prefixo de cometa)', () => {
-    expect(type(chars('cometa'))).toEqual([{ type: 'word', word: 'comet' }])
-    expect(type(chars('comet'))).toEqual([{ type: 'word', word: 'comet' }])
   })
 
   it('acha a palavra no fim de um texto maior', () => {

@@ -9,7 +9,7 @@
   import { getMessages, type Locale } from '$lib/i18n'
   import { pages } from '$lib/routing/paths'
   import { createKeyTracker, type KeyAction } from './keys'
-  import { eggs, say, setHeroScene } from './state.svelte'
+  import { eggs, say } from './state.svelte'
 
   let { locale }: { locale: Locale } = $props()
 
@@ -25,7 +25,6 @@
   ].join('\n')
 
   let dialog = $state<HTMLDialogElement>()
-  let altTimer: ReturnType<typeof setTimeout> | undefined
 
   function isEditable(target: EventTarget | null): boolean {
     if (!(target instanceof HTMLElement)) return false
@@ -40,7 +39,13 @@
         break
       case 'help':
         event.preventDefault()
-        eggs.help = !eggs.help
+        // O evento `close` chega depois do fechamento: quem diz se o painel está aberto é o próprio <dialog>.
+        if (dialog?.open) dialog.close()
+        else {
+          eggs.help = true
+          // Reaberto antes do `close` anterior chegar, o estado não muda e o efeito não roda: abre aqui.
+          if (dialog && !dialog.open) dialog.showModal()
+        }
         break
       case 'close':
         eggs.help = false
@@ -49,17 +54,7 @@
         void goto(pages[action.target][locale])
         break
       case 'word':
-        if (action.word === 'clebs') {
-          eggs.altHeadline = true
-          clearTimeout(altTimer)
-          altTimer = setTimeout(() => (eggs.altHeadline = false), 5000)
-          say(t.toast.hello)
-        } else if (action.word === 'sudo') say(t.toast.sudo)
-        else if (action.word === 'rm') say(t.toast.rm)
-        else {
-          setHeroScene(action.word)
-          say(action.word === 'comet' ? t.toast.comet : t.toast.rain)
-        }
+        say(action.word === 'clebs' ? t.toast.hello : t.toast[action.word])
         break
     }
   }
@@ -73,17 +68,14 @@
       if (action) act(action, event)
     }
     window.addEventListener('keydown', onKey)
-    return () => {
-      window.removeEventListener('keydown', onKey)
-      clearTimeout(altTimer)
-    }
+    return () => window.removeEventListener('keydown', onKey)
   })
 
   // Arte e convite no console, uma vez por montagem da ilha.
   $effect(() => {
     const invite = untrack(() => getMessages(locale).eggs.console)
-    console.log(`%c${ART}`, 'color:#5fd3e6;font-family:monospace;line-height:1.1')
-    console.log(`%c${invite}`, 'color:#5fd3e6;font-family:monospace')
+    console.log(`%c${ART}`, 'color:#ef502c;font-family:monospace;line-height:1.1')
+    console.log(`%c${invite}`, 'color:#ef502c;font-family:monospace')
   })
 
   // O estado manda no <dialog>: `showModal()` prende o foco e dá o Esc nativo; o evento `close` volta o estado.
@@ -97,7 +89,7 @@
   $effect(() => {
     const el = dialog
     if (!el) return
-    const onClose = () => (eggs.help = false)
+    const onClose = () => (eggs.help = el.open)
     // Clique fora do painel: o alvo é o próprio <dialog> (a área do ::backdrop).
     const onClick = (event: MouseEvent) => {
       if (event.target === el) el.close()
@@ -135,6 +127,8 @@
       <dd>{t.help.about}</dd>
       <dt><kbd>g</kbd> <kbd>h</kbd></dt>
       <dd>{t.help.home}</dd>
+      <dt><kbd>/</kbd></dt>
+      <dd>{t.help.terminal}</dd>
       <dt><kbd>?</kbd></dt>
       <dd>{t.help.panel}</dd>
       <dt class="help__hot"><kbd>↑↑↓↓←→←→BA</kbd></dt>
@@ -169,7 +163,7 @@
   .neon-glow {
     box-shadow:
       inset 0 0 160px rgba(237, 26, 160, 0.35),
-      inset 0 0 60px rgba(95, 211, 230, 0.25);
+      inset 0 0 60px rgba(156, 189, 247, 0.45);
   }
 
   /* ---------- Painel de atalhos ---------- */
@@ -183,8 +177,8 @@
   }
 
   .help::backdrop {
-    background: rgba(11, 12, 16, 0.7);
-    backdrop-filter: blur(4px);
+    background: #20191387;
+    backdrop-filter: blur(3px);
   }
 
   .help[open] {
@@ -192,11 +186,14 @@
   }
 
   .help__panel {
-    background: var(--color-surface);
-    border: var(--border-hairline) solid var(--color-rule);
+    margin: 0 5px 6px 0;
+    background: var(--color-bg);
+    border: 2px solid var(--color-edge);
+    border-radius: 1.5rem;
+    box-shadow: 4px 5px 0 var(--color-edge);
     padding: var(--space-6) var(--space-6) var(--space-5);
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: 14px;
     line-height: 2;
   }
 
@@ -211,8 +208,7 @@
   .help__title {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 26px;
+    font-size: 2rem;
     line-height: 1.2;
     letter-spacing: var(--tracking-display);
   }
@@ -285,14 +281,14 @@
   .toast {
     margin: 0;
     padding: 10px 18px;
-    border-radius: var(--radius-pill);
+    border-radius: 10px;
     background: var(--color-text);
     color: var(--color-bg);
     font-family: var(--font-mono);
     font-size: 13px;
     line-height: 1.5;
     text-align: center;
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 8px 24px rgb(25 24 36 / 0.25);
     animation: toast 3.6s var(--ease-out) both;
   }
 

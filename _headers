@@ -9,6 +9,10 @@
 /media/*
   Cache-Control: public, max-age=604800
 
+# Ilustrações: nome estável, então uma semana, como os vídeos.
+/art/*
+  Cache-Control: public, max-age=604800
+
 /rss/*
   Cache-Control: public, max-age=3600
 

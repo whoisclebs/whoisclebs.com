@@ -1,7 +1,8 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, type Page } from '@playwright/test'
+import { test } from './test'
 
 /**
- * Seção dos aparelhos da home (`#terminal`): em tela larga, um notebook em CSS 3D que abre, toca o boot e entrega
+ * Bancada da página Hobbies (`#terminal`): em tela larga, um notebook em CSS 3D que abre, toca o boot e entrega
  * um terminal de verdade; em tela estreita, um celular com a gaveta de aplicativos e nenhum terminal. O aparelho é
  * uma ilha baixada perto da seção; o vídeo de boot só é pedido depois do gesto de abrir.
  */
@@ -39,7 +40,7 @@ test.describe('notebook (1440 px)', () => {
 
   test('começa fechado, abre, toca o boot, foca o terminal; help, ls, comando desconhecido; exit e Esc fecham e devolvem o foco', async ({ page }) => {
     const boot = trackBootVideo(page)
-    await page.goto('/')
+    await page.goto('/hobbies/')
     await openSection(page)
     const toggle = page.getByRole('button', { name: 'Abrir o notebook' })
     await expect(toggle).toBeVisible()
@@ -78,7 +79,7 @@ test.describe('notebook (1440 px)', () => {
   })
 
   test('o terminal usa dados reais do site: ls artigos lista um artigo publicado', async ({ page }) => {
-    await page.goto('/')
+    await page.goto('/hobbies/')
     await openSection(page)
     await page.getByRole('button', { name: 'Abrir o notebook' }).click()
     await expect(terminalInput(page)).toBeFocused({ timeout: 10_000 })
@@ -91,7 +92,7 @@ test.describe('notebook (1440 px)', () => {
 
     test('abre sem giro nem vídeo de boot e o terminal recebe o foco', async ({ page }) => {
       const boot = trackBootVideo(page)
-      await page.goto('/')
+      await page.goto('/hobbies/')
       await openSection(page)
       await page.getByRole('button', { name: 'Abrir o notebook' }).click()
       await expect(terminalInput(page)).toBeFocused({ timeout: 5_000 })
@@ -103,7 +104,7 @@ test.describe('notebook (1440 px)', () => {
   test('saveData: abre sem vídeo de boot', async ({ page }) => {
     await page.addInitScript(() => Object.defineProperty(navigator, 'connection', { value: { saveData: true }, configurable: true }))
     const boot = trackBootVideo(page)
-    await page.goto('/')
+    await page.goto('/hobbies/')
     await openSection(page)
     await page.getByRole('button', { name: 'Abrir o notebook' }).click()
     await expect(terminalInput(page)).toBeFocused({ timeout: 5_000 })
@@ -116,7 +117,7 @@ test.describe('celular (390 px)', () => {
 
   test('aparece o celular; ligar mostra a gaveta com links para as páginas e não há terminal', async ({ page }) => {
     const boot = trackBootVideo(page)
-    await page.goto('/')
+    await page.goto('/hobbies/')
     await openSection(page)
     const phone = page.getByRole('group', { name: 'Celular com aplicativos' })
     await expect(phone).toBeVisible()
@@ -141,7 +142,7 @@ test.describe('celular (390 px)', () => {
 test('sem JS a seção mostra só o aviso, sem aparelho que não responde', async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
-  await page.goto('/')
+  await page.goto('/hobbies/')
   const section = page.locator('section#terminal')
   // O aviso vem num <noscript>, que o Playwright não expõe a getByText nem à árvore de acessibilidade:
   // confere o texto e a caixa desenhada.

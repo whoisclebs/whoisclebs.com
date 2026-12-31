@@ -38,7 +38,7 @@
   <meta property="og:type" content={seo.type ?? 'website'} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={image} />
-  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content={String(OG_IMAGE_SIZE.width)} />
   <meta property="og:image:height" content={String(OG_IMAGE_SIZE.height)} />
   <meta property="og:image:alt" content={seo.imageAlt ?? DEFAULT_IMAGE_ALT} />

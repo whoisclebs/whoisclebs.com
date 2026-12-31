@@ -1,10 +1,11 @@
-import { expect, test } from '@playwright/test'
-import { blockingViolations, scrollThrough } from './helpers'
+import { expect } from '@playwright/test'
+import { test } from './test'
+import { blockingViolations, preferTheme, scrollThrough } from './helpers'
 
 /**
  * o que faltava do portão final nas rotas-chave:
  * - sem erro de console, sem exceção de página e sem request 4xx/5xx inesperado (página inteira percorrida,
- *   ilhas e vídeo do hero carregados);
+ *   ilhas carregadas);
  * - `prefers-reduced-motion`: nenhuma animação nem transição de deslocamento/escala/tamanho dispara ao carregar
  *   e rolar a página inteira (opacidade e cor continuam permitidas, como em tokens.css);
  * - nenhuma `<img>` acima da dobra sem `width`/`height` (390 e 1440 px), incluindo o 404 do Worker;
@@ -52,9 +53,8 @@ test.describe('console e rede limpos', () => {
 
       const response = await page.goto(path, { waitUntil: 'networkidle' })
       expect(response?.status()).toBe(path === NOT_FOUND ? 404 : 200)
-      // Rolar a página inteira traz as ilhas (aparelho da home, d20, estante) e o vídeo do hero.
+      // Rolar a página inteira traz as ilhas (aparelho e d20 em Hobbies, estante).
       await scrollThrough(page)
-      if (path === '/' || path === '/en/') await expect(page.locator('section.hero [data-shown]')).toHaveCount(1, { timeout: 10_000 })
       await page.waitForLoadState('networkidle')
       expect(problems).toEqual([])
     })
@@ -104,7 +104,6 @@ test.describe('prefers-reduced-motion', () => {
       })
       await page.goto(path, { waitUntil: 'networkidle' })
       await scrollThrough(page)
-      if (path === '/' || path === '/en/') await expect(page.locator('section.hero [data-shown]')).toHaveCount(1, { timeout: 10_000 })
       await page.waitForTimeout(500)
       const motion = await page.evaluate(() => {
         const ALLOWED = /^(opacity|color|background-color|border-color|outline-color|fill|stroke|text-decoration-color|offset|composite|easing|computed-offset)$/
@@ -179,7 +178,7 @@ test.describe('axe-core nas rotas-chave restantes', () => {
   for (const scheme of ['light', 'dark'] as const) {
     for (const path of ['/sobre/', '/livros/', '/hobbies/', NOT_FOUND]) {
       test(`sem violações critical/serious em ${path} (${scheme})`, async ({ page }) => {
-        await page.emulateMedia({ colorScheme: scheme })
+        await preferTheme(page, scheme)
         await page.goto(path)
         expect(await blockingViolations(page)).toEqual([])
       })

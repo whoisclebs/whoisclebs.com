@@ -148,7 +148,7 @@
     order: 1;
     flex: 1;
     min-width: 2ch;
-    border-bottom: 1px dotted rgb(239 233 224 / 0.22);
+    border-bottom: 1px dotted rgb(255 249 237 / 0.22);
     transform: translateY(-4px);
     content: '';
   }

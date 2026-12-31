@@ -33,16 +33,20 @@ Checagens extras: `check:contrast` (pares de cor AA), `check:budgets` (peso de J
 
 ```
 src/content/            artigos e notas em Markdown
-src/lib/content/        schemas e dados (projetos, cases, perfil)
+src/lib/content/        schemas e dados (projetos, cases, perfil, vitrine, textos legais)
 src/lib/pages/          páginas
-src/lib/components/     componentes (hero, rodapé, 404, diagrama dos cases…)
+src/lib/components/     componentes (cabeçalho, rodapé, home, 404, diagrama dos cases…)
 src/lib/server/         domínio, portas, adaptadores, publicação e MCP
 src/routes/             rotas do SvelteKit
-static/                 assets servidos como estão (marca, mídia, cena do rodapé)
+static/                 assets servidos como estão (marca, ilustrações, fotos, vídeo de boot)
 scripts/                build de OG, marca e mídias, validações e checagens
 migrations/             SQL do D1
 tests/                  e2e (Playwright), integração (D1) e fixtures
 ```
+
+As regras visuais (cores, tipografia, ilustração, temas) estão em `design.md`. As skills para agentes têm site e
+repositório próprios: [skills.whoisclebs.com](https://skills.whoisclebs.com/), em
+[whoisclebs/skills](https://github.com/whoisclebs/skills).
 
 As URLs do site antigo continuam respondendo por 301 (`src/lib/routing/redirects.ts`), e
 `tests/e2e/url-parity.spec.ts` confere o inventário em `tests/fixtures/url-inventory.json`.

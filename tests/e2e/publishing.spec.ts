@@ -1,5 +1,6 @@
 import { createRequire } from 'node:module'
-import { expect, test } from '@playwright/test'
+import { expect } from '@playwright/test'
+import { test } from './test'
 import {
   canonicalIssue,
   dynamicEndpointFor,
@@ -73,11 +74,10 @@ for (const path of keyRoutes) {
       return []
     })
     if (path === '/' || path === '/en/') {
-      // A home não tem título de página no H1 (é o mote do hero): o que precisa bater é a pessoa. O nome
-      // declarado aparece no rodapé (colofão) e a página se apresenta pelo prenome e sobrenome do hero.
+      // O H1 da home é o nome curto; o nome declarado no JSON-LD aparece por extenso no rodapé.
       const person = nodes.find((node) => node['@type'] === 'Person')
       await expect(page.getByRole('contentinfo')).toContainText(String(person?.name))
-      await expect(page.locator('section.hero')).toContainText('Clebson Fonseca')
+      expect(h1).toBe('Clebson Fonseca')
     } else {
       expect(titled.length).toBeGreaterThan(0)
       for (const title of titled) expect(title).toBe(h1)
@@ -87,7 +87,7 @@ for (const path of keyRoutes) {
     expect(ogImage.startsWith(`${SITE_ORIGIN}/og/`)).toBe(true)
     const image = await request.get(local(ogImage))
     expect(image.status()).toBe(200)
-    expect(image.headers()['content-type']).toContain('image/png')
+    expect(image.headers()['content-type']).toContain('image/jpeg')
     expect((await image.body()).length).toBeLessThanOrEqual(100 * 1024)
     for (const tag of ['og:title', 'og:description']) expect(html).toContain(`<meta property="${tag}"`)
     expect(html).toContain(`<meta property="og:url" content="${facts.canonical}"`)
@@ -98,7 +98,7 @@ for (const path of keyRoutes) {
 
 test('case tem imagem OG própria e sem hreflang para a ficha em inglês (não é tradução)', async ({ request }) => {
   const html = await (await request.get('/projetos/tuxedo/')).text()
-  expect(html).toContain(`<meta property="og:image" content="${SITE_ORIGIN}/og/tuxedo.png"`)
+  expect(html).toContain(`<meta property="og:image" content="${SITE_ORIGIN}/og/tuxedo.jpg"`)
   expect(html).not.toContain('<link rel="alternate" hreflang=')
   const seishin = await (await request.get('/projetos/seishin/')).text()
   expect(seishin).toContain(`<link rel="alternate" hreflang="en" href="${SITE_ORIGIN}/en/projects/seishin/"`)

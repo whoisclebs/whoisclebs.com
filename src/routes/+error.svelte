@@ -1,49 +1,19 @@
 <!--
-  404: o ciclo do Farol do Cabo Branco em loop lento, em tela cheia, com o "404" em HTML por cima.
-  - No HTML: o pôster da noite (AVIF/WebP) e o texto. Sem JS, com movimento reduzido ou com `saveData`, fica só
-    o pôster.
-  - Com movimento permitido, a ilha `notfound/cycle.ts` (import dinâmico) cria o <video> mudo em loop e marca a
-    hora do céu (`data-sky`, informativo).
-  - Leitura em qualquer hora do vídeo: o texto fica numa coluna sobre um painel grafite opaco-translúcido
-    (`--color-bg`), nunca direto sobre a imagem; botões do site (o principal branco, o secundário com fundo).
-  - O conteúdo começa abaixo do cabeçalho fixo: o `main` já reserva `--header-h` e a seção desconta isso da altura.
-  - O status HTTP continua 404 (o SvelteKit renderiza este componente com o status do erro).
-  Outros erros (500 etc.) usam a mesma página sem o vídeo.
+  Página de erro. Na 404, o texto à esquerda e a ilustração do Curioso perdido no mar à direita (`LostAtSea`), com o
+  Farol do Cabo Branco à procura dele. O status HTTP continua 404 (o SvelteKit renderiza este componente com o
+  status do erro). Outros erros (500 etc.) usam só o cabeçalho de página.
 -->
 <script lang="ts">
   import { page } from '$app/state'
+  import LostAtSea from '$lib/components/notfound/LostAtSea.svelte'
   import { getMessages, localeFromPath } from '$lib/i18n'
+  import { magnet } from '$lib/motion'
   import { pages } from '$lib/routing/paths'
   import { pageTitle } from '$lib/seo'
 
   const locale = $derived(localeFromPath(page.url.pathname))
   const t = $derived(getMessages(locale))
   const notFound = $derived(page.status === 404)
-
-  const POSTER = { avif: '/media/farol-ciclo-poster.avif', webp: '/media/farol-ciclo-poster.webp' }
-  const VIDEO = { webm: '/media/farol-ciclo.webm', mp4: '/media/farol-ciclo.mp4' }
-
-  let root = $state<HTMLElement>()
-
-  $effect(() => {
-    if (!notFound || !root) return
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const saveData = Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData)
-    if (reduce || saveData) {
-      root.dataset.video = 'poster'
-      return
-    }
-    const target = root
-    let stop: (() => void) | undefined
-    let cancelled = false
-    void import('$lib/components/notfound/cycle').then(({ startCycle }) => {
-      if (!cancelled) stop = startCycle(target, VIDEO)
-    })
-    return () => {
-      cancelled = true
-      stop?.()
-    }
-  })
 </script>
 
 <svelte:head>
@@ -52,24 +22,17 @@
 </svelte:head>
 
 {#if notFound}
-  <section class="nf" bind:this={root} data-sky="night" aria-labelledby="nf-title">
-    <div class="nf__media" aria-hidden="true">
-      <picture>
-        <source type="image/avif" srcset={POSTER.avif} />
-        <img class="nf__poster" src={POSTER.webp} width="1280" height="720" alt="" decoding="async" fetchpriority="high" />
-      </picture>
+  <section class="page nf" aria-labelledby="nf-title">
+    <div class="nf__copy">
+      <h1 id="nf-title"><span class="nf__code dot">404</span> <span class="nf__name">{t['notFound.title']}</span></h1>
+      <p class="nf__text">{t['notFound.description']}</p>
+      <nav class="nf__links" aria-label={t['notFound.links']}>
+        <a class="button button--primary" href={pages.home[locale]} {@attach magnet()}>{t['notFound.back']}</a>
+        <a class="button" href={pages.projects[locale]} {@attach magnet()}>{t['notFound.projects']}</a>
+        <a class="button" href={pages.writing[locale]} {@attach magnet()}>{t['notFound.writing']}</a>
+      </nav>
     </div>
-    <div class="page nf__inner">
-      <div class="nf__copy">
-        <h1 id="nf-title" class="nf__title"><span class="nf__code">404</span> <span class="nf__name">{t['notFound.title']}</span></h1>
-        <p class="nf__text">{t['notFound.description']}</p>
-        <nav class="nf__links" aria-label={t['notFound.links']}>
-          <a class="button button--primary" href={pages.home[locale]}>{t['notFound.back']}</a>
-          <a class="button" href={pages.projects[locale]}>{t['notFound.projects']}</a>
-          <a class="button" href={pages.writing[locale]}>{t['notFound.writing']}</a>
-        </nav>
-      </div>
-    </div>
+    <div class="nf__art"><div class="nf__print"><LostAtSea /></div></div>
   </section>
 {:else}
   <section class="page page-header">
@@ -81,116 +44,89 @@
 
 <style>
   .nf {
-    position: relative;
-    isolation: isolate;
     display: grid;
-    min-height: max(560px, calc(100svh - var(--header-h)));
-    overflow: hidden;
-    background: var(--color-band);
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    min-height: min(46rem, calc(100svh - var(--header-h)));
+    padding-block: clamp(2.6rem, 5vw, 5.6rem);
   }
 
-  .nf__media {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-  }
-
-  /* Farol (x ≈ 69 % do quadro) e horizonte (y ≈ 60 %) sempre na tela: à direita no desktop, na borda
-     direita do texto no celular. */
-  .nf__media :global(.nf__video),
-  .nf__poster {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    object-fit: cover;
-    object-position: 64% 62%;
-  }
-
-  .nf__media :global(.nf__video) {
-    opacity: 0;
-    transition: opacity 1.2s var(--ease-out);
-  }
-
-  .nf:global([data-video='playing']) .nf__media :global(.nf__video) {
-    opacity: 1;
-  }
-
-  .nf__inner {
-    position: relative;
-    display: grid;
-    align-content: start;
-    padding-block: clamp(32px, 7vh, 96px) var(--space-8);
-  }
-
-  /* A coluna de texto é um painel grafite (92 % opaco): a leitura não depende da hora do vídeo. */
   .nf__copy {
     display: grid;
     justify-items: start;
-    gap: var(--space-5);
-    max-width: 34rem;
-    padding: var(--space-6);
-    background: color-mix(in oklab, var(--color-bg) 92%, transparent);
-    border: var(--border-hairline) solid var(--color-rule);
-  }
-
-  .nf__title {
-    display: grid;
-    gap: var(--space-2);
-    color: var(--color-text);
   }
 
   .nf__code {
     display: block;
-    font-size: clamp(5rem, 3rem + 12vw, 9rem);
-    line-height: var(--leading-display);
-    letter-spacing: -0.04em;
-    color: var(--color-accent);
+    margin-inline-start: -0.04em;
+    font-size: clamp(6rem, 13.4vw, 12.5rem);
+    line-height: 0.86;
+    letter-spacing: -0.075em;
   }
 
   .nf__name {
+    display: block;
+    margin-block-start: 0.55em;
     font-size: var(--step-3);
     line-height: var(--leading-heading);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.045em;
   }
 
   .nf__text {
-    max-width: 38ch;
-    font-size: var(--step-1);
-    line-height: 1.55;
+    max-width: 34ch;
+    margin-block: 0.9rem 1.7rem;
+    font-size: var(--step-2);
+    line-height: 1.5;
     color: var(--color-text-body);
   }
 
   .nf__links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-3);
+    gap: 0.8rem;
   }
 
-  /* O botão secundário ganha o fundo do painel para não depender da imagem atrás. */
-  .nf__links :global(.button:not(.button--primary)) {
-    background: var(--color-bg);
+  /* A mesma gravura inclinada sobre a folha amarela da home. */
+  .nf__art {
+    position: relative;
+    isolation: isolate;
+    padding: 2%;
   }
 
-  @media (max-width: 639px) {
-    .nf__media :global(.nf__video),
-    .nf__poster {
-      object-position: 60% 62%;
+  .nf__art::before {
+    content: '';
+    position: absolute;
+    inset: 2%;
+    z-index: -1;
+    border: 2px solid var(--p-black);
+    border-radius: 6px;
+    background: var(--p-gold);
+    transform: rotate(-4.5deg);
+  }
+
+  .nf__print {
+    overflow: hidden;
+    border: 2px solid var(--p-black);
+    border-radius: 6px;
+    box-shadow: 5px 6px 0 var(--p-black);
+    transform: rotate(1.6deg);
+  }
+
+  @media (max-width: 860px) {
+    .nf {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+      padding-block: 1.6rem 3rem;
     }
 
-    .nf__copy {
-      padding: var(--space-5);
+    .nf__art {
+      order: -1;
+      padding: 3% 3% 0;
     }
 
     .nf__code {
-      font-size: 5rem;
-    }
-
-    .nf__links {
-      flex-direction: column;
-      align-items: stretch;
-      align-self: stretch;
+      font-size: clamp(5.5rem, 30vw, 10rem);
     }
   }
 </style>

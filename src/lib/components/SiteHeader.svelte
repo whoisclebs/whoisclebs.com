@@ -1,207 +1,301 @@
 <script lang="ts">
+  import { contactEmail } from '$lib/content/identity'
   import { getMessages, locales, type Locale } from '$lib/i18n'
+  import { magnet } from '$lib/motion'
+  import { navItems } from '$lib/routing/nav'
   import { pagePath, pages, type Alternates } from '$lib/routing/paths'
+  import { theme, toggleTheme } from '$lib/theme.svelte'
+  import Icon from './Icon.svelte'
+  import SiteNav from './SiteNav.svelte'
+  import Wordmark from './Wordmark.svelte'
+  import { openContact, shell } from './shell.svelte'
 
   let { locale, currentPath, alternates }: { locale: Locale; currentPath: string; alternates?: Alternates } = $props()
 
   const t = $derived(getMessages(locale))
-  const items = $derived(
-    (
-      [
-        ['writing', t['nav.writing']],
-        ['projects', t['nav.projects']],
-        ['about', t['nav.about']],
-      ] as const
-    )
-      .map(([key, label]) => ({ href: pagePath(key, locale), label }))
-      .filter((item): item is { href: string; label: string } => Boolean(item.href)),
-  )
-  const isCurrent = (href: string) => currentPath === href || (href !== '/' && href !== '/en/' && currentPath.startsWith(href))
+  const items = $derived(navItems(locale))
 
   /** Seletor de idioma por link: a página equivalente quando há tradução; senão, a home do idioma. */
   const languages = $derived(
     locales.map((code) => ({
       code,
-      short: code === 'en' ? 'EN' : 'PT',
       name: code === 'en' ? t['language.en'] : t['language.pt'],
       href: code === locale ? currentPath : (alternates?.[code] ?? pages.home[code]),
       current: code === locale,
     })),
   )
+  const contactHref = $derived(pagePath('contact', locale) ?? `mailto:${contactEmail}`)
+
+  let language: HTMLDetailsElement
+
+  function closeLanguage(event: Event) {
+    if (!language.open) return
+    if (event instanceof KeyboardEvent) {
+      if (event.key !== 'Escape') return
+      language.querySelector('summary')?.focus()
+    } else if (event.target instanceof Node && language.contains(event.target)) return
+    language.open = false
+  }
 </script>
 
+<svelte:document onclick={closeLanguage} onkeydown={closeLanguage} />
+
 <a class="skip-link" href="#conteudo">{t['nav.skip']}</a>
-<!-- Cabeçalho fixo de 56 px, translúcido com desfoque, sobre qualquer página (na home, sobre o vídeo do hero).
-     Sem menu escondido e sem JS: marca, três destinos e o idioma cabem numa linha até em 320 px (o nome da
-     marca some abaixo de 560 px e fica só o símbolo; o nome continua no aria-label). -->
 <header class="site-header">
-  <div class="site-header__inner">
-    <a class="brand" href={pages.home[locale]} aria-label="WHOISCLEBS, Clebson Augusto">
-      <svg class="brand__symbol" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-        <rect width="18" height="18" x="3" y="3" rx="3" />
-        <path d="m7 11 2-2-2-2" />
-        <path d="M11 13h4" />
-      </svg>
-      <span class="brand__name">whoisclebs</span>
-    </a>
+  <div class="page site-header__inner">
+    <a class="brand" href={pages.home[locale]} aria-label="whoisclebs"><Wordmark /></a>
 
-    <nav class="site-nav" aria-label={t['nav.primary']}>
-      <ul>
-        {#each items as item (item.href)}
-          <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
-        {/each}
-      </ul>
-    </nav>
+    <nav class="site-nav" aria-label={t['nav.primary']}><SiteNav {items} {currentPath} /></nav>
 
-    <ul class="lang" aria-label={t['language.label']}>
-      {#each languages as language (language.code)}
-        <li>
-          <a
-            href={language.href}
-            hreflang={language.code}
-            lang={language.code}
-            aria-current={language.current ? 'true' : undefined}
-            data-sveltekit-reload
-          >{language.short}<span class="visually-hidden">{` (${language.name})`}</span></a>
-        </li>
-      {/each}
-    </ul>
+    <div class="tools">
+      <details class="lang" bind:this={language}>
+        <summary aria-label={t['language.label']}><span class="lang__globe"><Icon name="globe" /></span>{locale === 'en' ? 'EN' : 'PT'}<span class="lang__caret"><Icon name="down" /></span></summary>
+        <ul>
+          {#each languages as item (item.code)}
+            <li>
+              <a href={item.href} hreflang={item.code} lang={item.code} aria-current={item.current ? 'true' : undefined} data-sveltekit-reload>
+                {item.name}{#if item.current}<Icon name="check" />{/if}
+              </a>
+            </li>
+          {/each}
+        </ul>
+      </details>
+      <!-- Com JS o tema troca na hora; sem JS o botão não faria nada e some (styles). -->
+      <button type="button" class="icon-button theme" aria-label={t['theme.dark']} aria-pressed={theme.current === 'dark'} title={t['theme.switch']} onclick={toggleTheme}>
+        <span class="theme__moon"><Icon name="moon" /></span><span class="theme__sun"><Icon name="sun" /></span>
+      </button>
+      <a class="button contact" href={contactHref} onclick={openContact} {@attach magnet()}><Icon name="mail" /><span>{t['nav.contact']}</span></a>
+      <button type="button" class="icon-button menu-toggle" aria-label={t['nav.openMenu']} aria-haspopup="dialog" onclick={() => (shell.menu = true)}><Icon name="menu" /></button>
+    </div>
   </div>
 </header>
 
 <style>
   .skip-link {
     position: fixed;
-    inset-inline-start: var(--page-gutter);
-    inset-block-start: var(--space-2);
+    inset: 1rem auto auto 1rem;
     z-index: 60;
-    padding: var(--space-2) var(--space-4);
-    border-radius: var(--radius-pill);
-    background: var(--color-button);
-    color: var(--color-on-button);
-    font-size: var(--step--1);
-    font-weight: 500;
-    transform: translateY(-200%);
+    padding: 0.5rem 1rem;
+    border: var(--border-ink) solid var(--p-black);
+    border-radius: var(--radius-control);
+    background: var(--p-gold);
+    color: var(--p-black);
+    font-weight: 700;
+    transform: translateY(-250%);
   }
 
   .skip-link:focus-visible {
+    color: var(--p-black);
     transform: none;
   }
 
   .site-header {
-    position: fixed;
-    inset: 0 0 auto;
-    z-index: 40;
-    height: var(--header-h);
-    border-block-end: var(--border-hairline) solid color-mix(in oklab, var(--color-text) 10%, transparent);
-    /* Quase opaco (94 %): com 55 % os links caíam para 1,3:1 quando uma superfície clara passava por baixo (as
-       cópias em papel do Sobre, os botões brancos, o filtro ativo). O desfoque não salva o contraste: a média de um
-       objeto claro continua clara. Medido com axe a cada 150 px de rolagem (e2e). */
-    background-color: color-mix(in oklab, var(--color-bg) 94%, transparent);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-  }
-
-  /* No topo da página o cabeçalho é translúcido (55 %), como no design, para o vídeo do hero aparecer por baixo;
-     nos primeiros 80 px de rolagem ele firma nos 94 %. Nada claro chega ao cabeçalho antes disso. É só cor
-     ligada à rolagem (sem deslocamento); sem suporte a `animation-timeline`, vale o fundo firme. */
-  @supports (animation-timeline: scroll()) {
-    .site-header {
-      animation: header-firm linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0 80px;
-    }
-  }
-
-  @keyframes header-firm {
-    from {
-      background-color: color-mix(in oklab, var(--color-bg) 55%, transparent);
-    }
-
-    to {
-      background-color: color-mix(in oklab, var(--color-bg) 94%, transparent);
-    }
+    position: relative;
+    z-index: 6;
+    border-block-end: var(--border-hairline) solid var(--color-rule);
   }
 
   .site-header__inner {
     display: flex;
     align-items: center;
-    gap: clamp(16px, 3vw, 32px);
-    height: 100%;
-    padding-inline: var(--page-gutter);
+    justify-content: space-between;
+    gap: 1.2rem;
+    min-height: calc(var(--header-h) - 1px);
   }
 
   .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    min-height: 44px;
-    margin-inline-end: auto;
-    color: var(--color-mark);
-    font-family: var(--font-display);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .brand__symbol {
     flex: none;
+    width: clamp(10.8rem, 13.4vw, 12.3rem);
+    padding-block: 0.4rem;
   }
 
-  @media (max-width: 559px) {
-    .brand__name {
-      display: none;
-    }
+  .site-nav {
+    --nav-gap: clamp(1.1rem, 2.25vw, 2.4rem);
+
+    font-size: 1.04rem;
+    font-weight: 690;
+    letter-spacing: -0.015em;
   }
 
-  .site-nav ul,
-  .lang {
+  .tools {
     display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .lang {
+    position: relative;
+  }
+
+  .lang summary {
+    display: flex;
+    align-items: center;
+    gap: 0.34rem;
+    min-height: 44px;
+    font-weight: 750;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .lang summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .lang__caret {
+    --icon: 0.91rem;
+
+    display: grid;
+  }
+
+  .lang__globe {
+    display: grid;
+  }
+
+  .lang[open] .lang__caret {
+    transform: rotate(180deg);
+  }
+
+  .lang ul {
+    position: absolute;
+    inset: 100% -1rem auto auto;
+    z-index: 10;
+    min-width: 10rem;
     margin: 0;
-    padding: 0;
+    padding: 0.38rem;
+    border: 1.7px solid var(--color-edge);
+    border-radius: 14px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-hard);
     list-style: none;
   }
 
-  .site-nav ul {
-    gap: clamp(16px, 3vw, 32px);
-  }
+  .lang li a {
+    --icon: 1rem;
 
-  .site-nav a,
-  .lang a {
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
     min-height: 44px;
-    font-size: var(--step--1);
-    color: var(--color-text-soft);
+    padding: 0 0.65rem;
+    border-radius: 8px;
+    font-weight: 600;
   }
 
-  /* Página atual: creme cheio e um fio ciano embaixo (não só a cor). */
-  .site-nav a[aria-current='page'] {
-    color: var(--color-text);
-    box-shadow: inset 0 -2px 0 var(--color-accent);
+  .theme {
+    --icon: 1.4rem;
   }
 
-  .lang {
-    gap: 2px;
+  .theme span {
+    display: grid;
   }
 
-  .lang a {
-    justify-content: center;
-    min-width: 36px;
-    font-size: 0.8125rem;
-    letter-spacing: 0.04em;
-    color: var(--color-text-faint);
+  .theme__sun,
+  :global([data-theme='dark']) .theme__moon {
+    display: none !important;
   }
 
-  .lang a[aria-current='true'] {
-    color: var(--color-text);
+  :global([data-theme='dark']) .theme__sun {
+    display: grid !important;
+  }
+
+  .contact {
+    min-height: 2.75rem;
+    padding: 0 1.23rem;
+    border-radius: 2rem;
+    border-color: var(--color-text);
+    background: var(--color-text);
+    color: var(--color-bg);
+    font-size: 1rem;
+    gap: 0.55rem;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .site-nav a:hover,
-    .lang a:hover {
-      color: var(--color-link-hover);
+    .lang li a:hover {
+      background: var(--color-band);
+      color: var(--color-text);
+    }
+
+    .contact:hover {
+      border-color: var(--p-black);
+      background: var(--p-gold);
+      color: var(--p-black);
+    }
+  }
+
+  .menu-toggle {
+    display: none;
+  }
+
+  @media (min-width: 991px) and (max-width: 1140px) {
+    .site-nav {
+      --nav-gap: 1rem;
+    }
+
+    .tools {
+      gap: 0.45rem;
+    }
+
+    .contact {
+      padding-inline: 0.9rem;
+    }
+  }
+
+  @media (max-width: 990px) and (scripting: enabled) {
+    .site-nav {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      margin-inline-end: -0.6rem;
+    }
+  }
+
+  @media (scripting: none) {
+    .theme {
+      display: none;
+    }
+
+    .site-header__inner {
+      flex-wrap: wrap;
+      padding-block: 0.6rem;
+    }
+  }
+
+  @media (max-width: 760px) {
+    .brand {
+      width: clamp(8rem, 41vw, 10rem);
+    }
+
+    .tools {
+      gap: 0.1rem;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .lang__globe {
+      display: none;
+    }
+
+    .contact {
+      width: 2.5rem;
+      min-height: 2.5rem;
+      margin-inline: 0.2rem;
+      padding: 0;
+    }
+
+    .contact span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+
+  @media (max-width: 371px) and (scripting: enabled) {
+    .contact {
+      display: none;
     }
   }
 </style>

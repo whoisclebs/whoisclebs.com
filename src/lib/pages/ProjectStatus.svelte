@@ -12,6 +12,9 @@
 </script>
 
 <p class="meta">
-  {#if prefix}Status: {/if}{labels[locale][status]}{#if date} · {locale === 'en' ? 'checked on' : 'conferido em'}
-  <time datetime={checkedAt}>{formatDate(checkedAt, locale)}</time>{/if}
+  {#if prefix}<span>Status:</span>{/if}
+  {labels[locale][status]}
+  {#if date}
+    <span>· {locale === 'en' ? 'checked on' : 'conferido em'} <time datetime={checkedAt}>{formatDate(checkedAt, locale)}</time></span>
+  {/if}
 </p>

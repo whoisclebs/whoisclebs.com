@@ -411,7 +411,7 @@
   }
 
   .reader::backdrop {
-    background: rgb(11 12 16 / 0.72);
+    background: rgb(25 24 36 / 0.72);
     backdrop-filter: blur(4px);
     opacity: 0;
     transition: opacity var(--dur-scene) var(--ease-out);

@@ -41,6 +41,7 @@ function ctx(overrides: Partial<TerminalContext> = {}): TerminalContext {
     now: new Date('2026-10-01T12:00:00Z'),
     build: null,
     neon: false,
+    theme: 'light',
     random: () => 0.5,
     ...overrides,
   }
@@ -56,7 +57,7 @@ describe('run', () => {
 
   it('help lista os comandos visíveis', () => {
     const out = text(run('help', ctx()).lines)
-    for (const name of ['help', 'ls', 'cat', 'open', 'roll', 'hero', 'mcp']) expect(out).toContain(name)
+    for (const name of ['help', 'ls', 'cat', 'open', 'roll', 'theme', 'mcp']) expect(out).toContain(name)
     expect(out).not.toContain('sudo')
   })
 
@@ -160,10 +161,11 @@ describe('run', () => {
     expect(text(run('roll d20', ctx({ random: () => 0 })).lines)).toContain('1 natural')
   })
 
-  it('hero troca a cena', () => {
-    expect(run('hero cometa', ctx()).effect).toEqual({ type: 'hero', scene: 'comet' })
-    expect(run('hero rain', ctx()).effect).toEqual({ type: 'hero', scene: 'rain' })
-    expect(run('hero', ctx()).effect).toBeUndefined()
+  it('theme troca o tema pelo nome ou alterna o atual', () => {
+    expect(run('theme escuro', ctx()).effect).toEqual({ type: 'theme', theme: 'dark' })
+    expect(run('tema light', ctx()).effect).toEqual({ type: 'theme', theme: 'light' })
+    expect(run('theme', ctx()).effect).toEqual({ type: 'theme', theme: 'dark' })
+    expect(run('theme', ctx({ theme: 'dark' })).effect).toEqual({ type: 'theme', theme: 'light' })
   })
 
   it('neon e shortcuts pedem efeitos', () => {
@@ -233,14 +235,14 @@ describe('complete', () => {
   it('com várias opções, avança até o prefixo comum e lista', () => {
     const result = complete('h', catalog)
     expect(result.value).toBe('h')
-    expect(result.options).toEqual(expect.arrayContaining(['help', 'hero', 'history']))
+    expect(result.options).toEqual(expect.arrayContaining(['help', 'history']))
   })
 
-  it('completa argumentos de ls, cat, open e hero', () => {
+  it('completa argumentos de ls, cat, open e theme', () => {
     expect(complete('ls art', catalog).value).toBe('ls artigos ')
     expect(complete('cat so', catalog).value).toBe('cat sobre.txt ')
     expect(complete('open tux', catalog).value).toBe('open tuxedo ')
-    expect(complete('hero co', catalog).value).toBe('hero cometa ')
+    expect(complete('theme e', catalog).value).toBe('theme escuro ')
   })
 
   it('sem nada a completar devolve a entrada', () => {

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte'
   import { getMessages, type Locale } from '$lib/i18n'
+  import { theme } from '$lib/theme.svelte'
 
   /**
    * Comentários via Giscus (GitHub Discussions). Mapeamento `specific` pelo termo do site antigo
@@ -12,6 +13,8 @@
   const REPO = 'whoisclebs/whoisclebs.com'
   const t = $derived(getMessages(locale))
   const searchHref = $derived(`https://github.com/${REPO}/discussions?discussions_q=${encodeURIComponent(`"${term}"`)}`)
+
+  const giscusTheme = $derived(theme.current === 'dark' ? 'transparent_dark' : 'light')
 
   let enhanced = $state(false)
   let loading = $state(false)
@@ -26,6 +29,12 @@
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
+  })
+
+  // Trocar o tema da página com os comentários abertos troca o deles também.
+  $effect(() => {
+    const frame = ready ? container?.querySelector('iframe') : null
+    frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme: giscusTheme } } }, 'https://giscus.app')
   })
 
   async function load() {
@@ -49,7 +58,7 @@
       'data-reactions-enabled': '1',
       'data-emit-metadata': '0',
       'data-input-position': 'bottom',
-      'data-theme': 'transparent_dark', // o site tem uma só paleta, escura
+      'data-theme': giscusTheme,
       'data-lang': locale === 'en' ? 'en' : 'pt',
     }
     for (const [name, value] of Object.entries(attributes)) script.setAttribute(name, value)

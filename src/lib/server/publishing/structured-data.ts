@@ -9,7 +9,8 @@
  */
 import type { Locale } from '$lib/i18n'
 import { getMessages } from '$lib/i18n'
-import { author, contactEmail, socialLinks } from '$lib/content/library'
+import { contactEmail } from '$lib/content/identity'
+import { author, socialLinks } from '$lib/content/library'
 import type { Project } from '$lib/content/schema'
 import type { CaseStudy } from '$lib/content/case-schema'
 import { absoluteUrl, pages, SITE_URL } from '$lib/routing/paths'
