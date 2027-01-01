@@ -10,8 +10,16 @@
   },
   "include": [
     "src",
+    "tests",
     "vite.config.ts",
-    "playwright.config.ts",
-    "tests"
+    "playwright.config.ts"
+  ],
+  "contentMappers": [
+    {
+      "package": "@sveltejs/ts-content-mapper",
+      "include": [
+        "src/**/*"
+      ]
+    }
   ]
 }
