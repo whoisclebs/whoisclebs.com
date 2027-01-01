@@ -29,8 +29,13 @@ test.describe.serial('/mcp (cliente MCP real)', () => {
     await client?.close()
   })
 
-  test('initialize: servidor whoisclebs, sem sessão, com recursos e tools', async () => {
+  test('initialize: servidor whoisclebs, sem sessão, com recursos, tools e ícones que existem', async ({ request }) => {
     expect(client.getServerVersion()?.name).toBe('whoisclebs')
+    for (const icon of client.getServerVersion()?.icons ?? []) {
+      const response = await request.get(new URL(icon.src).pathname)
+      expect(response.status(), icon.src).toBe(200)
+      expect(response.headers()['content-type'], icon.src).toContain(icon.mimeType)
+    }
     expect(client.getServerCapabilities()).toMatchObject({ resources: {}, tools: {} })
     expect(transport.sessionId).toBeUndefined()
     expect(client.getInstructions()).toContain('somente leitura')
@@ -42,6 +47,10 @@ test.describe.serial('/mcp (cliente MCP real)', () => {
     expect(uris).toEqual(
       expect.arrayContaining([
         'whoisclebs://profile',
+        'whoisclebs://projects/pacolang',
+        'whoisclebs://projects/seishin-studio',
+        'whoisclebs://projects/filebara',
+        'whoisclebs://projects/skills',
         'whoisclebs://projects/tuxedo',
         'whoisclebs://projects/golpher',
         'whoisclebs://projects/seishin',

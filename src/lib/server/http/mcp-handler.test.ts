@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { createContentCatalog, type CatalogEntry } from '../domain/content-catalog'
 import { createFixedWindowLimiter } from './rate-limit'
@@ -43,9 +44,13 @@ describe('createMcpHandler: transporte Streamable HTTP somente leitura', () => {
     expect(response.status).toBe(200)
     expect(response.headers.get('mcp-session-id')).toBeNull()
     expect(response.headers.get('cache-control')).toBe('no-store')
-    const body = (await response.json()) as { result: { protocolVersion: string; serverInfo: { name: string }; capabilities: Record<string, unknown> } }
+    const body = (await response.json()) as { result: { protocolVersion: string; serverInfo: { name: string; icons?: Array<{ src: string }> }; capabilities: Record<string, unknown> } }
     expect(body.result.protocolVersion).toBe(PROTOCOL)
     expect(body.result.serverInfo.name).toBe('whoisclebs')
+    const icons = body.result.serverInfo.icons ?? []
+    expect(icons.length).toBeGreaterThan(0)
+    const head = readFileSync('src/app.html', 'utf8')
+    for (const { src } of icons) expect(head, src).toContain(src.replace('https://whoisclebs.com', '%sveltekit.assets%'))
     expect(Object.keys(body.result.capabilities)).toEqual(expect.arrayContaining(['resources', 'tools']))
   })
 

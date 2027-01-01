@@ -76,8 +76,8 @@ integração (upsert por `external_id`, remoção dos ausentes numa transação)
 
 ## MCP
 
-`/mcp` fala Streamable HTTP, sem estado e somente leitura. Expõe perfil, projetos, artigos e notas como recursos e a
-tool `search_content`. Aceita requisições sem `Origin` ou do próprio domínio.
+`/mcp` fala Streamable HTTP, sem estado e somente leitura. Expõe perfil, projetos (com os destaques da home e as
+skills), artigos e notas como recursos, a tool `search_content` e os ícones da marca. Aceita requisições sem `Origin` ou do próprio domínio.
 
 ```sh
 claude mcp add --transport http whoisclebs https://whoisclebs.com/mcp        # depois do deploy

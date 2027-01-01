@@ -1,7 +1,7 @@
 /**
  * `/resume.json` no schema JSON Resume (https://jsonresume.org/schema), gerado só do que o site já afirma em
- * público: nome, cargo e resumo (Sobre/hero), e-mail e perfis (`library.ts`), áreas de atuação com a stack
- * (Projetos), projetos open source (`projects.ts`) e badges verificáveis no Credly.
+ * público: nome, cargo e resumo (Sobre/hero), e-mail e perfis (`library.ts`), as frentes de trabalho (Sobre), as
+ * outras áreas com a stack (Projetos), projetos open source (`projects.ts`) e badges verificáveis no Credly.
  *
  * `work` e `education` saem vazios de propósito: o site não publica empregadores, cargos com datas nem
  * formação. Nada aqui inventa esses dados.
@@ -15,6 +15,13 @@ import { absoluteUrl, pages } from '#lib/routing/paths.ts'
 import { JOB_TITLE } from './structured-data'
 
 export const RESUME_PATH = '/resume.json'
+
+/** Palavras-chave de cada frente, tiradas do texto dela na página Sobre (`about.offer`); o teste confere. */
+const OFFER_KEYWORDS: Record<string, string[]> = {
+  distributed: ['Timeouts', 'Novas tentativas', 'Idempotência', 'Disjuntores', 'Filas'],
+  backend: ['Go', 'Java', 'Node.js', 'API', 'Integrações'],
+  agents: ['Agentes de código', 'Ferramentas', 'Contexto', 'Servidores MCP'],
+}
 
 type Profile = { network: string; username: string; url: string }
 
@@ -43,7 +50,10 @@ export function buildResume(): Resume {
     },
     work: [],
     education: [],
-    skills: t.portfolio.projects.map((area) => ({ name: area.name, keywords: area.stack.split(' / ').map((item) => item.trim()) })),
+    skills: [
+      ...t.about.offer.items.map((area) => ({ name: area.title, keywords: OFFER_KEYWORDS[area.key] ?? [] })),
+      ...t.portfolio.projects.map((area) => ({ name: area.name, keywords: area.stack.split(' / ').map((item) => item.trim()) })),
+    ],
     projects: projects.map((project) => ({
       name: project.name,
       description: t.openSource.projects[project.slug as keyof typeof t.openSource.projects],
