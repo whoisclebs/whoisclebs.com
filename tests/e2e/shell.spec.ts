@@ -79,7 +79,7 @@ test.describe('skip link e navegação por teclado', () => {
   test('header operável por teclado com foco visível (1440 px)', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
-    expect(await walkHeader(page, 10)).toEqual(['whoisclebs', 'Home', 'Sobre', 'Blog', 'Skills', 'Projetos', 'Git', 'Idioma', 'Tema escuro', 'Contato'])
+    expect(await walkHeader(page, 10)).toEqual(['whoisclebs', 'Home', 'Sobre', 'Blog', 'Skills', 'Projetos', 'Idioma', 'Tema escuro', 'GitHub', 'Contato'])
     // Volta para "Blog" e segue o link pelo teclado.
     for (let i = 0; i < 6; i += 1) await page.keyboard.press('Shift+Tab')
     expect((await focusedInfo(page))?.name).toBe('Blog')
@@ -90,6 +90,29 @@ test.describe('skip link e navegação por teclado', () => {
     await expect(nav.getByRole('link', { name: 'Projetos' })).not.toHaveAttribute('aria-current', /.+/)
   })
 
+  test('menu e contato reabrem logo depois de fechar, sem esperar o evento `close`', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await page.goto('/')
+    for (const [button, dialog] of [
+      ['Abrir menu', 'Menu'],
+      ['Contato', 'Fale comigo'],
+    ] as const) {
+      const opener = page.getByRole('banner').getByRole(button === 'Contato' ? 'link' : 'button', { name: button })
+      await opener.click()
+      const open = page.getByRole('dialog', { name: dialog })
+      await expect(open).toBeVisible()
+      // Na mesma tarefa: fecha e pede de novo antes de o navegador avisar que fechou.
+      await page.evaluate((name) => {
+        document.querySelector<HTMLDialogElement>('dialog[open]')?.close()
+        document.querySelector<HTMLElement>(name === 'Contato' ? '.site-header .contact' : '.menu-toggle')?.click()
+      }, button)
+      await page.waitForTimeout(200)
+      await expect(open).toBeVisible()
+      await page.keyboard.press('Escape')
+      await expect(open).toBeHidden()
+    }
+  })
+
   test('no celular os destinos ficam na gaveta: abre pelo teclado, prende o foco, navega; Esc devolve o foco', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/')
@@ -97,7 +120,7 @@ test.describe('skip link e navegação por teclado', () => {
     await page.keyboard.press('Enter')
     const menu = page.getByRole('dialog', { name: 'Menu' })
     await expect(menu).toBeVisible()
-    await expect(menu.getByRole('link')).toHaveText([/Home/, /Sobre/, /Blog/, /Skills/, /Projetos/, /Git/, 'hello@whoisclebs.com'])
+    await expect(menu.getByRole('link')).toHaveText([/Home/, /Sobre/, /Blog/, /Skills/, /Projetos/, 'GitHub', 'hello@whoisclebs.com'])
     expect(await blockingViolations(page)).toEqual([])
     await page.keyboard.press('Escape')
     await expect(menu).toBeHidden()

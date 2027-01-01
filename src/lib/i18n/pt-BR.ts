@@ -5,7 +5,6 @@ export const ptBR = {
   'nav.projects': 'Projetos',
   'nav.writing': 'Blog',
   'nav.skills': 'Skills',
-  'nav.git': 'Git',
   'nav.notes': 'Notas',
   'nav.contact': 'Contato',
   'nav.skip': 'Pular para o conteúdo',

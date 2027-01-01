@@ -7,7 +7,6 @@ export const en: typeof ptBR = {
   'nav.projects': 'Projects',
   'nav.writing': 'Blog',
   'nav.skills': 'Skills',
-  'nav.git': 'Git',
   'nav.notes': 'Notes',
   'nav.contact': 'Contact',
   'nav.skip': 'Skip to content',

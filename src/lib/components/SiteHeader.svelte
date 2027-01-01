@@ -2,7 +2,7 @@
   import { contactEmail } from '$lib/content/identity'
   import { getMessages, locales, type Locale } from '$lib/i18n'
   import { magnet } from '$lib/motion'
-  import { navItems } from '$lib/routing/nav'
+  import { githubHref, navItems } from '$lib/routing/nav'
   import { pagePath, pages, type Alternates } from '$lib/routing/paths'
   import { theme, toggleTheme } from '$lib/theme.svelte'
   import Icon from './Icon.svelte'
@@ -64,8 +64,9 @@
       <button type="button" class="icon-button theme" aria-label={t['theme.dark']} aria-pressed={theme.current === 'dark'} title={t['theme.switch']} onclick={toggleTheme}>
         <span class="theme__moon"><Icon name="moon" /></span><span class="theme__sun"><Icon name="sun" /></span>
       </button>
+      <a class="icon-button github" href={githubHref} rel="noopener noreferrer me" aria-label="GitHub" title="GitHub"><Icon name="github" /></a>
       <a class="button contact" href={contactHref} onclick={openContact} {@attach magnet()}><Icon name="mail" /><span>{t['nav.contact']}</span></a>
-      <button type="button" class="icon-button menu-toggle" aria-label={t['nav.openMenu']} aria-haspopup="dialog" onclick={() => (shell.menu = true)}><Icon name="menu" /></button>
+      <button type="button" class="icon-button menu-toggle" aria-label={t['nav.openMenu']} aria-haspopup="dialog" onclick={() => (shell.menu += 1)}><Icon name="menu" /></button>
     </div>
   </div>
 </header>
@@ -198,6 +199,10 @@
     display: grid !important;
   }
 
+  .github {
+    --icon: 1.4rem;
+  }
+
   .contact {
     min-height: 2.75rem;
     padding: 0 1.23rem;
@@ -290,6 +295,13 @@
       height: 1px;
       overflow: hidden;
       clip-path: inset(50%);
+    }
+  }
+
+  /* No celular o GitHub fica na gaveta. */
+  @media (max-width: 600px) and (scripting: enabled) {
+    .github {
+      display: none;
     }
   }
 

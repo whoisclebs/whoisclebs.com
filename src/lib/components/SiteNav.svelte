@@ -3,7 +3,6 @@
   interface Item {
     href: string
     label: string
-    title?: string
   }
 
   let { items, currentPath, big = false }: { items: Item[]; currentPath: string; big?: boolean } = $props()
@@ -13,7 +12,7 @@
 
 <ul class:big>
   {#each items as item (item.href)}
-    <li><a href={item.href} title={item.title} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+    <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
   {/each}
 </ul>
 
