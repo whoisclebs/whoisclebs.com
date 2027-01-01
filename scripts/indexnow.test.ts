@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { changedUrls, findKey, submit } from './indexnow.mjs'
+import { changedUrls, findKey, pageHashes, submit } from './indexnow.mjs'
 
 const sitemap = (...paths: string[]) => paths.map((path) => `<loc>https://whoisclebs.com${path}</loc>`).join('')
 
@@ -8,15 +8,13 @@ describe('IndexNow', () => {
     expect(findKey()).toMatch(/^[0-9a-f]{32}$/)
   })
 
-  it('lista só as páginas novas, alteradas e removidas', async () => {
-    const build: Record<string, string> = { 'sitemap.xml': sitemap('/', '/sobre/', '/nova/'), 'index.md': 'igual', 'sobre.md': 'depois', 'nova.md': 'nova' }
-    const live: Record<string, string> = { '/sitemap.xml': sitemap('/', '/sobre/', '/antiga/'), '/index.md': 'igual', '/sobre.md': 'antes' }
-    const request = async (url: string) => {
-      const text = live[new URL(url).pathname]
-      return new Response(text ?? '', { status: text === undefined ? 404 : 200 })
-    }
-    expect(await changedUrls((file: string) => build[file] as string, request)).toEqual(['https://whoisclebs.com/sobre/', 'https://whoisclebs.com/nova/', 'https://whoisclebs.com/antiga/'])
-    await expect(changedUrls((file: string) => build[file] as string, async () => new Response('', { status: 503 }))).rejects.toThrow('503')
+  it('lista só as páginas novas, alteradas e removidas', () => {
+    const hashes = (build: Record<string, string>, ...paths: string[]) => pageHashes((file: string) => ({ ...build, 'sitemap.xml': sitemap(...paths) })[file] as string)
+    const before = hashes({ 'index.md': 'igual', 'sobre.md': 'antes', 'antiga.md': 'antiga' }, '/', '/sobre/', '/antiga/')
+    const after = hashes({ 'index.md': 'igual', 'sobre.md': 'depois', 'nova.md': 'nova' }, '/', '/sobre/', '/nova/')
+    expect(changedUrls(before, after)).toEqual(['https://whoisclebs.com/sobre/', 'https://whoisclebs.com/nova/', 'https://whoisclebs.com/antiga/'])
+    expect(changedUrls(after, after)).toEqual([])
+    expect(changedUrls({}, after)).toHaveLength(3)
   })
 
   it('envia host, chave e lista, e falha com a resposta do serviço', async () => {

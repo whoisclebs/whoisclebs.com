@@ -60,16 +60,24 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      # O aviso aos buscadores compara com o site ainda no ar, por isso vem antes do deploy; se falhar, não o impede.
-      - name: List pages that changed
-        id: changed
-        continue-on-error: true
-        run: node scripts/indexnow.mjs changed "$RUNNER_TEMP/changed.json"
       - name: Apply D1 migrations
         run: npx wrangler d1 migrations apply DB --remote
       - name: Deploy Worker
         run: npx wrangler deploy
-      - name: Tell search engines (IndexNow)
-        if: steps.changed.outcome == 'success'
+      # Avisa os buscadores das páginas que mudaram desde o último aviso, guardado no cache. Se falhar, o deploy vale.
+      - uses: actions/cache/restore@v6
         continue-on-error: true
-        run: node scripts/indexnow.mjs submit "$RUNNER_TEMP/changed.json"
+        with:
+          path: ${{ runner.temp }}/indexnow.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-
+      - name: Tell search engines (IndexNow)
+        id: indexnow
+        continue-on-error: true
+        run: node scripts/indexnow.mjs "$RUNNER_TEMP/indexnow.json"
+      - uses: actions/cache/save@v6
+        if: steps.indexnow.outcome == 'success'
+        continue-on-error: true
+        with:
+          path: ${{ runner.temp }}/indexnow.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}

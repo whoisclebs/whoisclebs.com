@@ -107,7 +107,7 @@ na `main`, aplica as migrações do D1 e roda `wrangler deploy`. Secrets do repo
 (Workers Scripts: Edit e D1: Edit) e `CLOUDFLARE_ACCOUNT_ID`. Deploy manual: `npm run build && npx wrangler deploy`.
 
 Cada deploy pelo workflow avisa os buscadores do [IndexNow](https://www.indexnow.org/documentation) das páginas que
-mudaram (`scripts/indexnow.mjs`). A chave é o arquivo `<32 hexadecimais>.txt` em `static/` e não é segredo.
+mudaram desde o último aviso (`scripts/indexnow.mjs`). A chave é o arquivo `<32 hexadecimais>.txt` em `static/` e não é segredo.
 
 ### Domínio
 
