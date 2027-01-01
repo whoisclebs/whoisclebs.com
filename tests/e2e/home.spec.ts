@@ -8,7 +8,7 @@ import { blockingViolations } from './helpers'
  */
 
 const SKILLS = 'https://skills.whoisclebs.com/'
-const hero = (page: Page) => page.getByRole('region', { name: 'Clebson Fonseca' })
+const hero = (page: Page) => page.getByRole('region', { name: 'Clebson Augusto Fonseca' })
 const terminal = (page: Page) => page.getByRole('dialog', { name: 'clebs@joaopessoa' })
 const prompt = (page: Page) => page.getByRole('textbox', { name: 'Comando do terminal' })
 const theme = (page: Page) => page.evaluate(() => document.documentElement.dataset.theme ?? 'light')
@@ -17,7 +17,7 @@ test.describe('abertura', () => {
   test('o H1 fica visível na primeira tela, com a ilustração descrita e os dois caminhos', async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Clebson\s+Fonseca/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Clebson\s+Augusto\s+Fonseca/)
     await expect(page.getByRole('heading', { level: 1 })).toBeInViewport()
     await expect(hero(page).getByRole('img', { name: /O Curioso digita em um computador amarelo/ })).toBeInViewport()
     await expect(hero(page).getByRole('link', { name: 'Ver projetos' })).toHaveAttribute('href', '#projetos')
@@ -168,7 +168,7 @@ test.describe('seções', () => {
     await expect(writing.getByRole('link', { name: 'Ver o blog' })).toHaveAttribute('href', '/escrita/')
 
     const skills = page.getByRole('region', { name: 'Skills para agentes' })
-    await expect(skills.getByRole('link', { name: 'draft-commit' })).toHaveAttribute('href', `${SKILLS}#draft-commit`)
+    await expect(skills.getByRole('link', { name: 'draft-commit' })).toHaveAttribute('href', `${SKILLS}draft-commit/`)
     await expect(skills.getByRole('link', { name: 'Explorar todas as skills' })).toHaveAttribute('href', SKILLS)
   })
 

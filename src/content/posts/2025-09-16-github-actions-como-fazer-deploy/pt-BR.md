@@ -7,8 +7,8 @@ date: 2025-09-16
 readingTime: 6 MIN DE LEITURA
 author: whoisclebs
 excerpt: Aprenda como implantar automaticamente uma aplicação criada com Vite no GitHub Pages usando GitHub Actions.
-cover: https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=1200&q=80
-coverAlt: Tela com fluxo de integração e deploy em ambiente de desenvolvimento
+cover: /cover/github-actions.webp
+coverAlt: Boneco do Octocat, mascote do GitHub, diante de um notebook desfocado
 published: true
 locale: pt-BR
 ---

@@ -21,7 +21,7 @@ import {
 const page = (jsonLd: unknown, body = '') => `<!doctype html><html lang="pt-BR"><head>
 <link rel="canonical" href="https://whoisclebs.com/escrita/x/">
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script></head>
-<body><h1>Título &amp; subtítulo</h1><time datetime="2025-01-02">2 jan 2025</time>${body}<footer>© Clebson A. Fonseca.</footer></body></html>`
+<body><h1>Título &amp; subtítulo</h1><time datetime="2025-01-02">2 jan 2025</time>${body}<footer>© Clebson Augusto Fonseca.</footer></body></html>`
 
 const article = {
   '@context': 'https://schema.org',
@@ -32,7 +32,7 @@ const article = {
       url: 'https://whoisclebs.com/escrita/x/',
       inLanguage: 'pt-BR',
       datePublished: '2025-01-02',
-      author: { '@type': 'Person', name: 'Clebson A. Fonseca' },
+      author: { '@type': 'Person', name: 'Clebson Augusto Fonseca' },
     },
   ],
 }

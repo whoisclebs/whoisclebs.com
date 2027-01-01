@@ -1,6 +1,6 @@
 # whoisclebs.com
 
-Site pessoal de Clebson Augusto: engenharia de software, projetos open source e escrita técnica.
+Site pessoal de Clebson Augusto Fonseca: engenharia de software, projetos open source e escrita técnica.
 
 ## Stack
 

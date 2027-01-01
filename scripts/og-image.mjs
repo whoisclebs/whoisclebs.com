@@ -86,6 +86,6 @@ export async function ogJpeg(svg, art) {
     .toBuffer()
   return sharp(Buffer.from(svg))
     .composite([{ input: picture, left: FRAME.x + inset, top: FRAME.y + inset }])
-    .jpeg({ quality: 80, mozjpeg: true, chromaSubsampling: '4:4:4' })
+    .jpeg({ quality: 76, mozjpeg: true, chromaSubsampling: '4:4:4' })
     .toBuffer()
 }

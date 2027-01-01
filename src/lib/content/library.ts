@@ -5,7 +5,7 @@ import { authorSchema, badgeSchema, boardGameSchema, bookSchema, socialLinkSchem
 
 export const author = authorSchema.parse({
   username: 'whoisclebs',
-  name: 'Clebson A. Fonseca',
+  name: 'Clebson Augusto Fonseca',
   avatar: '/profile/clebson.png',
   bio: 'Engenheiro de software sênior: sistemas distribuídos, backend de alta performance e IA agêntica.',
 })

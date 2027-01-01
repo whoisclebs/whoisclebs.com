@@ -19,8 +19,8 @@ import type { JsonLd } from '$lib/seo'
 export const PERSON_ID = `${SITE_URL}/#person`
 export const WEBSITE_ID = `${SITE_URL}/#website`
 
-/** Nome público usado no título do site e na marca; o hero e o Sobre escrevem "Clebson Fonseca". */
-export const ALTERNATE_NAME = 'Clebson Augusto'
+/** Formas curtas do nome, que outros sites e textos antigos usam, e o apelido. O site escreve sempre o nome inteiro. */
+export const ALTERNATE_NAMES = ['Clebson Augusto', 'Clebson Fonseca', author.username]
 
 /** Cargo declarado no site (pt-BR e en). */
 export const JOB_TITLE: Record<Locale, string> = {
@@ -34,11 +34,12 @@ export function personNode(locale: Locale): JsonLd {
     '@type': 'Person',
     '@id': PERSON_ID,
     name: author.name,
-    alternateName: ALTERNATE_NAME,
+    alternateName: ALTERNATE_NAMES,
     url: absoluteUrl(pages.home['pt-BR']),
     image: absoluteUrl(author.avatar),
     email: `mailto:${contactEmail}`,
     jobTitle: JOB_TITLE[locale],
+    address: { '@type': 'PostalAddress', addressLocality: 'João Pessoa', addressRegion: 'PB', addressCountry: 'BR' },
     sameAs: socialLinks.map((link) => link.href),
   }
 }

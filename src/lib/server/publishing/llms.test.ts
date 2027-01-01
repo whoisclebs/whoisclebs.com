@@ -114,7 +114,7 @@ describe('versão Markdown de cada artigo e nota', () => {
     const md = entryMarkdown(ptPost)
     expect(markdownDocumentIssues(md, ptPost.canonical)).toEqual([])
     expect(md.startsWith(`# ${ptPost.title}\n\n> ${ptPost.excerpt}\n\n`)).toBe(true)
-    for (const line of [`- Canonical: ${ptPost.canonical}`, '- Idioma: pt-BR', `- Publicado em: ${ptPost.date}`, `- Assunto: ${ptPost.topic.label}`, '- Autor: Clebson A. Fonseca (Clebson Augusto), https://whoisclebs.com/sobre/']) {
+    for (const line of [`- Canonical: ${ptPost.canonical}`, '- Idioma: pt-BR', `- Publicado em: ${ptPost.date}`, `- Assunto: ${ptPost.topic.label}`, '- Autor: Clebson Augusto Fonseca, https://whoisclebs.com/sobre/']) {
       expect(md).toContain(`${line}\n`)
     }
     if (ptPost.updated) expect(md).toContain(`- Revisado em: ${ptPost.updated}\n`)
@@ -128,7 +128,7 @@ describe('versão Markdown de cada artigo e nota', () => {
     if (!enPost) throw new Error('sem artigo em inglês')
     const md = entryMarkdown(enPost)
     expect(markdownDocumentIssues(md, enPost.canonical)).toEqual([])
-    for (const line of ['- Language: en', `- Published: ${enPost.date}`, '- Author: Clebson A. Fonseca (Clebson Augusto), https://whoisclebs.com/en/about/']) expect(md).toContain(`${line}\n`)
+    for (const line of ['- Language: en', `- Published: ${enPost.date}`, '- Author: Clebson Augusto Fonseca, https://whoisclebs.com/en/about/']) expect(md).toContain(`${line}\n`)
   })
 
   it('nota tem os mesmos metadados que um artigo em pt-BR', () => {

@@ -74,10 +74,10 @@ for (const path of keyRoutes) {
       return []
     })
     if (path === '/' || path === '/en/') {
-      // O H1 da home é o nome curto; o nome declarado no JSON-LD aparece por extenso no rodapé.
+      // Um nome só: o do JSON-LD, o do rodapé e o do H1 são o mesmo.
       const person = nodes.find((node) => node['@type'] === 'Person')
       await expect(page.getByRole('contentinfo')).toContainText(String(person?.name))
-      expect(h1).toBe('Clebson Fonseca')
+      expect(h1).toBe(String(person?.name))
     } else {
       expect(titled.length).toBeGreaterThan(0)
       for (const title of titled) expect(title).toBe(h1)

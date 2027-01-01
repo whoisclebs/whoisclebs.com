@@ -61,7 +61,7 @@
     <button type="button" class="salute" title={copy.replay} onclick={() => (shell.welcome += 1)}>
       <svg viewBox="0 0 34 33" fill="none" aria-hidden="true"><path d="M3.5 21l10 2.2M10 9l9.3 8M25.5 3.5l1 9.7" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" /></svg>{copy.greeting}
     </button>
-    <h1 id="hero-title" class="dot">{copy.name[0]}<br /> {copy.name[1]}</h1>
+    <h1 id="hero-title" class="dot">{#each copy.name as word, index (word)}{#if index}<br />{/if}{index ? ` ${word}` : word}{/each}</h1>
     <p class="bio">{copy.bio}</p>
     <div class="actions">
       <a class="button button--primary" href="#projetos" {@attach magnet()}><Icon name="folder" />{copy.ctaPrimary}</a>
@@ -167,7 +167,7 @@
   <div class="frame">{@render art('ferramentas', copy.skills.alt)}</div>
   <div>
     <h2 id="skills-title" class="dot">{copy.skills.title}</h2>
-    <p>{copy.skills.before} <a class="skill" href="{skillsUrl(data.locale)}#{homeSkill.name}">{homeSkill.name}</a> {copy.skills.after}</p>
+    <p>{copy.skills.before} <a class="skill" href="{skillsUrl(data.locale)}{homeSkill.name}/">{homeSkill.name}</a> {copy.skills.after}</p>
     <div class="command on-dark"><code>{homeSkill.command}</code><CopyButton value={homeSkill.command} locale={data.locale} /></div>
     <a class="text-link" href={skillsUrl(data.locale)}>{copy.skills.all}</a>
   </div>

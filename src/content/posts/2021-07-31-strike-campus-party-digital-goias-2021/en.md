@@ -8,7 +8,7 @@ date: 2021-07-31
 readingTime: 6 MIN READ
 author: whoisclebs
 excerpt: The Strike project won Hackathon Reboot The World with a digital passport proposal for tourists in Goiás, Brazil.
-cover: https://goias.gov.br/inovacao/wp-content/uploads/sites/26/2021/07/Tela_final_Hackaton2-c34.png
+cover: /cover/strike-campus-party-goias.webp
 coverAlt: Online announcement of the Campus Party Digital Goiás hackathon awards
 published: true
 ---

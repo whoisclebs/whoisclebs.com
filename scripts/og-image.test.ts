@@ -10,7 +10,7 @@ const fonts = loadFonts('.')
 
 describe('imagens Open Graph', () => {
   it('usa as cores da marca, lidas dos tokens', () => {
-    const svg = ogSvg({ colors, fonts, lines: ['Clebson', 'Fonseca'] })
+    const svg = ogSvg({ colors, fonts, lines: ['Clebson', 'Augusto', 'Fonseca'] })
     for (const name of ['gold', 'black', 'cream']) expect(svg).toContain(`fill="${colors[name]}"`)
   })
 
@@ -33,7 +33,7 @@ describe('imagens Open Graph', () => {
   })
 
   it('renderiza JPEG 1200×630 com até 100 KiB', async () => {
-    const jpeg = await ogJpeg(ogSvg({ colors, fonts, lines: ['Clebson', 'Fonseca'] }), 'static/art/oficina-1536.webp')
+    const jpeg = await ogJpeg(ogSvg({ colors, fonts, lines: ['Clebson', 'Augusto', 'Fonseca'] }), 'static/art/oficina-1536.webp')
     const meta = await sharp(jpeg).metadata()
     expect([meta.format, meta.width, meta.height]).toEqual(['jpeg', OG_WIDTH, OG_HEIGHT])
     expect(jpeg.length).toBeLessThanOrEqual(OG_MAX_BYTES)

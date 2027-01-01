@@ -22,7 +22,7 @@ export const LLMS_PATH = '/llms.txt'
 export const LLMS_FULL_PATH = '/llms-full.txt'
 
 const SITE_TITLE = 'whoisclebs.com'
-const SUMMARY = `Site pessoal de ${author.name} (Clebson Augusto), ${JOB_TITLE['pt-BR'].toLocaleLowerCase('pt-BR')}. Reúne artigos, notas curtas e textos dele sobre os próprios projetos de código aberto, com links para o código. Idioma principal: pt-BR; artigos, a página Sobre e as fichas de projeto também existem em inglês, sob /en/.`
+const SUMMARY = `Site pessoal de ${author.name}, ${JOB_TITLE['pt-BR'].toLocaleLowerCase('pt-BR')}. Reúne artigos, notas curtas e textos dele sobre os próprios projetos de código aberto, com links para o código. Idioma principal: pt-BR; artigos, a página Sobre e as fichas de projeto também existem em inglês, sob /en/.`
 
 /** Todos os projetos foram conferidos em alguma data; a mais recente vai para a seção "Limites". */
 const LATEST_CHECK = [...projects.map((project) => project.statusCheckedAt), ...caseStudies.map((study) => study.checkedAt)].sort().at(-1)
@@ -138,7 +138,7 @@ export function profileSection(): string {
     metaLines([
       ['Canonical', absoluteUrl(pages.about['pt-BR'])],
       ['Idioma', 'pt-BR (versão em inglês: ' + absoluteUrl(pages.about.en) + ')'],
-      ['Nome', `${author.name} (também Clebson Augusto)`],
+      ['Nome', author.name],
       ['Cargo', JOB_TITLE['pt-BR']],
       ['E-mail', contactEmail],
       ['Currículo', absoluteUrl(RESUME_PATH)],
@@ -179,7 +179,7 @@ export function caseSection(study: CaseStudy): string {
     metaLines([
       ['Canonical', absoluteUrl(projectPath(study.slug, 'pt-BR'))],
       ['Idioma', 'pt-BR'],
-      ['Autor', `${author.name} (Clebson Augusto), autor do projeto`],
+      ['Autor', `${author.name}, autor do projeto`],
       ['Revisado em', study.checkedAt],
       ['Revisão do código citada', `${study.revision.sha.slice(0, 7)} (${study.revision.date}) ${study.revision.url}`],
       ['Repositório', project?.repo],
@@ -262,7 +262,7 @@ function entryMeta(entry: Post | Note, kind: EntryKind, labels: Locale, variant:
     [label.revised, entry.updated],
     [label.translation, translation?.canonical],
     [label.topic, entry.topic.label],
-    [label.author, variant === 'markdown' ? `${author.name} (Clebson Augusto), ${absoluteUrl(pages.about[entry.locale])}` : undefined],
+    [label.author, variant === 'markdown' ? `${author.name}, ${absoluteUrl(pages.about[entry.locale])}` : undefined],
   ])
 }
 
