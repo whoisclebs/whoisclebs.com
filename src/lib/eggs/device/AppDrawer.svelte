@@ -71,7 +71,7 @@
   }
 </script>
 
-<nav class="drawer" class:drawer--launching={launching} aria-label={t.device.drawer} tabindex="-1" bind:this={root}>
+<nav class={['drawer', { 'drawer--launching': launching }]} aria-label={t.device.drawer} tabindex="-1" bind:this={root}>
   <div class="drawer__status" aria-hidden="true">
     <span>{clock}</span>
   </div>
@@ -79,19 +79,18 @@
     {#each apps as app, index (app.id)}
       <li class="drawer__cell" style:--i={index}>
         {#if app.kind === 'action'}
-          <button class="app" class:app--launching={launching === app.id} type="button" aria-pressed={app.action === 'neon' ? eggs.neon : theme.current === 'dark'} onclick={() => onAction(app)}>
+          <button class={['app', { 'app--launching': launching === app.id }]} type="button" aria-pressed={app.action === 'neon' ? eggs.neon : theme.current === 'dark'} onclick={() => onAction(app)}>
             <AppIcon glyph={app.glyph} tint={app.tint} />
             <span class="app__label">{app.label}</span>
           </button>
         {:else if app.kind === 'external'}
-          <a class="app" class:app--launching={launching === app.id} href={app.href} target="_blank" rel="noopener noreferrer" onclick={(event) => onLink(app, event)}>
+          <a class={['app', { 'app--launching': launching === app.id }]} href={app.href} target="_blank" rel="noopener noreferrer" onclick={(event) => onLink(app, event)}>
             <AppIcon glyph={app.glyph} tint={app.tint} />
             <span class="app__label">{app.label}<span class="visually-hidden"> ({t.device.newTab})</span></span>
           </a>
         {:else}
           <a
-            class="app"
-            class:app--launching={launching === app.id}
+            class={['app', { 'app--launching': launching === app.id }]}
             href={app.href}
             data-sveltekit-reload={app.kind === 'feed' ? '' : undefined}
             onclick={(event) => onLink(app, event)}

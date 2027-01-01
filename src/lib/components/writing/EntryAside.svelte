@@ -20,7 +20,7 @@
 
 <section class="entry__aside aside" aria-labelledby={id}>
   <h2 {id} class="eyebrow aside__title">{title}</h2>
-  <ul class="aside__list list-reset" class:aside__list--mono={mono}>
+  <ul class={['aside__list list-reset', { 'aside__list--mono': mono }]}>
     {#each items as item (item.href)}
       <li>
         <a href={item.href} rel={external ? 'noopener noreferrer' : undefined}>{item.label}</a>

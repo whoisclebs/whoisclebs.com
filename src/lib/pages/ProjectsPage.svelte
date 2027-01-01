@@ -63,7 +63,7 @@
   </div>
   <ol class="cases list-reset">
     {#each data.projects as project (project.slug)}
-      {@const primary = project.caseStudy?.href ?? project.href}
+      {const primary = $derived(project.caseStudy?.href ?? project.href)}
       <li class="case-entry" data-case={project.caseStudy ? 'true' : undefined}>
         <h3 class="case-entry__name">
           <a href={primary} hreflang={project.caseStudy?.hreflang}>{project.name}</a>

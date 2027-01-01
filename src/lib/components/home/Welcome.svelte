@@ -89,7 +89,7 @@
 
 {#if shown}
   <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions (o botão Pular e as teclas fazem o mesmo) -->
-  <div class="welcome" class:leaving onclick={hide}>
+  <div class={['welcome', { leaving }]} onclick={hide}>
     <span class="hello" aria-hidden="true">{word}</span>
     <button bind:this={skip} type="button">{t['welcome.skip']} <Icon name="close" /></button>
   </div>

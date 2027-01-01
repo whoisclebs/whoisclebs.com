@@ -15,7 +15,7 @@
   import type { Locale } from '$lib/i18n'
   import OpenBook from './OpenBook.svelte'
   import SpineFace from './SpineFace.svelte'
-  import { fillerShape, shelfLayout, shortTitle, spineShape } from './spine'
+  import { fillerShape, shelfLayout, shortTitle, spineShape, surname } from './spine'
 
   type Book = (typeof libraryBooks)[number]
 
@@ -166,17 +166,17 @@
     <ul class="shelf__row list-reset">
       {#each slots as slot, position (position)}
         {#if slot.kind === 'book'}
-          {@const book = books[slot.index]}
-          {@const shape = shapes[slot.index]}
+          {const book = $derived(books[slot.index])}
+          {const shape = $derived(shapes[slot.index])}
           {#if book && shape}
-            {@const name = `${book.title}, ${book.author}`}
+            <!-- O mesmo texto da lombada, para o comando de voz achar o livro pelo que se lê nela. -->
+            {const name = $derived(`${shortTitle(book.title)}, ${surname(book.author)}`)}
             <li class="shelf__slot">
               {#if enhanced}
                 <button
                   bind:this={spineEls[slot.index]}
                   type="button"
-                  class="volume"
-                  class:is-out={active === slot.index}
+                  class={['volume', { 'is-out': active === slot.index }]}
                   style:width="{shape.width}px"
                   style:height="{shape.height}px"
                   aria-label={name}
@@ -204,8 +204,8 @@
             </li>
           {/if}
         {:else}
-          {@const filler = fillerShape(slot.seed)}
-          <li class="shelf__slot" class:shelf__slot--wide={slot.wideOnly} aria-hidden="true">
+          {const filler = $derived(fillerShape(slot.seed))}
+          <li class={['shelf__slot', { 'shelf__slot--wide': slot.wideOnly }]} aria-hidden="true">
             <span class="filler" style:width="{filler.width}px" style:height="{filler.height}px" style:--spine={filler.color} style:--ink={filler.ink}>
               {#each filler.bands as band, i (i)}
                 <span class="filler__band" style:top="{band.at}%" style:height="{band.size}px"></span>

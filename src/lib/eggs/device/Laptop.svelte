@@ -120,9 +120,9 @@
         <div class="deck__grille deck__grille--right"></div>
         <div class="deck__keys">
           {#each KEY_ROWS as row, r (r)}
-            <div class="deck__row" class:deck__row--fn={r === 0}>
+            <div class={['deck__row', { 'deck__row--fn': r === 0 }]}>
               {#each row as size, c (c)}
-                <span class="deck__key" class:deck__key--id={r === 0 && c === row.length - 1} style:flex-grow={size}></span>
+                <span class={['deck__key', { 'deck__key--id': r === 0 && c === row.length - 1 }]} style:flex-grow={size}></span>
               {/each}
             </div>
           {/each}
@@ -177,7 +177,7 @@
       <span class="glass__cam"></span>
       <div class="glass__panel">
         {#if terminalMounted}
-          <div class="display__term" class:display__term--on={phase === 'on'}>
+          <div class={['display__term', { 'display__term--on': phase === 'on' }]}>
             <Terminal bind:this={terminal} {catalog} onclose={close} />
           </div>
         {/if}

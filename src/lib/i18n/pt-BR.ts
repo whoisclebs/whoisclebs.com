@@ -264,7 +264,7 @@ export const ptBR = {
       otter: 'lontra online.',
     },
     game: {
-      cartridge: 'Abrir o console de bolso',
+      cartridge: 'Snake: abrir o console de bolso',
       title: 'Serpente',
       record: 'Recorde',
       idle: 'Start para começar',

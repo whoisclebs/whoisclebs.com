@@ -127,7 +127,7 @@
     <ul class="works list-reset">
       {#each featuredProjects as project, index (project.key)}
         <li>
-          <a class="work" class:current={scene === index} href={project.href} rel="noopener noreferrer" onpointerenter={() => (scene = index)} onfocus={() => (scene = index)}>
+          <a class={['work', { current: scene === index }]} href={project.href} rel="noopener noreferrer" onpointerenter={() => (scene = index)} onfocus={() => (scene = index)}>
             <img class="work__logo" src={project.image.src} width={project.image.width} height={project.image.height} loading="lazy" alt="" />
             <div>
               <h3>{project.name}</h3>
@@ -140,7 +140,7 @@
       {/each}
     </ul>
     <div class="art-stack" aria-hidden="true">
-      {#each projectArt as name, index (name)}<div class="print" class:shown={scene === index}>{@render art(name)}</div>{/each}
+      {#each projectArt as name, index (name)}<div class={['print', { shown: scene === index }]}>{@render art(name)}</div>{/each}
     </div>
   </div>
 </section>

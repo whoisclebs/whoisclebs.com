@@ -159,11 +159,11 @@
     {/each}
   </div>
 
-  <button class="stage" type="button" aria-label={rollLabel} onclick={roll}>
+  <button class="stage" type="button" onclick={roll}>
+    <span class="visually-hidden">{rollLabel}</span>
     {#each dice as die, i (i)}
       <span
-        class="slot"
-        class:slot--out={!rolling && outcome && outcome.rolls.length > 1 && outcome.kept !== i}
+        class={['slot', { 'slot--out': !rolling && outcome && outcome.rolls.length > 1 && outcome.kept !== i }]}
         style:--hop={`${(-die.hop * radius * 0.42).toFixed(1)}px`}
         style:--shade={(1 - die.hop * 0.45).toFixed(3)}
       >
@@ -177,7 +177,7 @@
 
   <div class="result" aria-live="polite" aria-atomic="true">
     {#if outcome && !rolling}
-      <p class="result__value" class:crit={outcome.value === 20} class:fumble={outcome.value === 1}>
+      <p class={['result__value', { crit: outcome.value === 20, fumble: outcome.value === 1 }]}>
         <span class="visually-hidden">{labels.result}</span>
         {outcome.value}
       </p>

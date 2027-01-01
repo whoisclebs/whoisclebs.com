@@ -4,17 +4,18 @@
   (`cqw`/`cqh`), então a lombada fica igual em qualquer escala.
 -->
 <script lang="ts">
+  import { surname } from './spine'
+
   let { title, author, color, ink }: { title: string; author: string; color: string; ink: string } = $props()
 
-  // Na lombada vai só o sobrenome, como nas edições de verdade; o nome inteiro está no rótulo do botão.
-  const surname = $derived(author.trim().split(/\s+/).at(-1) ?? author)
+  const last = $derived(surname(author))
 </script>
 
-<span class="spine" style:--spine={color} style:--ink={ink} style:--title-len={Math.max(title.length, 8)} style:--author-len={Math.max(surname.length, 4)} aria-hidden="true">
+<span class="spine" style:--spine={color} style:--ink={ink} style:--title-len={Math.max(title.length, 8)} style:--author-len={Math.max(last.length, 4)} aria-hidden="true">
   <span class="spine__body">
     <span class="spine__rule"></span>
     <span class="spine__title">{title}</span>
-    <span class="spine__author">{surname}</span>
+    <span class="spine__author">{last}</span>
     <span class="spine__rule"></span>
   </span>
 </span>
