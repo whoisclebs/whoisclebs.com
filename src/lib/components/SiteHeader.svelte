@@ -107,14 +107,22 @@
   }
 
   .brand {
+    --brand: clamp(10.8rem, 13.4vw, 12.3rem);
+
     flex: none;
-    width: clamp(10.8rem, 13.4vw, 12.3rem);
+    width: var(--brand);
     padding-block: 0.4rem;
   }
 
-  /* "whoisclebs / skills" é 1,42 vez mais largo: as letras ficam do mesmo tamanho. */
+  /*
+   * "whoisclebs / skills" é 1,42 vez mais largo: as letras ficam do mesmo tamanho. A margem desconta a sobra,
+   * para o menu não sair do lugar quando se passa de um site para o outro.
+   */
   .site-header--skills .brand {
-    width: clamp(15.35rem, 19.05vw, 17.5rem);
+    --brand-skills: clamp(15.35rem, 19.05vw, 17.5rem);
+
+    width: var(--brand-skills);
+    margin-inline-end: calc(var(--brand) - var(--brand-skills));
   }
 
   .site-nav {
@@ -238,7 +246,7 @@
     display: none;
   }
 
-  @media (min-width: 991px) and (max-width: 1140px) {
+  @media (min-width: 991px) and (max-width: 1240px) {
     .site-nav {
       --nav-gap: 1rem;
     }
@@ -250,9 +258,17 @@
     .contact {
       padding-inline: 0.9rem;
     }
+  }
 
+  @media (min-width: 991px) and (max-width: 1140px) {
     .site-header--skills .brand {
-      width: 12rem;
+      --brand-skills: 12rem;
+    }
+  }
+
+  @media (max-width: 990px) {
+    .site-header--skills .brand {
+      margin-inline-end: 0;
     }
   }
 
