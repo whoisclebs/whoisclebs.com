@@ -7,7 +7,6 @@ export const en: typeof ptBR = {
   'nav.projects': 'Projects',
   'nav.writing': 'Blog',
   'nav.skills': 'Skills',
-  'nav.git': 'Git',
   'nav.notes': 'Notes',
   'nav.contact': 'Contact',
   'nav.skip': 'Skip to content',
@@ -122,6 +121,8 @@ export const en: typeof ptBR = {
     desk: {
       alt: 'O Curioso types on a yellow computer overlooking the coast of João Pessoa.',
       terminal: 'Open terminal',
+      /** O que o computador do desenho digita ao passar o mouse: até 5 letras. */
+      typed: 'open',
       theme: 'Switch theme',
       writing: 'Read the blog',
       about: 'About me',
@@ -149,7 +150,10 @@ export const en: typeof ptBR = {
   },
   desk: {
     title: 'clebs@joaopessoa',
-    hint: 'Choose a destination or enter a command.',
+    hint: 'Type a command or press a key.',
+    keysLabel: 'Ready-made commands',
+    /** Comandos de `eggs/terminal/commands.ts`; a última tecla é a vermelha. */
+    keys: ['help', 'projects', 'articles', 'now', 'games', 'roll d20'],
     open: 'Open terminal',
     close: 'Close terminal',
     section: 'Workbench',
@@ -398,7 +402,7 @@ export const en: typeof ptBR = {
       'I still love playing with servers, but now I do it professionally, on distributed systems, high-performance backends and agentic AI. I have also built payment integrations and observability.',
       'When I am not immersed in code, you will probably find me exploring game worlds, consuming fantasy universes, tinkering with automation, or contributing to an open project.',
     ],
-    dndAlt: 'Clebson in a pixel art RPG adventure completing a quest',
+    playAlt: 'O Curioso at the controls of an arcade cabinet, among pixel coins and hearts.',
     portraitAlt: 'Portrait of Clebson Fonseca',
     portraitCaption: 'Clebson Fonseca',
     eventAlt: 'Team on the Microlearning stage, Campus Party',

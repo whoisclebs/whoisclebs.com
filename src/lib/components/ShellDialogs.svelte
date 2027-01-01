@@ -7,7 +7,7 @@
   import { contactEmail, mainProfiles } from '$lib/content/identity'
   import { getMessages, type Locale } from '$lib/i18n'
   import { lightDismiss, magnet } from '$lib/motion'
-  import { navItems } from '$lib/routing/nav'
+  import { githubHref, navItems } from '$lib/routing/nav'
   import CopyButton from './CopyButton.svelte'
   import Icon from './Icon.svelte'
   import SiteNav from './SiteNav.svelte'
@@ -23,34 +23,39 @@
   let innerHeight = $state(0)
   const quick = $derived(innerHeight > 0 && scrollY >= Math.min(innerHeight * 0.6, 480))
 
-  function sync(dialog: HTMLDialogElement, open: boolean) {
-    if (open && !dialog.open) dialog.showModal()
-    else if (!open && dialog.open) dialog.close()
-  }
+  // Só pedidos feitos com a moldura montada abrem alguma coisa.
+  const before = { menu: shell.menu, contact: shell.contact }
 
-  $effect(() => sync(menu, shell.menu))
-  $effect(() => sync(contact, shell.contact))
+  $effect(() => {
+    if (shell.menu !== before.menu && !menu.open) menu.showModal()
+  })
+  $effect(() => {
+    if (shell.contact === before.contact) return
+    menu.close()
+    if (!contact.open) contact.showModal()
+  })
 
   onNavigate(() => {
-    shell.menu = false
-    shell.contact = false
+    menu.close()
+    contact.close()
   })
 </script>
 
 <svelte:window bind:scrollY bind:innerHeight />
 
 {#if quick}
-  <button type="button" class="quick" aria-label={t['nav.openMenu']} aria-haspopup="dialog" onclick={() => (shell.menu = true)} {@attach magnet()}><Icon name="menu" /></button>
+  <button type="button" class="quick" aria-label={t['nav.openMenu']} aria-haspopup="dialog" onclick={() => (shell.menu += 1)} {@attach magnet()}><Icon name="menu" /></button>
 {/if}
 
-<dialog bind:this={menu} class="menu on-dark" aria-label="Menu" onclose={() => (shell.menu = false)} {@attach lightDismiss}>
+<dialog bind:this={menu} class="menu on-dark" aria-label="Menu" {@attach lightDismiss}>
   <button type="button" class="icon-button menu__close" aria-label={t['nav.closeMenu']} onclick={() => menu.close()}><Icon name="close" /></button>
   <p class="menu__label">Menu</p>
   <nav class="menu__nav" aria-label={t['nav.primaryMobile']}><SiteNav items={navItems(locale)} {currentPath} big /></nav>
+  <a class="menu__github" href={githubHref} rel="noopener noreferrer me"><Icon name="github" />GitHub</a>
   <a class="menu__mail" href="mailto:{contactEmail}">{contactEmail}</a>
 </dialog>
 
-<dialog bind:this={contact} class="contact" aria-labelledby="contact-title" onclose={() => (shell.contact = false)} {@attach lightDismiss}>
+<dialog bind:this={contact} class="contact" aria-labelledby="contact-title" {@attach lightDismiss}>
   <button type="button" class="icon-button contact__close" aria-label={t['dialog.close']} onclick={() => contact.close()}><Icon name="close" /></button>
   <img class="art-ink" src="/art/mensagem.svg" width="112" height="94" alt="" loading="lazy" />
   <h2 id="contact-title">{t['dialog.contactTitle']}</h2>
@@ -149,9 +154,12 @@
     letter-spacing: -0.048em;
   }
 
+  .menu__github,
   .menu__mail {
-    display: inline-flex;
+    display: flex;
     align-items: center;
+    gap: 0.6rem;
+    width: max-content;
     min-height: 44px;
   }
 
@@ -231,6 +239,7 @@
       color: var(--p-black);
     }
 
+    .menu__github:hover,
     .menu__mail:hover {
       text-decoration: underline;
     }

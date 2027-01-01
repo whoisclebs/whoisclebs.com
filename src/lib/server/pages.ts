@@ -2,6 +2,7 @@
  * Dados de cada página, por idioma. Rotas PT e EN chamam as mesmas funções; cada uma devolve `seo`
  * próprio (title, description, canonical com barra final, hreflang) — nenhuma herda o da home.
  */
+import { projectStatusLabels } from '$lib/content/project-status'
 import { error } from '@sveltejs/kit'
 import { contactEmail } from '$lib/content/identity'
 import { legal } from '$lib/content/legal'
@@ -129,7 +130,7 @@ export function terminalCatalog(locale: Locale): TerminalCatalog {
       slug: project.slug,
       name: project.name,
       description: project.description,
-      status: project.status,
+      status: projectStatusLabels[locale][project.status].toLowerCase(),
       language: project.technologies.join(', '),
       href: project.href,
       repo: project.repo,

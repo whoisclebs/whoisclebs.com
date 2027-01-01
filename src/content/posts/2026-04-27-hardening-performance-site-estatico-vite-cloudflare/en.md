@@ -8,8 +8,8 @@ date: 2026-04-27
 readingTime: 20 MIN READ
 author: whoisclebs
 excerpt: A technical study about editorial rebranding, Markdown content, safe supply chain, TypeScript 6, critical CSS, image optimization, and Cloudflare for a static site.
-cover: /cover/d&d.png
-coverAlt: Pixel art illustration of a completed quest in a fantasy scene
+cover: /art/ferramentas.webp
+coverAlt: O Curioso testing a fit on the blue cube next to an open toolbox
 published: false
 ---
 

@@ -93,6 +93,37 @@ test.describe('terminal num diálogo', () => {
     await expect(trigger).toBeFocused()
   })
 
+  test('as teclas do gabinete rodam o comando escrito nelas e devolvem o foco à linha', async ({ page }) => {
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.keyboard.press('/')
+    await expect(prompt(page)).toBeFocused()
+    const keys = terminal(page).getByRole('list', { name: 'Comandos prontos' }).getByRole('button')
+    const log = terminal(page).getByRole('log')
+    for (const command of await keys.allTextContents()) {
+      await keys.getByText(command, { exact: true }).click()
+      await expect(log).toContainText(`$ ${command}`)
+    }
+    await expect(log).not.toContainText('comando não encontrado')
+    await expect(prompt(page)).toBeFocused()
+  })
+
+  test('no toque abre sem chamar o teclado; as teclas funcionam e nada passa da tela', async ({ browser }) => {
+    const context = await browser.newContext({ viewport: { width: 320, height: 640 }, hasTouch: true, isMobile: true })
+    const page = await context.newPage()
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await hero(page).getByRole('button', { name: 'Abrir terminal' }).tap()
+    await expect(prompt(page)).toBeVisible()
+    await expect(prompt(page)).not.toBeFocused()
+    await terminal(page).getByRole('button', { name: 'agora' }).tap()
+    await expect(terminal(page).getByRole('log')).toContainText('$ agora')
+    await expect(prompt(page)).not.toBeFocused()
+    const box = (await terminal(page).boundingBox())!
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(320)
+    expect(box.y + box.height).toBeLessThanOrEqual(640)
+    await context.close()
+  })
+
   test('/ abre; exit fecha; o computador da mesa também abre', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' })
     await page.keyboard.press('/')

@@ -5,7 +5,6 @@ export const ptBR = {
   'nav.projects': 'Projetos',
   'nav.writing': 'Blog',
   'nav.skills': 'Skills',
-  'nav.git': 'Git',
   'nav.notes': 'Notas',
   'nav.contact': 'Contato',
   'nav.skip': 'Pular para o conteúdo',
@@ -120,6 +119,8 @@ export const ptBR = {
     desk: {
       alt: 'O Curioso digita em um computador amarelo diante da orla de João Pessoa.',
       terminal: 'Abrir terminal',
+      /** O que o computador do desenho digita ao passar o mouse: até 5 letras. */
+      typed: 'abrir',
       theme: 'Mudar tema',
       writing: 'Ler o blog',
       about: 'Sobre mim',
@@ -147,7 +148,10 @@ export const ptBR = {
   },
   desk: {
     title: 'clebs@joaopessoa',
-    hint: 'Escolha um destino ou digite um comando.',
+    hint: 'Digite um comando ou aperte uma tecla.',
+    keysLabel: 'Comandos prontos',
+    /** Comandos de `eggs/terminal/commands.ts`; a última tecla é a vermelha. */
+    keys: ['help', 'projetos', 'artigos', 'agora', 'jogos', 'roll d20'],
     open: 'Abrir terminal',
     close: 'Fechar terminal',
     section: 'Bancada',
@@ -396,7 +400,7 @@ export const ptBR = {
       'Hoje continuo amando brincar com servidores, mas faço isso no dia a dia como trabalho, com sistemas distribuídos, backend de alta performance e IA agêntica. Também fiz integrações de pagamento e observabilidade.',
       'Quando não estou imerso em código, você provavelmente vai me encontrar explorando mundos em jogos, consumindo universos fantásticos, mexendo em automações ou contribuindo com algum projeto aberto.',
     ],
-    dndAlt: 'Clebson em uma aventura pixel art de RPG concluindo uma quest',
+    playAlt: 'O Curioso no controle de um fliperama, entre moedas e corações de pixel.',
     portraitAlt: 'Retrato de Clebson Fonseca',
     portraitCaption: 'Clebson Fonseca',
     eventAlt: 'Equipe no palco do Microlearning, Campus Party',

@@ -79,7 +79,14 @@
       alt={copy.desk.alt}
       fetchpriority="high"
     />
-    <button type="button" class="object screen js" aria-haspopup="dialog" onclick={() => terminal.open()}><span>{copy.desk.terminal}</span></button>
+    <button type="button" class="object screen js" aria-haspopup="dialog" aria-label={copy.desk.terminal} onclick={(event) => terminal.open(event.currentTarget)}></button>
+    <!-- A tela do computador, nas coordenadas do desenho: o remendo da cor da tela apaga o cursor pintado, e ao
+         passar o mouse o computador digita a palavra depois do ">". -->
+    <svg class="crt js" viewBox="0 0 1536 1024" aria-hidden="true">
+      <rect class="crt__patch" x="387" y="574" width="49" height="20" />
+      <text x="392" y="587">{#each copy.desk.typed as letter, index (index)}<tspan style:--i={index}>{letter}</tspan>{/each}</text>
+      <rect class="crt__cursor" x="391" y="578.5" width="41" height="11" rx="2.5" style:--n={copy.desk.typed.length} />
+    </svg>
     <button type="button" class="object sun js" aria-pressed={theme.current === 'dark'} aria-label={t['theme.dark']} onclick={toggleTheme}><span aria-hidden="true">{copy.desk.theme}</span></button>
     <a class="object notebook" href={pages.writing[data.locale]}><span>{copy.desk.writing}</span></a>
     <a class="object cup" href={pages.about[data.locale]}><span>{copy.desk.about}</span></a>
@@ -346,28 +353,62 @@
     transform: translate(-50%, -8px);
   }
 
+  /* O contorno do vidro no desenho, que é visto de lado. */
   .screen {
-    left: 18.6%;
-    top: 35%;
-    width: 20%;
-    height: 29%;
-    border-radius: 22%;
+    left: 18%;
+    top: 34%;
+    width: 21.6%;
+    height: 32%;
+    border-radius: 14%;
   }
 
-  .screen::after {
-    content: '';
+  .crt {
     position: absolute;
-    left: 32%;
-    top: 73%;
-    width: 15%;
-    height: 3%;
-    background: var(--p-cream);
-    animation: blink 1.6s steps(1, end) 12;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .crt__patch {
+    fill: #1a1824; /* a tinta da tela no desenho */
+    opacity: 0;
+    animation: blink 1.2s steps(1, end) 16;
+  }
+
+  .crt text {
+    fill: #fbf2e3;
+    font: 700 40px var(--font-mono);
+  }
+
+  .crt tspan,
+  .crt__cursor {
+    opacity: 0;
+  }
+
+  .crt__cursor {
+    fill: #fbf2e3;
+  }
+
+  .screen:focus-visible + .crt {
+    .crt__patch {
+      opacity: 1;
+      animation: none;
+    }
+
+    tspan,
+    .crt__cursor {
+      opacity: 1;
+    }
+
+    .crt__cursor {
+      transform: translateX(calc(var(--n) * 24px));
+    }
   }
 
   @keyframes blink {
     50% {
-      opacity: 0.25;
+      opacity: 1;
     }
   }
 
@@ -443,9 +484,22 @@
       transform: translate(-50%, -8px);
     }
 
-    .screen:hover::after {
-      background: var(--p-gold);
-      animation: none;
+    .screen:hover + .crt {
+      .crt__patch {
+        opacity: 1;
+        animation: none;
+      }
+
+      tspan {
+        opacity: 1;
+        transition: opacity 0s calc(var(--i) * 70ms + 60ms);
+      }
+
+      .crt__cursor {
+        opacity: 1;
+        transform: translateX(calc(var(--n) * 24px));
+        transition: transform calc(var(--n) * 70ms) steps(var(--n), end);
+      }
     }
 
     .sun:hover {
@@ -1165,10 +1219,11 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .screen::after {
+    .crt__patch {
       animation: none;
     }
 
+    .screen:hover + .crt :is(tspan, .crt__cursor),
     .print,
     .work__star,
     .work__logo,

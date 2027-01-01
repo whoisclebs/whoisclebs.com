@@ -6,8 +6,8 @@ date: 2026-04-27
 readingTime: 22 MIN DE LEITURA
 author: whoisclebs
 excerpt: Um estudo técnico sobre rebranding editorial, conteúdo em Markdown, supply chain seguro, TypeScript 6, CSS crítico, otimização de imagens e Cloudflare em um site estático.
-cover: /cover/d&d.png
-coverAlt: Ilustração pixel art de uma quest concluída em um cenário fantástico
+cover: /art/ferramentas.webp
+coverAlt: O Curioso testa um encaixe no cubo azul ao lado da caixa de ferramentas
 published: false
 locale: pt-BR
 translationKey: hardening-performance-site-estatico-vite-cloudflare

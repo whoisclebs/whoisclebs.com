@@ -36,8 +36,9 @@ function location(response: APIResponse): string {
   return new URL(value, 'http://placeholder').pathname
 }
 
-test('o inventário tem as 55 URLs da baseline', () => {
-  expect(inventory).toHaveLength(55)
+// A baseline tinha 55; `/cover/d&d.png` saiu de propósito, com a ilustração que o site deixou de usar.
+test('o inventário tem as 54 URLs que continuam valendo', () => {
+  expect(inventory).toHaveLength(54)
 })
 
 for (const path of inventory) {
@@ -56,10 +57,15 @@ for (const path of inventory) {
   })
 }
 
-test('caminho com & sem codificar chega ao mesmo arquivo', async ({ request }) => {
-  const response = await request.get('/cover/d&d.png')
-  expect(response.status()).toBe(200)
-  expect(response.headers()['content-type']).toContain('image/png')
+test('ícones: os endereços citados na página e o /favicon.ico, que o navegador pede sozinho, existem', async ({ page, request }) => {
+  await page.goto('/')
+  const icons = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''))
+  expect(icons).toHaveLength(3)
+  for (const href of [...icons, '/favicon.ico']) {
+    const response = await request.get(new URL(href, page.url()).href)
+    expect(response.status(), href).toBe(200)
+    expect(response.headers()['content-type'], href).toMatch(/^image\//)
+  }
 })
 
 test('rota inexistente devolve 404 real com página própria', async ({ request, page }) => {
