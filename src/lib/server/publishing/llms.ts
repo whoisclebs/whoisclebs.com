@@ -14,7 +14,7 @@ import type { Project } from '#lib/content/schema.ts'
 import { featuredProjects, homeSkill, repositories, skillsUrl, type FeaturedProject } from '#lib/content/showcase.ts'
 import { caseStudies } from '#lib/content/cases/index.ts'
 import type { CaseStudy } from '#lib/content/case-schema.ts'
-import { MCP_PATH } from '#lib/publishing/checks.ts'
+import { MCP_CARD_PATH, MCP_PATH } from '#lib/publishing/checks.ts'
 import { absoluteUrl, markdownPath, pages, projectPath, SITE_URL } from '#lib/routing/paths.ts'
 import { RESUME_PATH } from './resume'
 import { JOB_TITLE } from './structured-data'
@@ -54,7 +54,7 @@ export function llmsIndex(): string {
     '',
     `> ${SUMMARY}`,
     '',
-    'Artigos e notas têm uma versão em Markdown na mesma URL da página, com `.md` no lugar da barra final (por exemplo, /notas/<slug>.md). Os links das seções de artigos e notas apontam para essa versão, que abre com título, resumo, página canônica, idioma, datas, assunto e autor. Os demais links apontam para a página HTML canônica, que traz JSON-LD.',
+    'Toda página tem uma versão em Markdown: peça a mesma URL com `Accept: text/markdown` ou troque a barra final por `.md` (por exemplo, /sobre.md e /notas/<slug>.md; a da home é /index.md). Os links das seções de artigos e notas apontam para essa versão, que abre com título, resumo, página canônica, idioma, datas, assunto e autor. Os demais links apontam para a página HTML canônica, que traz JSON-LD.',
     '',
     '## Perfil',
     '',
@@ -90,6 +90,7 @@ export function llmsIndex(): string {
     '',
     item('Conteúdo completo (Markdown)', absoluteUrl(LLMS_FULL_PATH), 'Perfil, estudos de caso, artigos e notas num arquivo só, com uma seção "Limites" sobre o que o site não afirma.'),
     item('Servidor MCP somente leitura (Streamable HTTP)', absoluteUrl(MCP_PATH), MCP_NOTE),
+    item('Cartão do servidor MCP (JSON)', absoluteUrl(MCP_CARD_PATH), 'Descrição do servidor e endereço de conexão, para clientes que descobrem servidores sozinhos.'),
     item('Sitemap', absoluteUrl('/sitemap.xml'), 'Todas as páginas HTML canônicas.'),
     item('RSS dos artigos (pt-BR)', absoluteUrl('/rss/blog.xml')),
     item('RSS dos artigos (en)', absoluteUrl('/rss/blog-en.xml')),
@@ -369,7 +370,7 @@ function limitsSection(): string {
     '- Cases, notas e a página de contato existem só em português; o inglês cobre home, sobre, projetos (fichas), artigos, livros, hobbies e páginas legais.',
     '- Artigos antigos contam eventos datados (hackathons, versões anteriores do site); valem para a data em que foram publicados.',
     '- Opiniões e exemplos são educacionais, sem garantia, conforme os Termos de Uso.',
-    `- llms.txt e llms-full.txt seguem uma proposta de descoberta (https://llmstxt.org), não um padrão. Não há garantia de que buscadores ou modelos leiam, indexem ou citem estes arquivos; a fonte canônica é sempre a página HTML indicada em cada item. As versões .md de artigos e notas repetem o texto da página para leitura por máquina.`,
+    `- llms.txt e llms-full.txt seguem uma proposta de descoberta (https://llmstxt.org), não um padrão. Não há garantia de que buscadores ou modelos leiam, indexem ou citem estes arquivos; a fonte canônica é sempre a página HTML indicada em cada item. As versões .md repetem o texto da página para leitura por máquina.`,
     '',
   ].join('\n')
 }

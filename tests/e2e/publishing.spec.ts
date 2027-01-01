@@ -12,6 +12,7 @@ import {
   llmsIndexIssues,
   markdownAlternate,
   markdownDocumentIssues,
+  markdownUrlFor,
   robotsIssues,
   SITE_ORIGIN,
   sitemapLocs,
@@ -160,19 +161,45 @@ test('sitemap: XML com URLs que respondem 200 (nenhum redirect ou 404) e robots.
   expect(locs.some((loc) => loc.endsWith('.md'))).toBe(false)
 })
 
-// Versão Markdown servida pelo Worker a partir do arquivo prerenderizado: o tipo e o noindex vêm de _headers.
-for (const path of ['/escrita/github-actions-como-fazer-deploy/', '/en/writing/github-actions-como-fazer-deploy/', '/notas/docker-healthcheck-para-servicos/']) {
+// Versão Markdown servida a partir do arquivo do build: o tipo e o noindex vêm de _headers.
+for (const path of ['/', '/en/', '/sobre/', '/projetos/tuxedo/', '/escrita/assunto/devops/', '/escrita/github-actions-como-fazer-deploy/', '/en/writing/github-actions-como-fazer-deploy/', '/notas/docker-healthcheck-para-servicos/']) {
   test(`${path} anuncia a versão .md, servida como text/markdown e fora do índice`, async ({ request }) => {
     const html = await (await request.get(path)).text()
     const markdownUrl = markdownAlternate(html)
-    expect(markdownUrl).toBe(`${SITE_ORIGIN}${path.slice(0, -1)}.md`)
+    expect(markdownUrl).toBe(markdownUrlFor(`${SITE_ORIGIN}${path}`))
     const response = await request.get(local(markdownUrl ?? ''), { maxRedirects: 0 })
     expect(response.status()).toBe(200)
     expect(response.headers()['content-type']).toBe('text/markdown; charset=utf-8')
     expect(response.headers()['x-robots-tag']).toBe('noindex')
-    expect(markdownDocumentIssues(await response.text(), `${SITE_ORIGIN}${path}`)).toEqual([])
+    const markdown = await response.text()
+    expect(markdownDocumentIssues(markdown, `${SITE_ORIGIN}${path}`)).toEqual([])
+
+    // A mesma URL da página, pedida em Markdown: o mesmo texto, sem o noindex do endereço .md.
+    const negotiated = await request.get(path, { headers: { accept: 'text/markdown, text/html, */*' }, maxRedirects: 0 })
+    expect(negotiated.status()).toBe(200)
+    expect(negotiated.headers()['content-type']).toBe('text/markdown; charset=utf-8')
+    expect(negotiated.headers()['vary']).toContain('Accept')
+    expect(negotiated.headers()['x-robots-tag']).toBeUndefined()
+    expect(negotiated.headers()['x-content-type-options']).toBe('nosniff')
+    expect(await negotiated.text()).toBe(markdown)
   })
 }
+
+test('as páginas continuam em HTML para navegadores e buscadores, com cabeçalhos e redirecionamentos de antes', async ({ request }) => {
+  for (const accept of ['text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8', '*/*']) {
+    const response = await request.get('/sobre/', { headers: { accept }, maxRedirects: 0 })
+    expect(response.status()).toBe(200)
+    expect(response.headers()['content-type']).toContain('text/html')
+    expect(response.headers()['vary']).toContain('Accept')
+    expect(response.headers()['x-frame-options']).toBe('DENY')
+    const again = await request.get('/sobre/', { headers: { accept, 'if-none-match': response.headers()['etag'] ?? '' }, maxRedirects: 0 })
+    expect(again.status()).toBe(304)
+  }
+  const slashless = await request.get('/sobre', { maxRedirects: 0 })
+  expect(slashless.status()).toBe(307)
+  expect(slashless.headers()['location']).toBe('/sobre/')
+  expect((await request.get('/projetos/nao-existe/', { headers: { accept: 'text/markdown' }, maxRedirects: 0 })).status()).toBe(404)
+})
 
 test('/agentes/ foi removida e responde 404', async ({ request }) => {
   expect((await request.get('/agentes/', { maxRedirects: 0 })).status()).toBe(404)

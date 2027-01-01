@@ -28,7 +28,7 @@ export const RESOURCE_NOT_FOUND = -32002
  * Ícones anunciados no `initialize`, para o cliente não depender de um favicon guardado por terceiros. `v` é o
  * mesmo de `src/app.html`: suba os dois quando o desenho mudar.
  */
-const ICONS = [
+export const MCP_SERVER_ICONS = [
   { src: absoluteUrl('/brand/apple-touch-icon.png?v=2'), mimeType: 'image/png', sizes: ['180x180'] },
   { src: absoluteUrl('/brand/icon-32.png?v=2'), mimeType: 'image/png', sizes: ['32x32'] },
   { src: absoluteUrl('/brand/favicon.svg?v=2'), mimeType: 'image/svg+xml', sizes: ['any'] },
@@ -66,7 +66,7 @@ const hitSchema = z.object({
 
 export function createMcpServer(catalog: ContentCatalog, version: string): McpServer {
   const server = new McpServer(
-    { name: 'whoisclebs', title: 'whoisclebs.com', version, websiteUrl: 'https://whoisclebs.com/', icons: ICONS },
+    { name: 'whoisclebs', title: 'whoisclebs.com', version, websiteUrl: 'https://whoisclebs.com/', icons: MCP_SERVER_ICONS },
     // Sem Ajv (gera código com `new Function`, proibido no Workers): o validador do SDK para Workers.
     { instructions: INSTRUCTIONS, jsonSchemaValidator: new CfWorkerJsonSchemaValidator() },
   )

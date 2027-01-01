@@ -136,3 +136,16 @@ test.describe('/mcp: borda HTTP', () => {
     expect(big.status()).toBe(413)
   })
 })
+
+test('a partir do domínio, o catálogo leva ao cartão e o cartão ao servidor', async ({ request }) => {
+  const catalog = await request.get('/.well-known/ai-catalog.json', { maxRedirects: 0 })
+  expect(catalog.status()).toBe(200)
+  expect(catalog.headers()['content-type']).toBe('application/ai-catalog+json')
+  const [entry] = ((await catalog.json()) as { entries: Array<{ type: string; url: string }> }).entries
+  const card = await request.get(new URL(entry?.url ?? '').pathname, { headers: { accept: entry?.type ?? '' }, maxRedirects: 0 })
+  expect(card.status()).toBe(200)
+  expect(card.headers()['content-type']).toBe(entry?.type)
+  expect(card.headers()['access-control-allow-origin']).toBe('*')
+  const { remotes } = (await card.json()) as { remotes: Array<{ url: string }> }
+  expect(remotes.map((remote) => remote.url)).toEqual(['https://whoisclebs.com/mcp'])
+})

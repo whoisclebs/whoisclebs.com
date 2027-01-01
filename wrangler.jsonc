@@ -19,7 +19,10 @@
   "preview_urls": false,
   "assets": {
     "binding": "ASSETS",
-    "directory": ".svelte-kit/cloudflare/client"
+    "directory": ".svelte-kit/cloudflare/client",
+    // As páginas passam pelo Worker, que escolhe HTML ou Markdown pelo `Accept` (src/lib/server/http/pages.ts). Os demais
+    // arquivos saem direto. Página nova em outro caminho entra aqui: o teste de pages.ts confere.
+    "run_worker_first": ["/", "/en/*", "/projetos/*", "/escrita/*", "/notas/*", "/sobre/*", "/contato/*", "/livros/*", "/hobbies/*", "/privacy-policy/*", "/terms-of-use/*"]
   },
   "d1_databases": [
     {

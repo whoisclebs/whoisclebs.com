@@ -45,7 +45,7 @@
   })
 </script>
 
-<section class="terminal section" id="terminal" aria-labelledby="terminal-title">
+<section class="terminal section" id="terminal" data-screen-only aria-labelledby="terminal-title">
   <div class="terminal__head">
     <h2 id="terminal-title">{t.desk.section}</h2>
     <p class="terminal__text">

@@ -88,7 +88,7 @@ describe('checks do JSON-LD contra a página', () => {
 
 describe('endpoints dinâmicos citados em /llms*.txt', () => {
   it('reconhece só os endpoints declarados, pela URL absoluta', () => {
-    expect(DYNAMIC_ENDPOINTS).toEqual(['/mcp'])
+    expect(DYNAMIC_ENDPOINTS).toEqual(['/mcp', '/mcp/server-card', '/.well-known/ai-catalog.json'])
     expect(dynamicEndpointFor('https://whoisclebs.com/mcp')).toBe('/mcp')
     expect(dynamicEndpointFor('https://whoisclebs.com/mcp/')).toBeUndefined()
     expect(dynamicEndpointFor('https://whoisclebs.com/sobre/')).toBeUndefined()
@@ -101,14 +101,13 @@ describe('endpoints dinâmicos citados em /llms*.txt', () => {
   })
 })
 
-describe('versão Markdown de artigos e notas', () => {
-  it('a URL da .md troca a barra final por .md, só em artigos e notas', () => {
+describe('versão Markdown das páginas', () => {
+  it('a URL da .md troca a barra final por .md; a da home é /index.md', () => {
     expect(markdownUrlFor('https://whoisclebs.com/escrita/x/')).toBe('https://whoisclebs.com/escrita/x.md')
     expect(markdownUrlFor('https://whoisclebs.com/en/writing/x/')).toBe('https://whoisclebs.com/en/writing/x.md')
     expect(markdownUrlFor('https://whoisclebs.com/notas/x/')).toBe('https://whoisclebs.com/notas/x.md')
-    for (const other of ['https://whoisclebs.com/escrita/', 'https://whoisclebs.com/escrita/assunto/devops/', 'https://whoisclebs.com/en/writing/topic/devops/', 'https://whoisclebs.com/sobre/', 'https://whoisclebs.com/projetos/tuxedo/']) {
-      expect(markdownUrlFor(other), other).toBeUndefined()
-    }
+    expect(markdownUrlFor('https://whoisclebs.com/')).toBe('https://whoisclebs.com/index.md')
+    expect(markdownUrlFor('https://whoisclebs.com/en/')).toBe('https://whoisclebs.com/en.md')
   })
 
   it('lê o <link rel="alternate" type="text/markdown"> do head', () => {
@@ -117,13 +116,11 @@ describe('versão Markdown de artigos e notas', () => {
     expect(markdownAlternate('<head></head>')).toBeUndefined()
   })
 
-  it('artigo e nota precisam do link para a própria .md; outras páginas não', () => {
+  it('toda página precisa do link para a própria .md', () => {
     const link = '<link rel="alternate" type="text/markdown" href="https://whoisclebs.com/escrita/x.md">'
     expect(markdownAlternateIssue(link, 'https://whoisclebs.com/escrita/x/')).toBeUndefined()
     expect(markdownAlternateIssue('', 'https://whoisclebs.com/escrita/x/')).toMatch(/sem <link rel="alternate" type="text\/markdown">/)
     expect(markdownAlternateIssue(link, 'https://whoisclebs.com/notas/y/')).toMatch(/aponta para/)
-    expect(markdownAlternateIssue('', 'https://whoisclebs.com/sobre/')).toBeUndefined()
-    expect(markdownAlternateIssue(link, 'https://whoisclebs.com/sobre/')).toMatch(/não tem versão Markdown/)
   })
 
   it('o documento .md abre com H1, cita a página canônica e não traz front matter', () => {
