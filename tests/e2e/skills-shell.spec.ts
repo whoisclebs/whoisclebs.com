@@ -62,6 +62,27 @@ test('a barra e o rodapé têm as mesmas medidas nos dois sites', async ({ page 
   expect(await layout(page)).toEqual(here)
 })
 
+test('o menu não sai do lugar ao passar de um site para o outro', async ({ page }) => {
+  const positions = async () => {
+    await page.evaluate(() => document.fonts.ready)
+    const found: Record<string, number[]> = {}
+    for (const width of [991, 1100, 1140, 1141, 1240, 1241, 1280, 1440, 1680, 1920]) {
+      await page.setViewportSize({ width, height: 900 })
+      found[width] = await page.evaluate(() => [...document.querySelectorAll('.site-nav a, .tools > *')].map((element) => Math.round(element.getBoundingClientRect().left)))
+    }
+    return found
+  }
+  await page.goto('/')
+  const here = await positions()
+  await open(page)
+  expect(await positions()).toEqual(here)
+  for (const width of [991, 1140, 1141, 1240, 1241, 1440]) {
+    await page.setViewportSize({ width, height: 900 })
+    const gap = await page.evaluate(() => document.querySelector('.site-nav')!.getBoundingClientRect().left - document.querySelector('.brand')!.getBoundingClientRect().right)
+    expect(gap, `${width} px`).toBeGreaterThan(24)
+  }
+})
+
 test('o letreiro é "whoisclebs / skills" e Skills fica marcado no menu', async ({ page }) => {
   await open(page)
   const header = page.getByRole('banner')
