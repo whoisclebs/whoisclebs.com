@@ -8,6 +8,7 @@ import { expect, test, type Page } from '@playwright/test'
  */
 const SKILLS = 'https://skills.whoisclebs.com'
 const shellFile = (path: string) => `.svelte-kit/cloudflare${path}`
+const FONT = 'src/lib/assets/fonts/figtree-latin-wght-normal.woff2'
 const types: Record<string, string> = { css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml' }
 
 function compose(locale: 'pt-BR' | 'en'): string {
@@ -15,7 +16,7 @@ function compose(locale: 'pt-BR' | 'en'): string {
   const top = shell.top.replaceAll('{pt-BR}', '/draft-commit/').replaceAll('{en}', '/en/draft-commit/')
   return `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><title>draft-commit</title>
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fff9ed">
-<link rel="stylesheet" href="${shell.css}"><style>body{margin:0;background:var(--color-page)}</style><script src="${shell.js}" defer></script></head>
+<link rel="stylesheet" href="${shell.css}"><style>@font-face{font-family:Figtree;font-weight:300 900;src:url(/figtree.woff2)}body{margin:0;background:var(--color-page)}</style><script src="${shell.js}" defer></script></head>
 <body><div data-shell="top" data-pt="/draft-commit/" data-en="/en/draft-commit/">${top}</div>
 <main id="conteudo" tabindex="-1"><h1>draft-commit</h1></main><div data-shell="bottom">${shell.bottom}</div></body></html>`
 }
@@ -29,10 +30,13 @@ async function open(page: Page, locale: 'pt-BR' | 'en' = 'pt-BR') {
   await page.route(`${SKILLS}/**`, (route) => {
     const { pathname } = new URL(route.request().url())
     if (pathname.startsWith('/shell/')) return route.fulfill({ body: readFileSync(shellFile(pathname)), contentType: types[pathname.split('.').at(-1) ?? ''] })
+    if (pathname === '/figtree.woff2') return route.fulfill({ body: readFileSync(FONT), contentType: 'font/woff2' })
     if (pathname.endsWith('/draft-commit/')) return route.fulfill({ body: compose(locale), contentType: 'text/html' })
     return route.fulfill({ status: 404, body: '' })
   })
   await page.goto(`${SKILLS}${locale === 'en' ? '/en' : ''}/draft-commit/`)
+  // A fonte vem da página que recebe a moldura, como no site das skills.
+  await page.evaluate(() => document.fonts.ready)
   return problems
 }
 
@@ -51,15 +55,11 @@ const layout = (page: Page) =>
 
 test('a barra e o rodapé têm as mesmas medidas nos dois sites', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  // A página de teste não carrega a Figtree: os dois lados são medidos com a mesma fonte do sistema.
-  const measure = async () => {
-    await page.addStyleTag({ content: ':root{--font-text:Arial!important;--font-mono:monospace!important}' })
-    return layout(page)
-  }
   await page.goto('/projetos/')
-  const here = await measure()
+  await page.evaluate(() => document.fonts.ready)
+  const here = await layout(page)
   await open(page)
-  expect(await measure()).toEqual(here)
+  expect(await layout(page)).toEqual(here)
 })
 
 test('o letreiro é "whoisclebs / skills" e Skills fica marcado no menu', async ({ page }) => {
