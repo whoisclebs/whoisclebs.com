@@ -11,9 +11,10 @@ import { getPublishedNotes, type Note } from '#lib/content/notes.ts'
 import { getPublishedPosts, getTranslation, type Post } from '#lib/content/posts.ts'
 import { getProject, projects } from '#lib/content/projects.ts'
 import type { Project } from '#lib/content/schema.ts'
+import { featuredProjects, homeSkill, repositories, skillsUrl, type FeaturedProject } from '#lib/content/showcase.ts'
 import { caseStudies } from '#lib/content/cases/index.ts'
 import type { CaseStudy } from '#lib/content/case-schema.ts'
-import { MCP_PATH } from '#lib/publishing/checks.ts'
+import { MCP_CARD_PATH, MCP_PATH } from '#lib/publishing/checks.ts'
 import { absoluteUrl, markdownPath, pages, projectPath, SITE_URL } from '#lib/routing/paths.ts'
 import { RESUME_PATH } from './resume'
 import { JOB_TITLE } from './structured-data'
@@ -53,13 +54,18 @@ export function llmsIndex(): string {
     '',
     `> ${SUMMARY}`,
     '',
-    'Artigos e notas têm uma versão em Markdown na mesma URL da página, com `.md` no lugar da barra final (por exemplo, /notas/<slug>.md). Os links das seções de artigos e notas apontam para essa versão, que abre com título, resumo, página canônica, idioma, datas, assunto e autor. Os demais links apontam para a página HTML canônica, que traz JSON-LD.',
+    'Toda página tem uma versão em Markdown: peça a mesma URL com `Accept: text/markdown` ou troque a barra final por `.md` (por exemplo, /sobre.md e /notas/<slug>.md; a da home é /index.md). Os links das seções de artigos e notas apontam para essa versão, que abre com título, resumo, página canônica, idioma, datas, assunto e autor. Os demais links apontam para a página HTML canônica, que traz JSON-LD.',
     '',
     '## Perfil',
     '',
     item(t['nav.about'], absoluteUrl(pages.about['pt-BR']), `${JOB_TITLE['pt-BR']}: trajetória, áreas de atuação e badges.`),
     item(t.contact.title, absoluteUrl(pages.contact['pt-BR']), t.contact.description),
     item('Currículo (JSON Resume)', absoluteUrl(RESUME_PATH), 'Só o que o site afirma em público; sem empregadores, datas de emprego nem formação.'),
+    '',
+    '## Projetos em destaque',
+    '',
+    ...featuredProjects.map((project) => item(project.name, project.href, `${project.category['pt-BR']}. ${project.description['pt-BR']}`)),
+    item('Skills para agentes de código', skillsUrl('pt-BR'), `${repositoryOf('skills')?.description['pt-BR']} ${skillsText()}`),
     '',
     '## Estudos de caso',
     '',
@@ -84,6 +90,7 @@ export function llmsIndex(): string {
     '',
     item('Conteúdo completo (Markdown)', absoluteUrl(LLMS_FULL_PATH), 'Perfil, estudos de caso, artigos e notas num arquivo só, com uma seção "Limites" sobre o que o site não afirma.'),
     item('Servidor MCP somente leitura (Streamable HTTP)', absoluteUrl(MCP_PATH), MCP_NOTE),
+    item('Cartão do servidor MCP (JSON)', absoluteUrl(MCP_CARD_PATH), 'Descrição do servidor e endereço de conexão, para clientes que descobrem servidores sozinhos.'),
     item('Sitemap', absoluteUrl('/sitemap.xml'), 'Todas as páginas HTML canônicas.'),
     item('RSS dos artigos (pt-BR)', absoluteUrl('/rss/blog.xml')),
     item('RSS dos artigos (en)', absoluteUrl('/rss/blog-en.xml')),
@@ -144,7 +151,15 @@ export function profileSection(): string {
       ['Currículo', absoluteUrl(RESUME_PATH)],
     ]),
     '',
+    about.lead,
+    '',
     about.intro,
+    '',
+    '### Agora',
+    '',
+    `- Trabalho: ${about.rows.now.text}`,
+    ...about.now.labels.map((label, index) => `- ${label}: ${about.now.items[index]}`),
+    `- ${about.now.updatedLabel}: ${about.now.updatedAt}`,
     '',
     '### Trajetória',
     '',
@@ -153,7 +168,17 @@ export function profileSection(): string {
     ...about.paragraphs.flatMap((paragraph) => [paragraph, '']),
     '### Áreas de atuação',
     '',
+    ...about.offer.items.map((area) => `- ${area.title}: ${area.delivers.join('; ')}.`),
+    '',
+    `### ${t.portfolio.title}`,
+    '',
+    `Índice: ${absoluteUrl(pages.projects['pt-BR'])}. ${t.openSource.areasNote}`,
+    '',
     ...t.portfolio.projects.map((area) => `- ${area.name}: ${area.summary} (${area.stack})`),
+    '',
+    `### ${about.sideProject}: Meeple & Decks`,
+    '',
+    `${about.mdParagraphs[0]} ${item('Site', 'https://www.meepledecks.com/').slice(2)}`,
     '',
     '### Badges (Credly)',
     '',
@@ -218,6 +243,57 @@ export function projectSummary(project: Project): string {
   ].join('\n')
 }
 
+function repositoryOf(name: string) {
+  return repositories.find((repository) => repository.name === name)
+}
+
+/** Projeto da vitrine (home e Projetos), sem página própria: categoria, resumo, endereço e, se houver, o código. */
+export function featuredSection(project: FeaturedProject): string {
+  const repository = project.repository ? repositoryOf(project.repository) : undefined
+  return [
+    `#### ${project.name}`,
+    '',
+    metaLines([
+      ['Tipo', project.category['pt-BR']],
+      ['Página', absoluteUrl(pages.projects['pt-BR'])],
+      ['Endereço', project.href],
+      ['Código', repository ? `${repository.url} (${repository.language})` : undefined],
+      ['Autor', author.name],
+    ]),
+    '',
+    project.description['pt-BR'],
+    ...(repository ? ['', repository.description['pt-BR']] : []),
+    '',
+  ].join('\n')
+}
+
+/** O texto da home sobre as skills, com o nome da skill que lá é um link. */
+export function skillsText(): string {
+  const { before, after } = getMessages('pt-BR').home.skills
+  return `${before} ${homeSkill.name} ${after}`
+}
+
+/** Skills para agentes: o catálogo, a skill citada na home e o comando que a instala. */
+export function skillsSection(): string {
+  const repository = repositoryOf('skills')
+  return [
+    '#### Skills para agentes de código',
+    '',
+    metaLines([
+      ['Tipo', 'Catálogo de skills'],
+      ['Endereço', skillsUrl('pt-BR')],
+      ['Código', repository?.url],
+      ['Autor', author.name],
+    ]),
+    '',
+    ...(repository ? [repository.description['pt-BR'], ''] : []),
+    skillsText(),
+    '',
+    `Instalar a ${homeSkill.name}: \`${homeSkill.command}\``,
+    '',
+  ].join('\n')
+}
+
 function casesSection(): string {
   const others = projects.filter((project) => !caseStudies.some((study) => study.slug === project.slug))
   return [
@@ -225,6 +301,10 @@ function casesSection(): string {
     '',
     `Índice: ${absoluteUrl(pages.projects['pt-BR'])} (pt-BR). Os cases existem só em português.`,
     '',
+    '### Projetos em destaque',
+    '',
+    ...featuredProjects.map(featuredSection),
+    skillsSection(),
     ...caseStudies.map(caseSection),
     '### Outros projetos open source',
     '',
@@ -290,7 +370,7 @@ function limitsSection(): string {
     '- Cases, notas e a página de contato existem só em português; o inglês cobre home, sobre, projetos (fichas), artigos, livros, hobbies e páginas legais.',
     '- Artigos antigos contam eventos datados (hackathons, versões anteriores do site); valem para a data em que foram publicados.',
     '- Opiniões e exemplos são educacionais, sem garantia, conforme os Termos de Uso.',
-    `- llms.txt e llms-full.txt seguem uma proposta de descoberta (https://llmstxt.org), não um padrão. Não há garantia de que buscadores ou modelos leiam, indexem ou citem estes arquivos; a fonte canônica é sempre a página HTML indicada em cada item. As versões .md de artigos e notas repetem o texto da página para leitura por máquina.`,
+    `- llms.txt e llms-full.txt seguem uma proposta de descoberta (https://llmstxt.org), não um padrão. Não há garantia de que buscadores ou modelos leiam, indexem ou citem estes arquivos; a fonte canônica é sempre a página HTML indicada em cada item. As versões .md repetem o texto da página para leitura por máquina.`,
     '',
   ].join('\n')
 }

@@ -2,6 +2,7 @@ import { createRequire } from 'node:module'
 import { describe, expect, it } from 'vitest'
 import { badges, socialLinks } from '#lib/content/library.ts'
 import { projects } from '#lib/content/projects.ts'
+import { getMessages } from '#lib/i18n/index.ts'
 import { buildResume } from './resume'
 
 const require = createRequire(import.meta.url)
@@ -41,6 +42,12 @@ describe('/resume.json (JSON Resume)', () => {
     expect(resume.projects.map((project) => project.url)).toEqual(projects.map((project) => project.repo))
     expect(resume.certificates.map((certificate) => certificate.url)).toEqual(badges.map((badge) => badge.url))
     expect(resume.skills.every((skill) => skill.keywords.length > 0)).toBe(true)
+    const fronts = getMessages('pt-BR').about.offer.items
+    expect(resume.skills.slice(0, fronts.length).map((skill) => skill.name)).toEqual(fronts.map((front) => front.title))
+    for (const [index, front] of fronts.entries()) {
+      const text = [front.problem, ...front.delivers].join(' ').toLowerCase()
+      for (const keyword of resume.skills[index]?.keywords ?? []) expect(text, `${front.title}: ${keyword}`).toContain(keyword.toLowerCase())
+    }
     expect(resume.meta.canonical).toBe('https://whoisclebs.com/resume.json')
   })
 })

@@ -61,7 +61,7 @@ describe('normalizeSearchInput', () => {
     [{ query: 'deploy', limit: 0 }, /20/],
     [{ query: 'deploy', limit: 2.5 }, /20/],
     [{ query: 'deploy', type: 'secret' }, /tipo/],
-    [{ query: 'um dois tres quatro cinco seis sete oito nove' }, /8 termos/],
+    [{ query: 'um dois tres quatro cinco seis sete oito nove dez' }, /8 termos/],
   ])('recusa %j', (input, message) => {
     expect(() => normalizeSearchInput(input as Parameters<typeof normalizeSearchInput>[0])).toThrow(message)
   })
@@ -83,6 +83,25 @@ describe('search', () => {
 
   it('exige todos os termos', () => {
     expect(catalog.search({ query: 'deploy cloudflare' }).results.map((r) => r.uri)).toEqual(['whoisclebs://articles/ci'])
+  })
+
+  it('ignora palavras vazias, para uma pergunta inteira funcionar', () => {
+    const result = catalog.search({ query: 'como fazer o deploy de um site com a cloudflare no meu projeto' })
+    expect(result.results[0]?.uri).toBe('whoisclebs://articles/ci')
+    expect(catalog.search({ query: 'quem é o engenheiro' }).results.map((r) => r.uri)).toEqual(['whoisclebs://profile'])
+  })
+
+  it('acha o singular a partir do plural e o contrário', () => {
+    for (const query of ['pagamento', 'pagamentos']) expect(catalog.search({ query }).results.map((r) => r.uri), query).toEqual(['whoisclebs://profile'])
+    for (const query of ['roteadores', 'middleware', 'disjuntores']) expect(catalog.search({ query }).results.map((r) => r.uri), query).toEqual(['whoisclebs://projects/tuxedo'])
+  })
+
+  it('sem item com todos os termos, devolve os que têm pelo menos metade e avisa', () => {
+    expect(catalog.search({ query: 'deploy cloudflare' }).match).toBe('all')
+    const partial = catalog.search({ query: 'deploy cloudflare kubernetes' })
+    expect(partial.match).toBe('partial')
+    expect(partial.results.map((r) => r.uri)).toEqual(['whoisclebs://articles/ci'])
+    expect(catalog.search({ query: 'deploy kubernetes helm' }).results).toEqual([])
   })
 
   it('filtra por tipo e respeita o limite, informando o total', () => {
@@ -107,6 +126,11 @@ describe('search', () => {
       date: '2024-01-01',
       snippet: 'HEALTHCHECK com curl.',
     })
+  })
+
+  it('quando só o título tem o termo, o trecho é o resumo', () => {
+    const only = createContentCatalog([entry({ uri: 'whoisclebs://projects/paco', type: 'project', title: 'Paco', description: 'Uma linguagem.', text: '#### Paco\n\nUma linguagem.' })])
+    expect(only.search({ query: 'paco' }).results[0]?.snippet).toBe('Uma linguagem.')
   })
 
   it('busca sem termos alfanuméricos não devolve nada', () => {

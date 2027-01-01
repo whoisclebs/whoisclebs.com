@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "node scripts/validate-editorial.mjs && node scripts/verify-locale-parity.mjs && node scripts/build-og.mjs && vite build && node scripts/keep-own-worker.mjs && node scripts/build-shell.mjs && node scripts/optimize-images.mjs && node scripts/verify-publishing.mjs",
+    "build": "node scripts/validate-editorial.mjs && node scripts/verify-locale-parity.mjs && node scripts/build-og.mjs && vite build && node scripts/keep-own-worker.mjs && node scripts/build-shell.mjs && node scripts/build-markdown.mjs && node scripts/optimize-images.mjs && node scripts/verify-publishing.mjs",
     "preview": "node scripts/wrangler-dev-config.mjs && wrangler dev --config wrangler.dev.jsonc --port 8787",
     "check": "svelte-kit sync && svelte-check --tsgo --tsconfig ./tsconfig.json --fail-on-warnings && node node_modules/@typescript/native/bin/tsc --noEmit --runExternalCode -p tsconfig.json",
     "lint": "eslint .",
@@ -50,6 +50,7 @@
     "shiki": "^4.8.3",
     "svelte": "^5.64.0",
     "svelte-check": "^4.8.2",
+    "turndown": "^7.2.5",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.79.0",
     "vite": "^8.4.6",

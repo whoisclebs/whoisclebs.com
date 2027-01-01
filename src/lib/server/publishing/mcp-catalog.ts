@@ -9,13 +9,16 @@ import { author } from '#lib/content/library.ts'
 import { getPublishedNotes } from '#lib/content/notes.ts'
 import { getPublishedPosts } from '#lib/content/posts.ts'
 import { projects } from '#lib/content/projects.ts'
+import { featuredProjects } from '#lib/content/showcase.ts'
 import { getCaseStudy } from '#lib/content/cases/index.ts'
 import { absoluteUrl, pages, projectPath } from '#lib/routing/paths.ts'
 import type { CatalogEntry } from '../domain/content-catalog'
-import { caseSection, entrySection, profileSection, projectSummary } from './llms'
+import { caseSection, entrySection, featuredSection, profileSection, projectSummary, skillsSection, skillsText } from './llms'
 import { JOB_TITLE } from './structured-data'
 
 export const PROFILE_URI = 'whoisclebs://profile'
+/** O catálogo de skills entra como projeto: tem repositório e site próprios. */
+export const SKILLS_URI = 'whoisclebs://projects/skills'
 
 export function projectUri(slug: string): string {
   return `whoisclebs://projects/${slug}`
@@ -37,13 +40,35 @@ export function buildCatalogEntries(): CatalogEntry[] {
       uri: PROFILE_URI,
       type: 'profile',
       title: `${author.name} — ${JOB_TITLE['pt-BR']}`,
-      description: t.about.intro,
+      description: t.about.lead,
       url: absoluteUrl(pages.about['pt-BR']),
       locale: 'pt-BR',
       mimeType: 'text/markdown',
       text: profileSection(),
     },
   ]
+  for (const project of featuredProjects) {
+    entries.push({
+      uri: projectUri(project.slug),
+      type: 'project',
+      title: `${project.name}: ${project.category['pt-BR'].toLocaleLowerCase('pt-BR')}`,
+      description: project.description['pt-BR'],
+      url: absoluteUrl(pages.projects['pt-BR']),
+      locale: 'pt-BR',
+      mimeType: 'text/markdown',
+      text: featuredSection(project),
+    })
+  }
+  entries.push({
+    uri: SKILLS_URI,
+    type: 'project',
+    title: 'Skills para agentes de código',
+    description: skillsText(),
+    url: absoluteUrl(pages.home['pt-BR']),
+    locale: 'pt-BR',
+    mimeType: 'text/markdown',
+    text: skillsSection(),
+  })
   for (const project of projects) {
     const study = getCaseStudy(project.slug)
     entries.push({

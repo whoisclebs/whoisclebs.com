@@ -9,11 +9,15 @@ export const SITE_ORIGIN = 'https://whoisclebs.com'
 /** Endpoint MCP somente leitura (Streamable HTTP; `src/routes/mcp/+server.ts`). */
 export const MCP_PATH = '/mcp'
 
+/** Cartão do servidor MCP e o catálogo que leva até ele a partir do domínio (SEP-2127). */
+export const MCP_CARD_PATH = '/mcp/server-card'
+export const AI_CATALOG_PATH = '/.well-known/ai-catalog.json'
+
 /**
  * Endpoints dinâmicos (sem página prerenderizada) que `/llms*.txt` podem citar. O portão do build exige que
  * cada um exista como rota no manifesto do servidor; o e2e confere que responde.
  */
-export const DYNAMIC_ENDPOINTS: readonly string[] = [MCP_PATH]
+export const DYNAMIC_ENDPOINTS: readonly string[] = [MCP_PATH, MCP_CARD_PATH, AI_CATALOG_PATH]
 
 export function dynamicEndpointFor(url: string): string | undefined {
   return DYNAMIC_ENDPOINTS.find((path) => url === `${SITE_ORIGIN}${path}`)
@@ -260,14 +264,14 @@ export function sitemapLocs(xml: string): string[] {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => decodeEntities(match[1] as string))
 }
 
-/** Artigos (pt-BR e en) e notas: as páginas que têm versão Markdown servida ao lado da HTML. */
-const MARKDOWN_ENTRY_PATH = /^\/(escrita|en\/writing|notas)\/(?!assunto\/|topic\/)[^/]+\/$/
+/** Versão Markdown de uma página: o mesmo caminho com `.md` no lugar da barra final; a da home é `/index.md`. */
+export function markdownPath(path: string): string {
+  return path === '/' ? '/index.md' : `${path.replace(/\/$/, '')}.md`
+}
 
-/** URL da versão Markdown de uma página (`/escrita/x/` → `/escrita/x.md`), ou `undefined` se ela não tiver. */
-export function markdownUrlFor(canonical: string): string | undefined {
-  if (!canonical.startsWith(`${SITE_ORIGIN}/`)) return undefined
-  const path = canonical.slice(SITE_ORIGIN.length)
-  return MARKDOWN_ENTRY_PATH.test(path) ? `${SITE_ORIGIN}${path.slice(0, -1)}.md` : undefined
+/** URL da versão Markdown de uma página (`/sobre/` → `/sobre.md`). */
+export function markdownUrlFor(canonical: string): string {
+  return `${SITE_ORIGIN}${markdownPath(canonical.slice(SITE_ORIGIN.length))}`
 }
 
 /** `href` do `<link rel="alternate" type="text/markdown">` do HTML, se houver. */
@@ -279,11 +283,10 @@ export function markdownAlternate(html: string): string | undefined {
   return undefined
 }
 
-/** Artigo e nota apontam para a própria `.md`; as demais páginas não anunciam versão Markdown. */
+/** Toda página aponta para a própria `.md`. */
 export function markdownAlternateIssue(html: string, canonical: string): string | undefined {
   const expected = markdownUrlFor(canonical)
   const found = markdownAlternate(html)
-  if (!expected) return found ? `${canonical} não tem versão Markdown, mas anuncia ${found}` : undefined
   if (!found) return `sem <link rel="alternate" type="text/markdown"> (esperado ${expected})`
   return found === expected ? undefined : `<link rel="alternate" type="text/markdown"> aponta para ${found}, esperado ${expected}`
 }

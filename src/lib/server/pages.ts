@@ -114,8 +114,8 @@ export function terminalCatalog(locale: Locale): TerminalCatalog {
   ]
   const machineNotes =
     locale === 'en'
-      ? { mcp: 'MCP server for agents', llms: 'site index for language models', llmsFull: 'full content in one file', resume: 'résumé in JSON Resume format', rss: 'articles feed', sitemap: 'every published page', markdown: 'Markdown version of every article: swap the trailing slash for .md' }
-      : { mcp: 'servidor MCP para agentes', llms: 'índice do site para modelos de linguagem', llmsFull: 'conteúdo completo num arquivo só', resume: 'currículo no formato JSON Resume', rss: 'feed dos artigos', sitemap: 'todas as páginas publicadas', markdown: 'versão Markdown de cada artigo e nota: troque a barra final por .md' }
+      ? { mcp: 'MCP server for agents', llms: 'site index for language models', llmsFull: 'full content in one file', resume: 'résumé in JSON Resume format', rss: 'articles feed', sitemap: 'every published page', markdown: 'Markdown version of every page: swap the trailing slash for .md' }
+      : { mcp: 'servidor MCP para agentes', llms: 'índice do site para modelos de linguagem', llmsFull: 'conteúdo completo num arquivo só', resume: 'currículo no formato JSON Resume', rss: 'feed dos artigos', sitemap: 'todas as páginas publicadas', markdown: 'versão Markdown de cada página: troque a barra final por .md' }
   // Exemplo real da versão `.md`: o artigo mais recente no idioma.
   const latestPost = getPublishedPosts(locale)[0]
   return {
@@ -359,7 +359,6 @@ export async function articleData(slug: string, locale: Locale) {
       type: 'article',
       publishedTime: post.date,
       modifiedTime: post.updated,
-      markdown: markdownPath(post.path),
       jsonLd: [
         articleNode({
           type: 'BlogPosting',
@@ -410,7 +409,6 @@ export async function noteData(slug: string) {
       type: 'article',
       publishedTime: note.date,
       modifiedTime: note.updated,
-      markdown: markdownPath(note.path),
       jsonLd: [
         articleNode({
           type: 'TechArticle',

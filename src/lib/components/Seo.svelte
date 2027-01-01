@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { absoluteUrl } from '#lib/routing/paths.ts'
+  import { absoluteUrl, markdownPath } from '#lib/routing/paths.ts'
   import { DEFAULT_IMAGE, DEFAULT_IMAGE_ALT, OG_IMAGE_SIZE, type Seo } from '#lib/seo.ts'
 
   let { seo }: { seo: Seo } = $props()
@@ -28,9 +28,7 @@
       <link rel="alternate" hreflang="x-default" href={absoluteUrl(ptAlternate)} />
     {/if}
   {/if}
-  {#if seo.markdown}
-    <link rel="alternate" type="text/markdown" href={absoluteUrl(seo.markdown)} />
-  {/if}
+  <link rel="alternate" type="text/markdown" href={absoluteUrl(markdownPath(seo.path))} />
   <meta property="og:site_name" content="whoisclebs.com" />
   <meta property="og:locale" content={seo.locale === 'en' ? 'en_US' : 'pt_BR'} />
   <meta property="og:title" content={seo.title} />

@@ -5,8 +5,8 @@
  * - /resume.json valida no schema oficial do JSON Resume (`@jsonresume/schema`);
  * - /llms.txt no formato llmstxt.org; todo link interno de /llms.txt e /llms-full.txt resolve para um
  *   arquivo prerenderizado ou, se for um endpoint dinâmico declarado (`/mcp`), para uma rota do build;
- * - cada artigo e nota tem a versão .md prerenderizada (H1, página canônica, sem front matter) e a anuncia com
- *   <link rel="alternate" type="text/markdown">; nenhuma outra página anuncia uma .md;
+ * - cada página tem a versão .md no build (H1, página canônica, sem front matter) e a anuncia com
+ *   <link rel="alternate" type="text/markdown">;
  * - /sitemap.xml só lista URLs com página prerenderizada (nada de redirect ou 404) e nenhuma .md;
  * - /robots.txt libera tudo, declara cada crawler de IA de `AI_CRAWLERS` e aponta para o sitemap.
  * Uso: node scripts/verify-publishing.mjs [diretório-do-build]   (Node ≥ 22.18, type stripping)
@@ -75,10 +75,8 @@ for (const file of pages) {
   const markdownProblem = markdownAlternateIssue(html, facts.canonical)
   if (markdownProblem) fail(where, markdownProblem)
   const markdownUrl = markdownUrlFor(facts.canonical)
-  if (markdownUrl) {
-    if (!exists(markdownUrl)) fail(where, `versão Markdown ausente no build: ${markdownUrl}`)
-    else for (const issue of markdownDocumentIssues(read(builtFileFor(markdownUrl)), facts.canonical)) fail(builtFileFor(markdownUrl), issue)
-  }
+  if (!exists(markdownUrl)) fail(where, `versão Markdown ausente no build: ${markdownUrl}`)
+  else for (const issue of markdownDocumentIssues(read(builtFileFor(markdownUrl)), facts.canonical)) fail(builtFileFor(markdownUrl), issue)
   try {
     for (const issue of jsonLdIssues(extractJsonLd(html), facts)) fail(where, issue)
   } catch (error) {
@@ -118,15 +116,11 @@ for (const file of pages) {
 for (const issue of robotsIssues(read('robots.txt'))) fail('robots.txt', issue)
 
 // Cabeçalhos das .md (o Worker serve o arquivo prerenderizado como asset; o tipo e o noindex vêm de _headers).
-const headersFile = read('_headers')
-for (const prefix of ['/escrita/', '/en/writing/', '/notas/']) {
-  const rule = new RegExp(`^${prefix.replaceAll('/', '\\/')}\\*\\.md\\n(?:[ \\t]+.+\\n?)*`, 'm').exec(headersFile)?.[0] ?? ''
-  if (!/Content-Type: text\/markdown; charset=utf-8/.test(rule) || !/X-Robots-Tag: noindex/.test(rule)) fail('_headers', `sem Content-Type text/markdown e X-Robots-Tag noindex para ${prefix}*.md`)
-}
+const markdownRule = /^\/\*\.md\n(?:[ \t]+.+\n?)*/m.exec(read('_headers'))?.[0] ?? ''
+if (!/Content-Type: text\/markdown; charset=utf-8/.test(markdownRule) || !/X-Robots-Tag: noindex/.test(markdownRule)) fail('_headers', 'sem Content-Type text/markdown e X-Robots-Tag noindex para /*.md')
 
 if (problems.length > 0) {
   console.error(`Camada para agentes inconsistente (${problems.length}):\n${problems.map((problem) => `  - ${problem}`).join('\n')}`)
   process.exit(1)
 }
-const markdownCount = pages.filter((file) => markdownUrlFor(extractPageFacts(readFileSync(file, 'utf8')).canonical)).length
-console.log(`Camada para agentes ok: ${pages.length} páginas com JSON-LD/OG/canonical, ${markdownCount} versões .md, robots.txt com os crawlers de IA, resume.json no schema JSON Resume, llms.txt + llms-full.txt, ${locs.length} URLs no sitemap.`)
+console.log(`Camada para agentes ok: ${pages.length} páginas com JSON-LD/OG/canonical, todas com versão .md, robots.txt com os crawlers de IA, resume.json no schema JSON Resume, llms.txt + llms-full.txt, ${locs.length} URLs no sitemap.`)

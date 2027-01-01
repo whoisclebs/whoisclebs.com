@@ -68,7 +68,7 @@
       <a class="button" href={pages.writing[data.locale]} {@attach magnet()}><Icon name="book" />{copy.ctaSecondary}</a>
     </div>
   </div>
-  <div class="desk">
+  <div class="desk" data-screen-only>
     <img
       class="office"
       src="/art/oficina-768.avif"
@@ -96,7 +96,7 @@
 
 <div class="placebar">
   <div class="page placebar__inner">
-    <div class="hometown">
+    <div class="hometown" data-screen-only>
       <details bind:this={place}>
         <summary>
           <svg class="orb" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">

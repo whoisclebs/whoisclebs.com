@@ -1,7 +1,8 @@
 import type { Locale } from '#lib/i18n/index.ts'
 import { SITE_URL } from '#lib/content/identity.ts'
+import { markdownPath } from '#lib/publishing/checks.ts'
 
-export { SITE_URL }
+export { markdownPath, SITE_URL }
 
 /** Páginas fixas e seus caminhos por idioma. Ausente = página só existe naquele idioma. */
 const pageTable = {
@@ -49,11 +50,6 @@ export function projectPath(slug: string, locale: Locale): string {
 
 export function notePath(slug: string): string {
   return `/notas/${slug}/`
-}
-
-/** Versão Markdown de um artigo ou nota: a mesma URL com `.md` no lugar da barra final (`/notas/x/` → `/notas/x.md`). */
-export function markdownPath(path: string): string {
-  return `${path.replace(/\/$/, '')}.md`
 }
 
 export function absoluteUrl(path: string): string {

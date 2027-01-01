@@ -14,6 +14,10 @@ export const homeSkill = { name: 'draft-commit', command: 'npx skills add whoisc
 
 export interface FeaturedProject {
   key: 'paco' | 'studio' | 'filebara'
+  /** Identificador em `whoisclebs://projects/{slug}` (MCP). Não pode repetir um slug de `projects.ts`. */
+  slug: string
+  /** Nome em `repositories`, quando o código é público. */
+  repository?: string
   name: string
   href: string
   image: { src: string; width: number; height: number }
@@ -24,6 +28,8 @@ export interface FeaturedProject {
 export const featuredProjects: readonly FeaturedProject[] = [
   {
     key: 'paco',
+    slug: 'pacolang',
+    repository: 'paco',
     name: 'Pacolang',
     href: 'https://pacolang.org/',
     image: { src: '/art/paco.svg', width: 768, height: 720 },
@@ -35,6 +41,7 @@ export const featuredProjects: readonly FeaturedProject[] = [
   },
   {
     key: 'studio',
+    slug: 'seishin-studio',
     name: 'Seishin Studio',
     href: 'https://seishinstudio.io/',
     image: { src: '/art/studio.svg', width: 256, height: 256 },
@@ -46,6 +53,8 @@ export const featuredProjects: readonly FeaturedProject[] = [
   },
   {
     key: 'filebara',
+    slug: 'filebara',
+    repository: 'filebara',
     name: 'Filebara',
     href: 'https://github.com/whoisclebs/filebara',
     image: { src: '/art/filebara.webp', width: 420, height: 556 },
