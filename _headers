@@ -9,6 +9,10 @@
 /media/*
   Cache-Control: public, max-age=604800
 
+# Moldura do site das skills (scripts/build-shell.mjs): nome com hash, menos os .json, que mudam a cada publicação.
+/shell/shell.*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Ilustrações: nome estável, então uma semana, como os vídeos.
 /art/*
   Cache-Control: public, max-age=604800

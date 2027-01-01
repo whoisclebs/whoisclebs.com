@@ -1,8 +1,9 @@
 <script lang="ts">
   import { contactEmail } from '$lib/content/identity'
+  import { skillsUrl } from '$lib/content/showcase'
   import { getMessages, locales, type Locale } from '$lib/i18n'
   import { magnet } from '$lib/motion'
-  import { githubHref, navItems } from '$lib/routing/nav'
+  import { githubHref, navItems, siteHref } from '$lib/routing/nav'
   import { pagePath, pages, type Alternates } from '$lib/routing/paths'
   import { theme, toggleTheme } from '$lib/theme.svelte'
   import Icon from './Icon.svelte'
@@ -10,10 +11,11 @@
   import Wordmark from './Wordmark.svelte'
   import { openContact, shell } from './shell.svelte'
 
-  let { locale, currentPath, alternates }: { locale: Locale; currentPath: string; alternates?: Alternates } = $props()
+  /** `skills`: a mesma barra no site das skills, com o letreiro dele e os links deste site completos. */
+  let { locale, currentPath, alternates, skills = false }: { locale: Locale; currentPath: string; alternates?: Alternates; skills?: boolean } = $props()
 
   const t = $derived(getMessages(locale))
-  const items = $derived(navItems(locale))
+  const items = $derived(navItems(locale, skills))
 
   /** Seletor de idioma por link: a página equivalente quando há tradução; senão, a home do idioma. */
   const languages = $derived(
@@ -24,7 +26,7 @@
       current: code === locale,
     })),
   )
-  const contactHref = $derived(pagePath('contact', locale) ?? `mailto:${contactEmail}`)
+  const contactHref = $derived(siteHref(pagePath('contact', locale) ?? `mailto:${contactEmail}`, skills))
 
   let language: HTMLDetailsElement
 
@@ -41,11 +43,11 @@
 <svelte:document onclick={closeLanguage} onkeydown={closeLanguage} />
 
 <a class="skip-link" href="#conteudo">{t['nav.skip']}</a>
-<header class="site-header">
+<header class="site-header" class:site-header--skills={skills}>
   <div class="page site-header__inner">
-    <a class="brand" href={pages.home[locale]} aria-label="whoisclebs"><Wordmark /></a>
+    <a class="brand" href={pages.home[locale]} aria-label={skills ? 'whoisclebs / skills' : 'whoisclebs'}><Wordmark {skills} /></a>
 
-    <nav class="site-nav" aria-label={t['nav.primary']}><SiteNav {items} {currentPath} /></nav>
+    <nav class="site-nav" aria-label={t['nav.primary']}><SiteNav {items} currentPath={skills ? skillsUrl(locale) : currentPath} /></nav>
 
     <div class="tools">
       <details class="lang" bind:this={language}>
@@ -108,6 +110,11 @@
     flex: none;
     width: clamp(10.8rem, 13.4vw, 12.3rem);
     padding-block: 0.4rem;
+  }
+
+  /* "whoisclebs / skills" é 1,42 vez mais largo: as letras ficam do mesmo tamanho. */
+  .site-header--skills .brand {
+    width: clamp(15.35rem, 19.05vw, 17.5rem);
   }
 
   .site-nav {
@@ -243,6 +250,10 @@
     .contact {
       padding-inline: 0.9rem;
     }
+
+    .site-header--skills .brand {
+      width: 12rem;
+    }
   }
 
   @media (max-width: 990px) and (scripting: enabled) {
@@ -272,6 +283,10 @@
       width: clamp(8rem, 41vw, 10rem);
     }
 
+    .site-header--skills .brand {
+      width: clamp(7.8rem, calc(100vw - 2 * var(--page-gutter) - 10rem), 14.2rem);
+    }
+
     .tools {
       gap: 0.1rem;
     }
@@ -295,6 +310,13 @@
       height: 1px;
       overflow: hidden;
       clip-path: inset(50%);
+    }
+  }
+
+  /* O letreiro das skills é maior: no celular o contato fica só na gaveta. */
+  @media (max-width: 600px) and (scripting: enabled) {
+    .site-header--skills .contact {
+      display: none;
     }
   }
 

@@ -48,6 +48,11 @@ As regras visuais (cores, tipografia, ilustração, temas) estão em `design.md`
 repositório próprios: [skills.whoisclebs.com](https://skills.whoisclebs.com/), em
 [whoisclebs/skills](https://github.com/whoisclebs/skills).
 
+O site das skills é um microfrontend deste: o conteúdo é dele, e a moldura (cabeçalho, menu, contato e rodapé) sai
+daqui. `scripts/build-shell.mjs` gera `/shell/*` a partir dos mesmos componentes, e o Worker de lá encaixa a moldura em
+cada página por um service binding. Mudou a barra aqui e publicou, mudou lá, sem deploy no outro repositório. O formato
+dos arquivos está no topo do script; `tests/e2e/skills-shell.spec.ts` confere que os dois sites ficam iguais.
+
 As URLs do site antigo continuam respondendo por 301 (`src/lib/routing/redirects.ts`), e
 `tests/e2e/url-parity.spec.ts` confere o inventário em `tests/fixtures/url-inventory.json`.
 
