@@ -8,7 +8,7 @@ Site pessoal de Clebson Augusto Fonseca: engenharia de software, projetos open s
 - O pacote `typescript` (versão 6) fica só para o `typescript-eslint`, que ainda não aceita a 7; quem confere os tipos é o `@typescript/native`.
 - Páginas editoriais prerenderizadas; conteúdo tipado com Zod em `src/lib/content/` (Markdown em `src/content/`).
 - Deploy previsto em **Cloudflare Workers**. `src/worker.ts` é a entrada do Worker e reaproveita o handler do SvelteKit.
-- Publicação para agentes gerada do mesmo conteúdo: JSON-LD, `/resume.json`, `/llms.txt`, `/llms-full.txt`, versão `.md` de cada artigo e nota, sitemap, RSS
+- Publicação para agentes gerada do mesmo conteúdo: JSON-LD, `/resume.json`, `/llms.txt`, `/llms-full.txt`, versão `.md` de cada página, sitemap, RSS
   e um servidor MCP somente leitura em `/mcp`.
 
 ## Comandos
@@ -74,6 +74,17 @@ trigger `crons` saiu do `wrangler.jsonc`. O código e os testes continuam, para 
 Para trocar D1 por outro banco, implemente `PublicActivityRepository` com a mesma semântica coberta pelos testes de
 integração (upsert por `external_id`, remoção dos ausentes numa transação) e troque o adaptador em `compose.ts`.
 
+## Markdown
+
+Cada página tem uma versão em Markdown, em dois endereços: o da própria página, com `Accept: text/markdown`, e o mesmo
+caminho com `.md` no lugar da barra final (`/sobre.md`; a da home é `/index.md`). A de artigos e notas vem do texto
+original; a das outras páginas é convertida do HTML do build (`scripts/build-markdown.mjs`). O atributo
+`data-screen-only` deixa um trecho fora dela.
+
+```sh
+curl -H 'Accept: text/markdown' https://whoisclebs.com/sobre/
+```
+
 ## MCP
 
 `/mcp` fala Streamable HTTP, sem estado e somente leitura. Expõe perfil, projetos (com os destaques da home e as
@@ -84,12 +95,19 @@ claude mcp add --transport http whoisclebs https://whoisclebs.com/mcp        # d
 claude mcp add --transport http whoisclebs-local http://127.0.0.1:8787/mcp   # com npm run preview
 ```
 
+Para ser descoberto sem configuração manual, o servidor tem um cartão em `/mcp/server-card`
+([SEP-2127](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/seps/2127-mcp-server-cards.md)), e
+`/.well-known/ai-catalog.json` leva a ele quem só conhece o domínio.
+
 ## Deploy
 
 O site é um Worker do Cloudflare (`wrangler.jsonc`): assets prerenderizados, D1 e o servidor MCP na mesma entrada.
 O workflow `.github/workflows/deploy.yml` verifica cada PR (tipos, lint, testes, build, e2e, contraste, orçamentos) e,
 na `main`, aplica as migrações do D1 e roda `wrangler deploy`. Secrets do repositório: `CLOUDFLARE_API_TOKEN`
 (Workers Scripts: Edit e D1: Edit) e `CLOUDFLARE_ACCOUNT_ID`. Deploy manual: `npm run build && npx wrangler deploy`.
+
+Cada deploy pelo workflow avisa os buscadores do [IndexNow](https://www.indexnow.org/documentation) das páginas que
+mudaram (`scripts/indexnow.mjs`). A chave é o arquivo `<32 hexadecimais>.txt` em `static/` e não é segredo.
 
 ### Domínio
 
