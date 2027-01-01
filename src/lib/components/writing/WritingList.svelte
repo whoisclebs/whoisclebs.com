@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Icon from '$lib/components/Icon.svelte'
-  import { format, formatDate, getMessages, type Locale } from '$lib/i18n'
+  import Icon from '#lib/components/Icon.svelte'
+  import { format, formatDate, getMessages, type Locale } from '#lib/i18n/index.ts'
 
   export type WritingListItem = {
     kind?: 'article' | 'note'

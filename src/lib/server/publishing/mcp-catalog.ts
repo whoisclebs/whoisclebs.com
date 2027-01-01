@@ -3,14 +3,14 @@
  * O texto de cada recurso é a seção correspondente de `/llms-full.txt` (mesmas funções), então pessoas,
  * `/llms-full.txt` e clientes MCP leem o mesmo conteúdo canônico (spec §5.5). Nada vem do D1.
  */
-import type { Locale } from '$lib/i18n'
-import { getMessages } from '$lib/i18n'
-import { author } from '$lib/content/library'
-import { getPublishedNotes } from '$lib/content/notes'
-import { getPublishedPosts } from '$lib/content/posts'
-import { projects } from '$lib/content/projects'
-import { getCaseStudy } from '$lib/content/cases/index'
-import { absoluteUrl, pages, projectPath } from '$lib/routing/paths'
+import type { Locale } from '#lib/i18n/index.ts'
+import { getMessages } from '#lib/i18n/index.ts'
+import { author } from '#lib/content/library.ts'
+import { getPublishedNotes } from '#lib/content/notes.ts'
+import { getPublishedPosts } from '#lib/content/posts.ts'
+import { projects } from '#lib/content/projects.ts'
+import { getCaseStudy } from '#lib/content/cases/index.ts'
+import { absoluteUrl, pages, projectPath } from '#lib/routing/paths.ts'
 import type { CatalogEntry } from '../domain/content-catalog'
 import { caseSection, entrySection, profileSection, projectSummary } from './llms'
 import { JOB_TITLE } from './structured-data'

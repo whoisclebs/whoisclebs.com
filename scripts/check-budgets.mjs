@@ -1,7 +1,7 @@
 /**
  * scripts/check-budgets.mjs
  *
- * Budgets do portão final, medidos sobre o build do adapter-cloudflare (`.svelte-kit/cloudflare`):
+ * Budgets do portão final, medidos sobre o build do adapter-cloudflare (`.svelte-kit/cloudflare/client`):
  *
  * 1. JS de entrada da home: todo módulo que a navegação inicial de `/` carrega — `modulepreload` + `import()`
  *    do script inline de boot + a árvore de imports estáticos de cada um (imports dinâmicos dentro dos chunks,
@@ -22,7 +22,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 import { gzipSync } from 'node:zlib'
 
-const ROOT = '.svelte-kit/cloudflare'
+const ROOT = '.svelte-kit/cloudflare/client'
 const KIB = 1024
 const limits = {
   homeJs: Number(process.env.BUDGET_HOME_JS_KIB ?? 90) * KIB,

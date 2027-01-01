@@ -1,4 +1,4 @@
-import { articleData, articleEntries } from '$lib/server/pages'
+import { articleData, articleEntries } from '#lib/server/pages.ts'
 import type { EntryGenerator, PageServerLoad } from './$types'
 
 export const entries: EntryGenerator = () => articleEntries()

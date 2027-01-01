@@ -6,7 +6,7 @@ import '../../styles/tokens.css'
 import '../../styles/base.css'
 import './shell.css'
 import { hydrate } from 'svelte'
-import SiteHeader from '$lib/components/SiteHeader.svelte'
+import SiteHeader from '#lib/components/SiteHeader.svelte'
 import Bottom from './Bottom.svelte'
 
 const locale = document.documentElement.lang === 'en' ? 'en' : 'pt-BR'

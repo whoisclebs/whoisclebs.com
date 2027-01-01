@@ -11,8 +11,8 @@
 -->
 <script lang="ts">
   import { flushSync, onMount } from 'svelte'
-  import type { books as libraryBooks } from '$lib/content/library'
-  import type { Locale } from '$lib/i18n'
+  import type { books as libraryBooks } from '#lib/content/library.ts'
+  import type { Locale } from '#lib/i18n/index.ts'
   import OpenBook from './OpenBook.svelte'
   import SpineFace from './SpineFace.svelte'
   import { fillerShape, shelfLayout, shortTitle, spineShape, surname } from './spine'

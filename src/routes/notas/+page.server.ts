@@ -1,4 +1,4 @@
-import { notesData } from '$lib/server/pages'
+import { notesData } from '#lib/server/pages.ts'
 import type { PageServerLoad } from './$types'
 
 export const load: PageServerLoad = () => notesData()

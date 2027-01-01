@@ -116,22 +116,11 @@ function fromRows(r: Vec3, u: Vec3, n: Vec3): Quat {
   const [m00, m01, m02] = r
   const [m10, m11, m12] = u
   const [m20, m21, m22] = n
-  const trace = m00 + m11 + m22
-  let q: Quat
-  if (trace > 0) {
-    const s = Math.sqrt(trace + 1) * 2
-    q = [s / 4, (m21 - m12) / s, (m02 - m20) / s, (m10 - m01) / s]
-  } else if (m00 > m11 && m00 > m22) {
-    const s = Math.sqrt(1 + m00 - m11 - m22) * 2
-    q = [(m21 - m12) / s, s / 4, (m01 + m10) / s, (m02 + m20) / s]
-  } else if (m11 > m22) {
-    const s = Math.sqrt(1 + m11 - m00 - m22) * 2
-    q = [(m02 - m20) / s, (m01 + m10) / s, s / 4, (m12 + m21) / s]
-  } else {
-    const s = Math.sqrt(1 + m22 - m00 - m11) * 2
-    q = [(m10 - m01) / s, (m02 + m20) / s, (m12 + m21) / s, s / 4]
-  }
-  return unit(q)
+  // Parte da maior componente, para não dividir por quase zero; `unit` acerta o comprimento.
+  if (m00 + m11 + m22 > 0) return unit([1 + m00 + m11 + m22, m21 - m12, m02 - m20, m10 - m01])
+  if (m00 > m11 && m00 > m22) return unit([m21 - m12, 1 + m00 - m11 - m22, m01 + m10, m02 + m20])
+  if (m11 > m22) return unit([m02 - m20, m01 + m10, 1 + m11 - m00 - m22, m12 + m21])
+  return unit([m10 - m01, m02 + m20, m12 + m21, 1 + m22 - m00 - m11])
 }
 
 // ---------- Icosaedro ----------

@@ -31,7 +31,7 @@ export default defineConfig({
       // D1 local recriado do zero a cada execução com as migrações versionadas; `--test-scheduled` expõe
       // `/__scheduled` para disparar o cron; a fonte GitHub aponta para o servidor de fixture.
       command: [
-        'test -f .svelte-kit/cloudflare/_worker.js || npm run build',
+        'test -f .svelte-kit/cloudflare/worker/index.js || npm run build',
         // Sem as rotas de produção (ver scripts/wrangler-dev-config.mjs).
         'node scripts/wrangler-dev-config.mjs',
         'rm -rf .wrangler/e2e-state',

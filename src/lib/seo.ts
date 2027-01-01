@@ -1,5 +1,5 @@
-import type { Locale } from '$lib/i18n'
-import type { Alternates } from '$lib/routing/paths'
+import type { Locale } from '#lib/i18n/index.ts'
+import type { Alternates } from '#lib/routing/paths.ts'
 
 export const SITE_NAME = 'Clebson Augusto Fonseca'
 /** Imagens Open Graph geradas no build (`scripts/build-og.mjs`, 1200×630, ≤ 100 KiB). */

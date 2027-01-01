@@ -1,6 +1,6 @@
-import type { Handle, HandleServerError } from '@sveltejs/kit'
-import { localeFromPath } from '$lib/i18n'
-import { LEGACY_REDIRECT_STATUS, resolveLegacyRedirect } from '$lib/routing/redirects'
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks'
+import { localeFromPath } from '#lib/i18n/index.ts'
+import { LEGACY_REDIRECT_STATUS, resolveLegacyRedirect } from '#lib/routing/redirects.ts'
 
 /** Cabeçalhos para respostas dinâmicas do Worker; assets estáticos usam o `_headers` da raiz (o adapter-cloudflare o copia para o build). */
 const securityHeaders: Record<string, string> = {
@@ -35,6 +35,6 @@ export const handle: Handle = async ({ event, resolve }) => {
 }
 
 /** 404 é resposta esperada (rota inexistente); só erros reais vão para o log do Worker. */
-export const handleError: HandleServerError = ({ error, status }) => {
-  if (status !== 404) console.error(error)
+export const handleError: HandleServerError = (caught) => {
+  if (caught.kind === 'unknown' || caught.error.status !== 404) console.error(caught.error)
 }

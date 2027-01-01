@@ -5,7 +5,7 @@
 -->
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { format, getMessages } from '$lib/i18n'
+  import { format, getMessages } from '#lib/i18n/index.ts'
   import DieSvg from './DieSvg.svelte'
   import {
     cryptoSource,

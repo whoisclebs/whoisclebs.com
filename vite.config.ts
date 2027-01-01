@@ -1,5 +1,7 @@
 import { execSync } from 'node:child_process'
+import adapter from '@sveltejs/adapter-cloudflare'
 import { sveltekit } from '@sveltejs/kit/vite'
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 import { defineConfig } from 'vitest/config'
 
 /**
@@ -18,7 +20,28 @@ function buildSha(): string {
 }
 
 export default defineConfig({
-  plugins: [sveltekit()],
+  plugins: [
+    sveltekit({
+      preprocess: vitePreprocess(),
+      compilerOptions: { runes: true },
+      // O adapter só gera o Worker do SvelteKit. A entrada do deploy (fetch + cron) é `src/worker.ts`, declarada em
+      // wrangler.jsonc; por isso ele lê um arquivo próprio, sem `main`. `vite dev` usa os bindings de wrangler.jsonc.
+      adapter: adapter({ config: 'wrangler.sveltekit.jsonc', platformProxy: { configPath: 'wrangler.jsonc' } }),
+      // CSS pequeno vai dentro do HTML: cada arquivo a menos no <head> adianta a primeira pintura no celular.
+      inlineStyleThreshold: 5000,
+      // O site não tem login, cookie nem formulário próprio a proteger, e o `/mcp` confere a origem ele mesmo
+      // (mcp-handler.ts). Com a checagem geral ligada, um DELETE de cliente MCP recebia 403 no lugar de 405.
+      csrf: { trustedOrigins: ['*'] },
+      prerender: {
+        // Rotas EN, feeds e arquivos para agentes são descobertos pelo crawler, mas ficam explícitos para não
+        // depender de links.
+        entries: ['*', '/en/', '/rss/blog.xml', '/rss/blog-en.xml', '/rss/til.xml', '/sitemap.xml', '/resume.json', '/llms.txt', '/llms-full.txt'],
+        handleHttpError: 'fail',
+        handleMissingId: 'fail',
+        handleUnseenRoutes: 'fail',
+      },
+    }),
+  ],
   define: {
     __BUILD_SHA__: JSON.stringify(buildSha()),
   },

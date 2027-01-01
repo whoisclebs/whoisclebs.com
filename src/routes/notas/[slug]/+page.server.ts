@@ -1,4 +1,4 @@
-import { noteData, noteEntries } from '$lib/server/pages'
+import { noteData, noteEntries } from '#lib/server/pages.ts'
 import type { EntryGenerator, PageServerLoad } from './$types'
 
 export const entries: EntryGenerator = () => noteEntries()

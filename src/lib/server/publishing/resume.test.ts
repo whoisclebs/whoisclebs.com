@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module'
 import { describe, expect, it } from 'vitest'
-import { badges, socialLinks } from '$lib/content/library'
-import { projects } from '$lib/content/projects'
+import { badges, socialLinks } from '#lib/content/library.ts'
+import { projects } from '#lib/content/projects.ts'
 import { buildResume } from './resume'
 
 const require = createRequire(import.meta.url)

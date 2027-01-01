@@ -3,8 +3,8 @@
  * Validação Zod no carregamento do módulo: conteúdo inválido derruba o build (prerender).
  * Só importar em código de servidor (+page.server.ts, +server.ts), nunca em componentes.
  */
-import type { Locale } from '$lib/i18n'
-import { absoluteUrl, articlePath } from '$lib/routing/paths'
+import type { Locale } from '#lib/i18n/index.ts'
+import { absoluteUrl, articlePath } from '#lib/routing/paths.ts'
 import { projectsForEntry, readingMinutes, topicFromKicker, type Topic } from './editorial'
 import { formatIssues, parseFrontmatter, postFrontmatterSchema, validateTranslationPairs } from './schema'
 import { sortByDateDesc } from './sort'

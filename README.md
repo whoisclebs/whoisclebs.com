@@ -4,7 +4,8 @@ Site pessoal de Clebson Augusto Fonseca: engenharia de software, projetos open s
 
 ## Stack
 
-- **SvelteKit 2 + Svelte 5 + TypeScript estrito**, com `@sveltejs/adapter-cloudflare`.
+- **SvelteKit 3 + Svelte 5 + TypeScript 7 estrito**, com `@sveltejs/adapter-cloudflare`.
+- O pacote `typescript` (versão 6) fica só para o `typescript-eslint`, que ainda não aceita a 7; quem confere os tipos é o `@typescript/native`.
 - Páginas editoriais prerenderizadas; conteúdo tipado com Zod em `src/lib/content/` (Markdown em `src/content/`).
 - Deploy previsto em **Cloudflare Workers**. `src/worker.ts` é a entrada do Worker e reaproveita o handler do SvelteKit.
 - Publicação para agentes gerada do mesmo conteúdo: JSON-LD, `/resume.json`, `/llms.txt`, `/llms-full.txt`, versão `.md` de cada artigo e nota, sitemap, RSS
@@ -18,7 +19,7 @@ npm run dev                # desenvolvimento (Vite)
 npm run build              # valida conteúdo e locales, gera OG e faz o build
 npm run preview            # wrangler dev na porta 8787, contra o build
 
-npm run check              # svelte-check + tsc
+npm run check              # svelte-check + tsc (TypeScript 7)
 npm run lint
 npm test                   # unitários (Vitest)
 npm run test:integration   # D1 local com as migrações

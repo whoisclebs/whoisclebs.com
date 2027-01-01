@@ -2,8 +2,8 @@
  * Notas (antigo TIL). Fonte: `src/content/til/*.md`. Só pt-BR por enquanto.
  * Só importar em código de servidor.
  */
-import type { Locale } from '$lib/i18n'
-import { absoluteUrl, notePath } from '$lib/routing/paths'
+import type { Locale } from '#lib/i18n/index.ts'
+import { absoluteUrl, notePath } from '#lib/routing/paths.ts'
 import { estimateReadingMinutes, projectsForEntry, topicFromKicker, type Topic } from './editorial'
 import { formatIssues, noteFrontmatterSchema, parseFrontmatter } from './schema'
 import { sortByDateDesc } from './sort'

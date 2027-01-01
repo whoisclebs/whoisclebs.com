@@ -7,14 +7,14 @@
  * (`aggregateRating`/`review`) para esse tipo, e os projetos são bibliotecas sem loja nem avaliação.
  * `SoftwareSourceCode` descreve o que existe de fato: código público num repositório.
  */
-import type { Locale } from '$lib/i18n'
-import { getMessages } from '$lib/i18n'
-import { contactEmail } from '$lib/content/identity'
-import { author, socialLinks } from '$lib/content/library'
-import type { Project } from '$lib/content/schema'
-import type { CaseStudy } from '$lib/content/case-schema'
-import { absoluteUrl, pages, SITE_URL } from '$lib/routing/paths'
-import type { JsonLd } from '$lib/seo'
+import type { Locale } from '#lib/i18n/index.ts'
+import { getMessages } from '#lib/i18n/index.ts'
+import { contactEmail } from '#lib/content/identity.ts'
+import { author, socialLinks } from '#lib/content/library.ts'
+import type { Project } from '#lib/content/schema.ts'
+import type { CaseStudy } from '#lib/content/case-schema.ts'
+import { absoluteUrl, pages, SITE_URL } from '#lib/routing/paths.ts'
+import type { JsonLd } from '#lib/seo.ts'
 
 export const PERSON_ID = `${SITE_URL}/#person`
 export const WEBSITE_ID = `${SITE_URL}/#website`

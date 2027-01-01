@@ -1,7 +1,7 @@
-import type { Locale } from '$lib/i18n'
+import type { Locale } from '#lib/i18n/index.ts'
 
 /**
- * Tudo o que o terminal sabe listar. Vem pronto do servidor (`terminalCatalog` em `$lib/server/pages`), já no
+ * Tudo o que o terminal sabe listar. Vem pronto do servidor (`terminalCatalog` em `#lib/server/pages`), já no
  * idioma da página, para a ilha do terminal não importar conteúdo: só dados reais do site, nada inventado.
  */
 export type TerminalCatalog = {

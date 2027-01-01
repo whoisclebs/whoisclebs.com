@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getMessages } from '$lib/i18n'
+import { getMessages } from '#lib/i18n/index.ts'
 import type { TerminalCatalog } from './catalog'
 import { complete, run, unknownCommand, visibleCommands, type Line, type TerminalContext } from './commands'
 

@@ -1,11 +1,11 @@
 <script lang="ts">
   import type { Component } from 'svelte'
   import { onMount } from 'svelte'
-  import DeviceSection from '$lib/components/DeviceSection.svelte'
-  import DieSvg from '$lib/eggs/dice/DieSvg.svelte'
-  import { orientationFor } from '$lib/eggs/dice/d20'
-  import { getMessages } from '$lib/i18n'
-  import type { hobbiesData } from '$lib/server/pages'
+  import DeviceSection from '#lib/components/DeviceSection.svelte'
+  import DieSvg from '#lib/eggs/dice/DieSvg.svelte'
+  import { orientationFor } from '#lib/eggs/dice/d20.ts'
+  import { getMessages } from '#lib/i18n/index.ts'
+  import type { hobbiesData } from '#lib/server/pages.ts'
 
   let { data }: { data: ReturnType<typeof hobbiesData> } = $props()
 
@@ -25,7 +25,7 @@
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return
         observer.disconnect()
-        void import('$lib/eggs/dice/DiceTray.svelte').then((module) => {
+        void import('#lib/eggs/dice/DiceTray.svelte').then((module) => {
           TrayView = module.default as Component<TrayProps>
         })
       },

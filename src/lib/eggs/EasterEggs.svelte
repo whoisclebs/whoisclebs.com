@@ -6,8 +6,8 @@
 <script lang="ts">
   import { untrack } from 'svelte'
   import { goto } from '$app/navigation'
-  import { getMessages, type Locale } from '$lib/i18n'
-  import { pages } from '$lib/routing/paths'
+  import { getMessages, type Locale } from '#lib/i18n/index.ts'
+  import { pages } from '#lib/routing/paths.ts'
   import { createKeyTracker, type KeyAction } from './keys'
   import { eggs, say } from './state.svelte'
 

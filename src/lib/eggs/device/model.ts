@@ -3,7 +3,7 @@
  * boot e a lista de apps da gaveta. Tudo vem do catálogo real do site (`TerminalCatalog`) e do commit do
  * build; nada de dado inventado.
  */
-import type { BuildInfo } from '$lib/build-info'
+import type { BuildInfo } from '#lib/build-info.ts'
 import type { TerminalCatalog } from '../terminal/catalog'
 
 // ---------- Máquina de estados ----------

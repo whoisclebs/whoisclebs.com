@@ -4,12 +4,12 @@
   de repositórios aparece inteira e os filtros somem.
 -->
 <script lang="ts">
-  import Icon from '$lib/components/Icon.svelte'
-  import { featuredProjects, repositories } from '$lib/content/showcase'
-  import { formatDate, getMessages } from '$lib/i18n'
-  import { pagePathOrDefault } from '$lib/routing/paths'
-  import { matches } from '$lib/search'
-  import type { projectsData } from '$lib/server/pages'
+  import Icon from '#lib/components/Icon.svelte'
+  import { featuredProjects, repositories } from '#lib/content/showcase.ts'
+  import { formatDate, getMessages } from '#lib/i18n/index.ts'
+  import { pagePathOrDefault } from '#lib/routing/paths.ts'
+  import { matches } from '#lib/search.ts'
+  import type { projectsData } from '#lib/server/pages.ts'
   import ProjectStatus from './ProjectStatus.svelte'
 
   let { data }: { data: ReturnType<typeof projectsData> } = $props()

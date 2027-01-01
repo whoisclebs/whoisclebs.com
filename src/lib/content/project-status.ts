@@ -1,4 +1,4 @@
-import type { Locale } from '$lib/i18n'
+import type { Locale } from '#lib/i18n/index.ts'
 import type { ProjectStatus } from './schema'
 
 /** Nome de cada status de projeto por idioma: a página de projetos, os estudos de caso e o terminal usam os mesmos. */

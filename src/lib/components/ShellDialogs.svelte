@@ -4,11 +4,11 @@
 -->
 <script lang="ts">
   import { onNavigate } from '$app/navigation'
-  import { contactEmail, mainProfiles } from '$lib/content/identity'
-  import { skillsUrl } from '$lib/content/showcase'
-  import { getMessages, type Locale } from '$lib/i18n'
-  import { lightDismiss, magnet } from '$lib/motion'
-  import { githubHref, navItems } from '$lib/routing/nav'
+  import { contactEmail, mainProfiles } from '#lib/content/identity.ts'
+  import { skillsUrl } from '#lib/content/showcase.ts'
+  import { getMessages, type Locale } from '#lib/i18n/index.ts'
+  import { lightDismiss, magnet } from '#lib/motion.ts'
+  import { githubHref, navItems } from '#lib/routing/nav.ts'
   import CopyButton from './CopyButton.svelte'
   import Icon from './Icon.svelte'
   import SiteNav from './SiteNav.svelte'

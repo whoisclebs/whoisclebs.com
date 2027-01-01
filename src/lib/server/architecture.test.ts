@@ -13,7 +13,7 @@ const FORBIDDEN: { pattern: RegExp; reason: string }[] = [
   { pattern: /^@sveltejs\//, reason: 'SvelteKit' },
   { pattern: /^\$app\//, reason: 'SvelteKit ($app)' },
   { pattern: /^\$env\//, reason: 'SvelteKit ($env)' },
-  { pattern: /^\$lib\/server\/infra(\/|$)/, reason: 'infra' },
+  { pattern: /^#lib\/server\/infra(\/|$)/, reason: 'infra' },
   { pattern: /^cloudflare:/, reason: 'Cloudflare runtime' },
   { pattern: /^@cloudflare\//, reason: 'Cloudflare SDK/tipos' },
   { pattern: /^wrangler(\/|$)/, reason: 'wrangler' },
@@ -54,8 +54,8 @@ describe('arquitetura: domain e ports são portáveis', () => {
       "import { env } from 'cloudflare:workers'",
       "import { unstable_dev } from 'wrangler'",
       "import { D1ActivityRepository } from '../infra/cloudflare/d1-activity-repository'",
-      "export { x } from '$lib/server/infra/memory/fixed-clock'",
-      "const m = await import('$app/environment')",
+      "export { x } from '#lib/server/infra/memory/fixed-clock.ts'",
+      "const m = await import('$app/env')",
       'const r = await fetch(url)',
     ].join('\n')
     expect(findViolations(bad)).toHaveLength(8)

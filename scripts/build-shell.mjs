@@ -17,7 +17,7 @@ import { pathToFileURL } from 'node:url'
 import { svelte, vitePreprocess } from '@sveltejs/vite-plugin-svelte'
 import { build } from 'vite'
 
-const out = resolve('.svelte-kit/cloudflare/shell')
+const out = resolve('.svelte-kit/cloudflare/client/shell')
 const ssr = resolve('.svelte-kit/shell-ssr')
 
 /**
@@ -52,8 +52,7 @@ const shared = {
   resolve: {
     alias: {
       '$app/navigation': resolve('src/lib/shell/navigation.ts'),
-      '$app/environment': resolve('src/lib/shell/environment.ts'),
-      $lib: resolve('src/lib'),
+      '$app/env': resolve('src/lib/shell/environment.ts'),
     },
   },
 }

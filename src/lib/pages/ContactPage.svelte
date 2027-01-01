@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { getMessages } from '$lib/i18n'
-  import type { contactData } from '$lib/server/pages'
+  import { getMessages } from '#lib/i18n/index.ts'
+  import type { contactData } from '#lib/server/pages.ts'
 
   let { data }: { data: ReturnType<typeof contactData> } = $props()
 

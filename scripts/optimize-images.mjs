@@ -4,7 +4,7 @@ import { readdir, readFile, stat, writeFile } from 'node:fs/promises'
 import { extname, join } from 'node:path'
 import sharp from 'sharp'
 
-const distDir = process.argv[2] ?? '.svelte-kit/cloudflare'
+const distDir = process.argv[2] ?? '.svelte-kit/cloudflare/client'
 const skipDirectories = new Set(['scene', 'media'])
 const supportedExtensions = new Set(['.jpg', '.jpeg', '.png', '.webp'])
 

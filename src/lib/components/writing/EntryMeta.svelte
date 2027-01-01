@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { format, formatDate, getMessages, type Locale } from '$lib/i18n'
+  import { format, formatDate, getMessages, type Locale } from '#lib/i18n/index.ts'
 
   /** Datas de publicação e revisão (ISO no `datetime`) e tempo de leitura de um artigo ou nota. */
   let { locale, date, updated, minutes }: { locale: Locale; date: string; updated?: string; minutes: number } = $props()

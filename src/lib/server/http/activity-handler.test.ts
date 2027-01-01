@@ -25,7 +25,7 @@ const cursor = (overrides: Partial<SyncCursor> = {}): SyncCursor => ({
 function setup(repository: MemoryActivityRepository) {
   const handler = createActivityHandler(() => ({ repository, clock: new FixedClock(NOW), freshWindowMs: WINDOW_MS }))
   return (headers: Record<string, string> = {}) =>
-    handler({ request: new Request('https://whoisclebs.com/api/activity', { headers }), platform: undefined })
+    handler({ request: new Request('https://whoisclebs.com/api/activity', { headers }) })
 }
 
 describe('GET /api/activity (contrato HTTP)', () => {

@@ -1,5 +1,5 @@
 /**
- * Política de Privacidade e Termos de Uso, nos dois idiomas. Fora do catálogo de `$lib/i18n` porque só as páginas
+ * Política de Privacidade e Termos de Uso, nos dois idiomas. Fora do catálogo de `#lib/i18n` porque só as páginas
  * legais usam: o texto chega a elas pelos dados da página e não pesa no JavaScript das outras.
  */
 export const legal = {

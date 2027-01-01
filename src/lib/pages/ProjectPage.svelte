@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { formatDate, getMessages } from '$lib/i18n'
-  import { pages } from '$lib/routing/paths'
-  import type { projectData } from '$lib/server/pages'
+  import { formatDate, getMessages } from '#lib/i18n/index.ts'
+  import { pages } from '#lib/routing/paths.ts'
+  import type { projectData } from '#lib/server/pages.ts'
   import CasePage from './CasePage.svelte'
   import ProjectStatus from './ProjectStatus.svelte'
 

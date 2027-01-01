@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getMessages, type Locale } from '$lib/i18n'
+  import { getMessages, type Locale } from '#lib/i18n/index.ts'
 
   let { locale }: { locale: Locale } = $props()
 

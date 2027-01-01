@@ -1,4 +1,4 @@
-import { notesFeed } from '$lib/server/feeds'
+import { notesFeed } from '#lib/server/feeds.ts'
 
 export const prerender = true
 

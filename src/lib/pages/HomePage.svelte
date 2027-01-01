@@ -4,19 +4,19 @@
   vem com prioridade alta e tamanho reservado.
 -->
 <script lang="ts">
-  import CopyButton from '$lib/components/CopyButton.svelte'
-  import Clock from '$lib/components/Clock.svelte'
-  import Icon from '$lib/components/Icon.svelte'
-  import TerminalDialog from '$lib/components/home/TerminalDialog.svelte'
-  import Welcome from '$lib/components/home/Welcome.svelte'
-  import { shell } from '$lib/components/shell.svelte'
-  import { contactEmail, mainProfiles } from '$lib/content/identity'
-  import { featuredProjects, homeSkill, skillsUrl } from '$lib/content/showcase'
-  import { format, formatDate, getMessages } from '$lib/i18n'
-  import { magnet } from '$lib/motion'
-  import { pages } from '$lib/routing/paths'
-  import type { homeData } from '$lib/server/pages'
-  import { theme, toggleTheme } from '$lib/theme.svelte'
+  import CopyButton from '#lib/components/CopyButton.svelte'
+  import Clock from '#lib/components/Clock.svelte'
+  import Icon from '#lib/components/Icon.svelte'
+  import TerminalDialog from '#lib/components/home/TerminalDialog.svelte'
+  import Welcome from '#lib/components/home/Welcome.svelte'
+  import { shell } from '#lib/components/shell.svelte.ts'
+  import { contactEmail, mainProfiles } from '#lib/content/identity.ts'
+  import { featuredProjects, homeSkill, skillsUrl } from '#lib/content/showcase.ts'
+  import { format, formatDate, getMessages } from '#lib/i18n/index.ts'
+  import { magnet } from '#lib/motion.ts'
+  import { pages } from '#lib/routing/paths.ts'
+  import type { homeData } from '#lib/server/pages.ts'
+  import { theme, toggleTheme } from '#lib/theme.svelte.ts'
 
   let { data }: { data: ReturnType<typeof homeData> } = $props()
 

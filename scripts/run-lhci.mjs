@@ -19,7 +19,7 @@ const fixturePort = 8791
 const base = `http://127.0.0.1:${port}`
 const state = '.wrangler/lhci-state'
 
-if (!existsSync('.svelte-kit/cloudflare/_worker.js')) {
+if (!existsSync('.svelte-kit/cloudflare/worker/index.js')) {
   console.error('✗ build ausente: rode `npm run build` antes de `npm run lhci`.')
   process.exit(1)
 }

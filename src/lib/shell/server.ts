@@ -3,8 +3,8 @@
  * O Worker de skills.whoisclebs.com troca `{pt-BR}` e `{en}` pelo endereço da página em cada idioma.
  */
 import { render } from 'svelte/server'
-import SiteHeader from '$lib/components/SiteHeader.svelte'
-import { locales, type Locale } from '$lib/i18n'
+import SiteHeader from '#lib/components/SiteHeader.svelte'
+import { locales, type Locale } from '#lib/i18n/index.ts'
 import Bottom from './Bottom.svelte'
 
 export { locales }
