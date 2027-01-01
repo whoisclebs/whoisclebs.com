@@ -48,7 +48,7 @@
 </script>
 
 <!-- Na home o rodapé continua a faixa preta de contato; nas outras páginas fica no papel. -->
-<footer class="site-footer" class:on-dark={home}>
+<footer class={['site-footer', { 'on-dark': home }]}>
   <div class="page">
     <div class="top">
       <div class="who">

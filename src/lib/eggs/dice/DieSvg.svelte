@@ -32,10 +32,7 @@
   {/each}
   {#each faces as face (face.number)}
     <text
-      class="num"
-      class:num--crit={face.number === 20}
-      class:num--fumble={face.number === 1}
-      class:num--mark={face.number === 6 || face.number === 9}
+      class={['num', { 'num--crit': face.number === 20, 'num--fumble': face.number === 1, 'num--mark': face.number === 6 || face.number === 9 }]}
       transform={`matrix(${face.text.map((v) => v.toFixed(4)).join(' ')})`}
       font-size={font}
       opacity={ink(face.facing)}

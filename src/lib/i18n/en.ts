@@ -266,7 +266,7 @@ export const en: typeof ptBR = {
       otter: 'otter online.',
     },
     game: {
-      cartridge: 'Open the pocket console',
+      cartridge: 'Snake: open the pocket console',
       title: 'Snake',
       record: 'Best',
       idle: 'Start to begin',

@@ -69,11 +69,10 @@
   })
 </script>
 
-<div class="boot" class:boot--compact={compact} style:--lines-at="{linesAt}ms" style:--stagger="{STAGGER_MS}ms">
+<div class={['boot', { 'boot--compact': compact }]} style:--lines-at="{linesAt}ms" style:--stagger="{STAGGER_MS}ms">
   {#if video}
     <video
-      class="boot__video"
-      class:boot__video--gone={failed}
+      class={['boot__video', { 'boot__video--gone': failed }]}
       bind:this={element}
       preload="none"
       muted

@@ -62,6 +62,12 @@ const sub = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
 const scale = (a: Vec3, k: number): Vec3 => [a[0] * k, a[1] * k, a[2] * k]
 const normalize = (a: Vec3): Vec3 => scale(a, 1 / Math.hypot(...a))
 
+/** O quatérnio com comprimento 1, para a rotação não deformar o dado. */
+function unit(q: Quat): Quat {
+  const len = Math.hypot(...q)
+  return [q[0] / len, q[1] / len, q[2] / len, q[3] / len]
+}
+
 export function mul(a: Quat, b: Quat): Quat {
   const [aw, ax, ay, az] = a
   const [bw, bx, by, bz] = b
@@ -102,9 +108,7 @@ function slerp(a: Quat, b: Quat, t: number): Quat {
     ka = Math.sin((1 - t) * theta) / sin
     kb = Math.sin(t * theta) / sin
   }
-  const q: Quat = [a[0] * ka + bb[0] * kb, a[1] * ka + bb[1] * kb, a[2] * ka + bb[2] * kb, a[3] * ka + bb[3] * kb]
-  const len = Math.hypot(...q)
-  return [q[0] / len, q[1] / len, q[2] / len, q[3] / len]
+  return unit([a[0] * ka + bb[0] * kb, a[1] * ka + bb[1] * kb, a[2] * ka + bb[2] * kb, a[3] * ka + bb[3] * kb])
 }
 
 /** Quatérnio da matriz de rotação cujas linhas são `r`, `u` e `n` (leva r → x, u → y, n → z). */
@@ -127,8 +131,7 @@ function fromRows(r: Vec3, u: Vec3, n: Vec3): Quat {
     const s = Math.sqrt(1 + m22 - m00 - m11) * 2
     q = [(m10 - m01) / s, (m02 + m20) / s, (m12 + m21) / s, s / 4]
   }
-  const len = Math.hypot(...q)
-  return [q[0] / len, q[1] / len, q[2] / len, q[3] / len]
+  return unit(q)
 }
 
 // ---------- Icosaedro ----------
@@ -164,8 +167,10 @@ function buildFaces(): Face[] {
       for (let k = j + 1; k < 12; k++) {
         if (!near(i, j) || !near(j, k) || !near(i, k)) continue
         const a = VERTICES[i]!
-        const center = scale([a[0] + VERTICES[j]![0] + VERTICES[k]![0], a[1] + VERTICES[j]![1] + VERTICES[k]![1], a[2] + VERTICES[j]![2] + VERTICES[k]![2]], 1 / 3)
-        let normal = normalize(cross(sub(VERTICES[j]!, a), sub(VERTICES[k]!, a)))
+        const b = VERTICES[j]!
+        const c = VERTICES[k]!
+        const center = scale([a[0] + b[0] + c[0], a[1] + b[1] + c[1], a[2] + b[2] + c[2]], 1 / 3)
+        let normal = normalize(cross(sub(b, a), sub(c, a)))
         let vertices: [number, number, number] = [i, j, k]
         if (dot(normal, center) < 0) {
           normal = scale(normal, -1)
@@ -182,8 +187,7 @@ function buildFaces(): Face[] {
     if (numbers[index]) return
     const opposite = raw.findIndex((f) => dot(f.normal, face.normal) < -0.999)
     pair++
-    const low = pair
-    numbers[index] = pair % 2 ? 21 - low : low
+    numbers[index] = pair % 2 ? 21 - pair : pair
     numbers[opposite] = 21 - numbers[index]!
   })
   return raw.map((face, index) => ({ ...face, number: numbers[index]! }))

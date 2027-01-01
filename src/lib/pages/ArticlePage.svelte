@@ -21,7 +21,7 @@
      sumário fixo), não um hero à parte; o link de volta fica no topo. -->
 <div class="page page-body">
 <p class="entry__back"><a class="link-arrow" href={pages.writing[data.locale]}><span aria-hidden="true">←</span> {t.writing.back}</a></p>
-<article class="entry" class:entry--with-toc={data.showToc}>
+<article class={['entry', { 'entry--with-toc': data.showToc }]}>
   <header class="entry__header">
     <p class="entry__topic"><a href={data.topicHref}>{post.topic.label}</a></p>
     <h1 class="entry__title">{post.title}</h1>

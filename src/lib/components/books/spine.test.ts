@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fillerShape, hashString, inkFor, shelfLayout, shortTitle, SPINE_INK_DARK, SPINE_INK_LIGHT, spineShape } from './spine'
+import { fillerShape, hashString, inkFor, shelfLayout, shortTitle, SPINE_INK_DARK, SPINE_INK_LIGHT, spineShape, surname } from './spine'
 
 describe('spineShape', () => {
   it('é determinística: o mesmo título dá a mesma lombada', () => {
@@ -44,6 +44,13 @@ describe('shortTitle', () => {
   it('corta o subtítulo', () => {
     expect(shortTitle('Código Limpo: Habilidades Práticas do Agile Software')).toBe('Código Limpo')
     expect(shortTitle('Sem subtítulo')).toBe('Sem subtítulo')
+  })
+})
+
+describe('surname', () => {
+  it('fica com a última palavra do nome', () => {
+    expect(surname('Robert C. Martin')).toBe('Martin')
+    expect(surname(' Platão ')).toBe('Platão')
   })
 })
 

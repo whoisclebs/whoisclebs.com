@@ -77,6 +77,11 @@ export function shortTitle(title: string): string {
   return (head ?? title).trim() || title
 }
 
+/** Na lombada vai só o sobrenome, como nas edições de verdade. */
+export function surname(author: string): string {
+  return author.trim().split(/\s+/).at(-1) ?? author
+}
+
 /** Lombada decorativa: sem texto; varia em medida, cor e nos filetes impressos. */
 export interface FillerShape extends SpineShape {
   /** Faixas horizontais impressas: posição (% da altura) e espessura em px. */

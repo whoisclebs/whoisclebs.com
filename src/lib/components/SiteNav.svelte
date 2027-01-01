@@ -10,7 +10,7 @@
   const isCurrent = (href: string) => currentPath === href || (href !== '/' && href !== '/en/' && currentPath.startsWith(href))
 </script>
 
-<ul class:big>
+<ul class={{ big }}>
   {#each items as item (item.href)}
     <li><a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
   {/each}

@@ -43,7 +43,7 @@
 <svelte:document onclick={closeLanguage} onkeydown={closeLanguage} />
 
 <a class="skip-link" href="#conteudo">{t['nav.skip']}</a>
-<header class="site-header" class:site-header--skills={skills}>
+<header class={['site-header', { 'site-header--skills': skills }]}>
   <div class="page site-header__inner">
     <a class="brand" href={pages.home[locale]} aria-label={skills ? 'whoisclebs / skills' : 'whoisclebs'}><Wordmark {skills} /></a>
 
@@ -51,7 +51,7 @@
 
     <div class="tools">
       <details class="lang" bind:this={language}>
-        <summary aria-label={t['language.label']}><span class="lang__globe"><Icon name="globe" /></span>{locale === 'en' ? 'EN' : 'PT'}<span class="lang__caret"><Icon name="down" /></span></summary>
+        <summary aria-label="{t['language.label']}: {locale === 'en' ? 'EN' : 'PT'}"><span class="lang__globe"><Icon name="globe" /></span>{locale === 'en' ? 'EN' : 'PT'}<span class="lang__caret"><Icon name="down" /></span></summary>
         <ul>
           {#each languages as item (item.code)}
             <li>

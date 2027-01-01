@@ -112,7 +112,7 @@
     <!-- É uma sequência de verdade: a ordem vem do ano, e só "hoje" fica aceso em ciano. -->
     <ol class="list-reset timeline">
       {#each copy.timeline as item, index (item.label)}
-        <li class="timeline__item" class:timeline__item--now={index === copy.timeline.length - 1}>
+        <li class={['timeline__item', { 'timeline__item--now': index === copy.timeline.length - 1 }]}>
           <p class="timeline__when">{item.label}</p>
           <h3>{item.title}</h3>
           <p class="timeline__text">{item.text}</p>
@@ -140,7 +140,7 @@
     <div class="offer">
       <ol class="list-reset offer__list">
         {#each copy.offer.items as item (item.key)}
-          {@const proof = data.evidence[item.key as keyof typeof data.evidence]}
+          {const proof = $derived(data.evidence[item.key as keyof typeof data.evidence])}
           <li class="offer__item">
             <h3>{item.title}</h3>
             <div class="offer__part">

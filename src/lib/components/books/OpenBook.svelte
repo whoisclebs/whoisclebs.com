@@ -74,15 +74,14 @@
 
   <div class="cover">
     <div class="face cover__front">
-      <div class="cover__drawn" class:is-hidden={coverLoaded} aria-hidden="true">
+      <div class={['cover__drawn', { 'is-hidden': coverLoaded }]} aria-hidden="true">
         <span class="cover__rule"></span>
         <span class="cover__title">{shortTitle(book.title)}</span>
         <span class="cover__author">{book.author}</span>
       </div>
       {#if !coverFailed}
         <img
-          class="cover__img"
-          class:cover__img--fill={coverFill}
+          class={['cover__img', { 'cover__img--fill': coverFill }]}
           src={book.image}
           alt=""
           width="300"
