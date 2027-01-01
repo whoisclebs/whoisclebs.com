@@ -28,7 +28,7 @@ test('duas fotos em papel com texto alternativo e as linhas Agora, Escrevo sobre
   const header = page.locator('header.page-header')
   const prints = header.getByRole('figure')
   await expect(prints).toHaveCount(2)
-  await expect(header.getByRole('img', { name: 'Retrato de Clebson Fonseca' })).toBeVisible()
+  await expect(header.getByRole('img', { name: 'Retrato de Clebson Augusto Fonseca' })).toBeVisible()
   await expect(header.getByRole('img', { name: 'Equipe no palco do Microlearning, Campus Party' })).toBeVisible()
   for (const index of [0, 1]) {
     // Cópias opacas pousadas na página: sombra, leve giro e nada de máscara que as dissolva no fundo.
@@ -138,7 +138,7 @@ test('sem JS: fotos e a oferta de Arquitetura aparecem', async ({ browser }) => 
   const context = await browser.newContext({ javaScriptEnabled: false })
   const page = await context.newPage()
   await page.goto('/sobre/')
-  await expect(page.getByRole('img', { name: 'Retrato de Clebson Fonseca' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Retrato de Clebson Augusto Fonseca' })).toBeVisible()
   await expect(page.getByRole('region', { name: 'Arquitetura' })).toBeVisible()
   await context.close()
 })

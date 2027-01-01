@@ -80,9 +80,9 @@ export type RenderedCaseStudy = Awaited<ReturnType<typeof renderCaseStudy>>
 export function homeData(locale: Locale) {
   const description =
     locale === 'en'
-      ? "Clebson Augusto's site. Senior software engineer working on distributed systems, high-performance backends and agentic AI. Open source in Go and Rust, articles and notes."
-      : 'Site de Clebson Augusto, engenheiro de software sênior: sistemas distribuídos, backend de alta performance e IA agêntica. Código aberto em Go e Rust, artigos e notas.'
-  const title = locale === 'en' ? 'WHOISCLEBS – Clebson Augusto, software engineer' : 'WHOISCLEBS – Clebson Augusto, engenheiro de software'
+      ? "Clebson Augusto Fonseca's site. Senior software engineer working on distributed systems, high-performance backends and agentic AI. Open source in Go and Rust, articles and notes."
+      : 'Site de Clebson Augusto Fonseca, engenheiro de software sênior: sistemas distribuídos, backend de alta performance e IA agêntica. Código aberto em Go e Rust, artigos e notas.'
+  const title = locale === 'en' ? 'WHOISCLEBS – Clebson Augusto Fonseca, software engineer' : 'WHOISCLEBS – Clebson Augusto Fonseca, engenheiro de software'
   const seo: Seo = {
     title,
     description,
@@ -451,7 +451,7 @@ export function aboutData(locale: Locale) {
     socialLinks,
     contactEmail,
     evidence: aboutEvidence(locale),
-    seo: staticSeo('about', locale, locale === 'en' ? 'About' : 'Sobre', t.about.intro, {
+    seo: staticSeo('about', locale, locale === 'en' ? 'About' : 'Sobre', t.about.lead, {
       jsonLd: profilePageNode(locale, pages.about[locale], t.about.title),
     }),
   }

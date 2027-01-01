@@ -24,7 +24,7 @@ export const MCP_SERVER_VERSION = '1.0.0'
 export const RESOURCE_NOT_FOUND = -32002
 
 const INSTRUCTIONS =
-  'Servidor somente leitura do site whoisclebs.com (Clebson Augusto). Os recursos são o mesmo conteúdo publicado nas páginas e em /llms-full.txt, em Markdown, com canonical, idioma e datas. Use search_content para achar itens por palavra-chave e resources/read para ler um item inteiro. A página HTML indicada em cada item é a fonte canônica.'
+  'Servidor somente leitura do site whoisclebs.com (Clebson Augusto Fonseca). Os recursos são o mesmo conteúdo publicado nas páginas e em /llms-full.txt, em Markdown, com canonical, idioma e datas. Use search_content para achar itens por palavra-chave e resources/read para ler um item inteiro. A página HTML indicada em cada item é a fonte canônica.'
 
 const TEMPLATES: Array<{ name: string; template: string; type: ContentType; title: string; description: string; prefix: string }> = [
   { name: 'project', template: 'whoisclebs://projects/{slug}', prefix: 'whoisclebs://projects/', type: 'project', title: 'Projeto', description: 'Estudo de caso (com fontes) ou ficha de projeto open source, em pt-BR.' },

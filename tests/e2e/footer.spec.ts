@@ -49,7 +49,7 @@ test.describe('rodapé sem JS', () => {
       await expect(footer.getByRole('link', { name, exact: true })).toHaveAttribute('href', href)
     }
     await expect(footer.getByRole('link', { name: 'LinkedIn', exact: true })).toHaveAttribute('href', /linkedin\.com\/in\/whoisclebs/)
-    await expect(footer).toContainText('© 2022–2026 Clebson A. Fonseca.')
+    await expect(footer).toContainText('© 2022–2026 Clebson Augusto Fonseca.')
   })
 
   test('inglês: rótulos em inglês, páginas só em português sinalizadas e contato pelo e-mail', async ({ page }) => {

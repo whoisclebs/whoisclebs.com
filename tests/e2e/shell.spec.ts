@@ -253,7 +253,7 @@ test.describe('layout', () => {
   }
 
   for (const width of [320, 768]) {
-    test(`em ${width} px o header cabe numa linha e o H1 fica nas duas linhas do desenho`, async ({ page }) => {
+    test(`em ${width} px o header cabe numa linha e o nome fica em três linhas`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 })
       await page.goto('/')
       const centers = await page.getByRole('banner').locator('a, summary, button').evaluateAll((items) =>
@@ -264,8 +264,8 @@ test.describe('layout', () => {
         const lineHeight = parseFloat(getComputedStyle(h1).lineHeight)
         return Math.round(h1.getBoundingClientRect().height / lineHeight)
       })
-      // "Clebson / Fonseca": sem quebra extra a partir de 320 px.
-      expect(lines).toBe(2)
+      // "Clebson / Augusto / Fonseca": sem quebra extra a partir de 320 px.
+      expect(lines).toBe(3)
     })
   }
 })

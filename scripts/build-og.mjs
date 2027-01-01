@@ -21,7 +21,7 @@ const colors = readPrimitives(readFileSync(join(root, 'src', 'styles', 'tokens.c
 const fonts = loadFonts(root)
 const art = (name) => join(root, 'static', 'art', `${name}.webp`)
 
-const images = [{ file: 'default.jpg', art: art('oficina-1536'), svg: ogSvg({ colors, fonts, lines: ['Clebson', 'Fonseca'] }) }]
+const images = [{ file: 'default.jpg', art: art('oficina-1536'), svg: ogSvg({ colors, fonts, lines: ['Clebson', 'Augusto', 'Fonseca'] }) }]
 for (const study of caseStudies) {
   const name = projects.find((project) => project.slug === study.slug)?.name ?? study.slug
   images.push({ file: `${study.slug}.jpg`, art: art('investigacao'), svg: ogSvg({ colors, fonts, kicker: 'Estudo de caso', lines: [name] }) })

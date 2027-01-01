@@ -12,7 +12,7 @@ describe('JSON-LD gerado do conteúdo', () => {
   it('Person usa só os perfis que o conteúdo lista em sameAs', () => {
     const person = personNode('pt-BR')
     expect(person.sameAs).toEqual(socialLinks.map((link) => link.href))
-    expect(person.name).toBe('Clebson A. Fonseca')
+    expect(person.name).toBe('Clebson Augusto Fonseca')
     expect(person.jobTitle).toBe('Engenheiro de software sênior')
     expect(personNode('en').jobTitle).toBe('Senior software engineer')
   })
@@ -36,7 +36,7 @@ describe('JSON-LD gerado do conteúdo', () => {
       datePublished: data.post.date,
       inLanguage: 'pt-BR',
       url: 'https://whoisclebs.com/escrita/github-actions-como-fazer-deploy/',
-      author: { '@type': 'Person', name: 'Clebson A. Fonseca' },
+      author: { '@type': 'Person', name: 'Clebson Augusto Fonseca' },
     })
     const items = (crumbs as { itemListElement: Array<Record<string, unknown>> }).itemListElement
     expect(items.map((item) => item.name)).toEqual(['Início', 'Blog', data.post.title])
