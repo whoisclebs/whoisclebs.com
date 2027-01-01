@@ -7,8 +7,8 @@ date: 2022-10-28
 readingTime: 4 MIN DE LEITURA
 author: whoisclebs
 excerpt: Como trabalhei acessibilidade, melhores práticas e SEO para alcançar 100 pontos no Lighthouse no meu antigo site pessoal.
-cover: https://miro.medium.com/v2/resize:fit:700/1*rnvdQgcC4I-dAP04j_C0fQ.png
-coverAlt: Screenshot de auditoria Lighthouse com pontuações em verde
+cover: /art/investigacao.webp
+coverAlt: O Curioso ao lado de uma lupa que revela uma joaninha sobre uma folha de anotações
 published: true
 locale: pt-BR
 ---

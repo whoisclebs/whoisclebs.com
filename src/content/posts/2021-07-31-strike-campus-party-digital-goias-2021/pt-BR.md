@@ -7,7 +7,7 @@ date: 2021-07-31
 readingTime: 7 MIN DE LEITURA
 author: whoisclebs
 excerpt: O Strike venceu o Hackathon Reboot The World com uma proposta de passaporte digital para turistas em Goiás.
-cover: https://goias.gov.br/inovacao/wp-content/uploads/sites/26/2021/07/Tela_final_Hackaton2-c34.png
+cover: /cover/strike-campus-party-goias.webp
 coverAlt: Anúncio online da premiação do hackathon da Campus Party Digital Goiás
 published: true
 locale: pt-BR

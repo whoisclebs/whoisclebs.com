@@ -8,8 +8,8 @@ date: 2022-08-06
 readingTime: 4 MIN READ
 author: whoisclebs
 excerpt: An initial list of open source projects for those who want to get started contributing during Hacktoberfest.
-cover: https://miro.medium.com/v2/resize:fit:1100/format:webp/1*zMTRYoNlSV_w7fyIVDiKmw.jpeg
-coverAlt: Hacktoberfest illustration with open source reference
+cover: /art/trilhos.webp
+coverAlt: O Curioso at the lever of a railway track that splits in two
 published: true
 ---
 

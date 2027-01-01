@@ -7,8 +7,8 @@ date: 2022-08-06
 readingTime: 5 MIN DE LEITURA
 author: whoisclebs
 excerpt: Uma lista inicial de projetos open source para quem quer começar a contribuir durante o Hacktoberfest.
-cover: https://miro.medium.com/v2/resize:fit:1100/format:webp/1*zMTRYoNlSV_w7fyIVDiKmw.jpeg
-coverAlt: Ilustração do Hacktoberfest com referência a open source
+cover: /art/trilhos.webp
+coverAlt: O Curioso aciona a alavanca de um trilho que se divide em dois caminhos
 published: true
 locale: pt-BR
 ---

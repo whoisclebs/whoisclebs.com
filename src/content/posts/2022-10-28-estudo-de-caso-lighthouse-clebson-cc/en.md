@@ -8,8 +8,8 @@ date: 2022-10-28
 readingTime: 4 MIN READ
 author: whoisclebs
 excerpt: How I worked on accessibility, best practices, and SEO to reach 100 points on Lighthouse on my old personal website.
-cover: https://miro.medium.com/v2/resize:fit:700/1*rnvdQgcC4I-dAP04j_C0fQ.png
-coverAlt: Lighthouse audit screenshot with scores in green
+cover: /art/investigacao.webp
+coverAlt: O Curioso next to a magnifying glass that reveals a ladybug on a sheet of notes
 published: true
 ---
 

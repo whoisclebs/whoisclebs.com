@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { getNote, getPublishedNotes, loadNotes } from './notes'
 import { getPost, getPublishedPosts, getTranslation, loadPosts } from './posts'
@@ -12,7 +13,7 @@ const validPost = {
   readingTime: '6 MIN',
   author: 'whoisclebs',
   excerpt: 'Resumo.',
-  cover: 'https://images.example.com/capa.jpg',
+  cover: '/cover/capa.jpg',
   coverAlt: 'Descrição',
   published: 'true',
   locale: 'pt-BR',
@@ -33,7 +34,7 @@ describe('schema de artigo', () => {
     ['data em formato errado', { date: '16/09/2025' }],
     ['data inexistente', { date: '2025-02-30' }],
     ['idioma não suportado', { locale: 'es' }],
-    ['capa sem https', { cover: 'http://example.com/a.jpg' }],
+    ['capa hospedada em outro site', { cover: 'https://images.example.com/a.jpg' }],
     ['published fora de true/false', { published: 'sim' }],
     ['campo desconhecido', { autor: 'x' }],
     ['updated anterior à data', { updated: '2020-01-01' }],
@@ -107,6 +108,12 @@ describe('loadPosts', () => {
 })
 
 describe('conteúdo real do repositório', () => {
+  it('a capa de todo artigo é um arquivo que existe em static/', () => {
+    for (const locale of ['pt-BR', 'en'] as const) {
+      for (const post of getPublishedPosts(locale)) expect(existsSync(`static${post.cover}`), `${post.slug}: ${post.cover}`).toBe(true)
+    }
+  })
+
   it('publica 6 artigos em cada idioma, com tradução pareada e rascunho fora', () => {
     const pt = getPublishedPosts('pt-BR')
     const en = getPublishedPosts('en')

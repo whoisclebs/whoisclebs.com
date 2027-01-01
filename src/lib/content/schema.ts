@@ -24,8 +24,8 @@ export const canonicalSchema = z
   .string()
   .refine((value) => value.startsWith(`${SITE_URL}/`) && value.endsWith('/'), 'canonical deve ser absoluto em whoisclebs.com e terminar com /')
 
-/** Imagem pública do site (`/pasta/arquivo.ext`) ou URL https externa. */
-export const imageSrcSchema = z.union([z.string().regex(/^\/[\w&./-]+\.(png|jpe?g|jfif|webp|avif|svg)$/i, 'imagem local deve ser um caminho público como /cover/x.png'), httpsUrlSchema])
+/** Capa de artigo: sempre um arquivo do próprio site (`/pasta/arquivo.ext`), para não quebrar quando outro site sair do ar. */
+export const coverSchema = z.string().regex(/^\/[\w&./-]+\.(png|jpe?g|jfif|webp|avif|svg)$/i, 'imagem local deve ser um caminho público como /cover/x.png')
 
 const booleanString = z.enum(['true', 'false']).transform((value) => value === 'true')
 
@@ -54,7 +54,7 @@ export const postFrontmatterSchema = z
     readingTime: nonEmpty,
     author: nonEmpty,
     excerpt: nonEmpty,
-    cover: imageSrcSchema,
+    cover: coverSchema,
     coverAlt: nonEmpty,
     published: booleanString,
     locale: localeSchema.default('pt-BR'),

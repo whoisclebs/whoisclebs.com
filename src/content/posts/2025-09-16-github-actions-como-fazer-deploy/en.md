@@ -8,8 +8,8 @@ date: 2025-09-16
 readingTime: 5 MIN READ
 author: whoisclebs
 excerpt: Learn how to automatically deploy a Vite application to GitHub Pages using GitHub Actions.
-cover: https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=1200&q=80
-coverAlt: Screen showing integration and deployment flow in a development environment
+cover: /cover/github-actions.webp
+coverAlt: Figurine of Octocat, the GitHub mascot, in front of a blurred laptop
 published: true
 ---
 
