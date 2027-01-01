@@ -1,5 +1,5 @@
 <!--
-  Bancada da página Hobbies: o terminal do site num aparelho. O aparelho (`$lib/eggs/terminal/TerminalDevice.svelte`: notebook acima de 720 px de
+  Bancada da página Hobbies: o terminal do site num aparelho. O aparelho (`#lib/eggs/terminal/TerminalDevice.svelte`: notebook acima de 720 px de
   contêiner, celular até 720 px) é uma ilha: só é baixado quando a seção chega a 400 px da tela, fora do JS de
   entrada da página. A caixa reserva a altura do aparelho antes de ele chegar (as mesmas fórmulas em `cqi` de
   `Laptop.svelte` e `Phone.svelte`), e a do notebook já é a da pose aberta: nada se move quando ele abre.
@@ -9,8 +9,8 @@
 -->
 <script lang="ts">
   import { onMount, type Component } from 'svelte'
-  import { getMessages, type Locale } from '$lib/i18n'
-  import type { TerminalCatalog } from '$lib/eggs/terminal/catalog'
+  import { getMessages, type Locale } from '#lib/i18n/index.ts'
+  import type { TerminalCatalog } from '#lib/eggs/terminal/catalog.ts'
 
   let { locale, catalog }: { locale: Locale; catalog: TerminalCatalog } = $props()
 
@@ -21,7 +21,7 @@
   onMount(() => {
     let cancelled = false
     const load = () => {
-      void import('$lib/eggs/terminal/TerminalDevice.svelte').then((module) => {
+      void import('#lib/eggs/terminal/TerminalDevice.svelte').then((module) => {
         if (!cancelled) Device = module.default
       })
     }

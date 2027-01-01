@@ -1,10 +1,10 @@
 <script lang="ts">
   import type { Component } from 'svelte'
   import { tick } from 'svelte'
-  import { say } from '$lib/eggs/state.svelte'
-  import { formatDate, getMessages } from '$lib/i18n'
-  import { pagePath } from '$lib/routing/paths'
-  import type { aboutData } from '$lib/server/pages'
+  import { say } from '#lib/eggs/state.svelte.ts'
+  import { formatDate, getMessages } from '#lib/i18n/index.ts'
+  import { pagePath } from '#lib/routing/paths.ts'
+  import type { aboutData } from '#lib/server/pages.ts'
 
   let { data }: { data: ReturnType<typeof aboutData> } = $props()
 
@@ -28,7 +28,7 @@
       closeConsole()
       return
     }
-    ConsoleView ??= (await import('$lib/eggs/PocketConsole.svelte')).default as Component<ConsoleProps>
+    ConsoleView ??= (await import('#lib/eggs/PocketConsole.svelte')).default as Component<ConsoleProps>
     open = true
     say(t.eggs.toast.cartridge)
     await tick()

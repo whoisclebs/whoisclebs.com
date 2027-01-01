@@ -8,9 +8,9 @@
 <script lang="ts">
   import { tick, type Snippet } from 'svelte'
   import { goto } from '$app/navigation'
-  import { buildInfo } from '$lib/build-info'
-  import { getMessages } from '$lib/i18n'
-  import { setTheme, theme } from '$lib/theme.svelte'
+  import { buildInfo } from '#lib/build-info.ts'
+  import { getMessages } from '#lib/i18n/index.ts'
+  import { setTheme, theme } from '#lib/theme.svelte.ts'
   import { eggs } from '../state.svelte'
   import type { TerminalCatalog } from './catalog'
   import { complete, run, type Effect, type Line } from './commands'

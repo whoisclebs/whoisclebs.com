@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { absoluteUrl } from '$lib/routing/paths'
-  import { DEFAULT_IMAGE, DEFAULT_IMAGE_ALT, OG_IMAGE_SIZE, type Seo } from '$lib/seo'
+  import { absoluteUrl } from '#lib/routing/paths.ts'
+  import { DEFAULT_IMAGE, DEFAULT_IMAGE_ALT, OG_IMAGE_SIZE, type Seo } from '#lib/seo.ts'
 
   let { seo }: { seo: Seo } = $props()
 

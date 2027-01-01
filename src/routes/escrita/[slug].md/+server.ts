@@ -1,7 +1,7 @@
 import { error } from '@sveltejs/kit'
-import { getPublishedPosts } from '$lib/content/posts'
-import { articleEntries } from '$lib/server/pages'
-import { entryMarkdown, markdownResponse } from '$lib/server/publishing/llms'
+import { getPublishedPosts } from '#lib/content/posts.ts'
+import { articleEntries } from '#lib/server/pages.ts'
+import { entryMarkdown, markdownResponse } from '#lib/server/publishing/llms.ts'
 import type { EntryGenerator, RequestHandler } from './$types'
 
 // Versão Markdown do artigo em pt-BR (`/escrita/<slug>.md`), prerenderizada ao lado da página HTML.

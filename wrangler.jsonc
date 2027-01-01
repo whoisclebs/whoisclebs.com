@@ -4,10 +4,10 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "whoisclebs",
   // Entrada própria: delega `fetch` ao Worker gerado pelo adapter-cloudflare e trata `scheduled` (cron).
-  // O adapter lê `wrangler.sveltekit.jsonc` (ver svelte.config.js) para saber onde gerar `_worker.js`.
+  // O adapter lê `wrangler.sveltekit.jsonc` (ver vite.config.ts) e grava o Worker dele em `.svelte-kit/cloudflare/worker`.
   "main": "src/worker.ts",
   "alias": {
-    "sveltekit-worker": "./.svelte-kit/cloudflare/_worker.js"
+    "sveltekit-worker": "./.svelte-kit/cloudflare/worker/index.js"
   },
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_als"],
@@ -19,7 +19,7 @@
   "preview_urls": false,
   "assets": {
     "binding": "ASSETS",
-    "directory": ".svelte-kit/cloudflare"
+    "directory": ".svelte-kit/cloudflare/client"
   },
   "d1_databases": [
     {

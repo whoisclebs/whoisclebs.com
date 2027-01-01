@@ -35,7 +35,7 @@ import {
 const require = createRequire(import.meta.url)
 const { validate } = require('@jsonresume/schema')
 
-const dir = process.argv[2] ?? '.svelte-kit/cloudflare'
+const dir = process.argv[2] ?? '.svelte-kit/cloudflare/client'
 const OG_MAX_BYTES = 100 * 1024
 const problems = []
 const fail = (where, message) => problems.push(`${where}: ${message}`)
@@ -50,7 +50,7 @@ function htmlFiles(directory) {
 
 const read = (path) => readFileSync(join(dir, path), 'utf8')
 // Manifesto do servidor SvelteKit (irmão da saída do adapter): lista as rotas dinâmicas do build.
-const serverManifest = () => readFileSync(join(dir, '..', 'output', 'server', 'manifest.js'), 'utf8')
+const serverManifest = () => readFileSync(join(dir, '..', '..', 'output', 'server', 'manifest.js'), 'utf8')
 const exists = (url) => {
   const file = builtFileFor(url)
   return Boolean(file) && existsSync(join(dir, file))

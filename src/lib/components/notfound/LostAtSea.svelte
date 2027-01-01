@@ -4,7 +4,7 @@
   página já diz tudo. O balanço do barco e o giro do facho param com movimento reduzido.
 -->
 <script lang="ts">
-  import { SYMBOL_PATH } from '$lib/brand/symbol'
+  import { SYMBOL_PATH } from '#lib/brand/symbol.ts'
 
   /** Folhas de coqueiro em volta de um ponto, em graus. */
   const fronds = [-172, -146, -112, -64, -28, 2, 28]

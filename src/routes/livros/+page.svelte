@@ -1,5 +1,5 @@
 <script lang="ts">
-  import BooksPage from '$lib/pages/BooksPage.svelte'
+  import BooksPage from '#lib/pages/BooksPage.svelte'
 
   let { data } = $props()
 </script>

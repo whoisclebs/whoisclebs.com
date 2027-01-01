@@ -1,11 +1,11 @@
 <script lang="ts">
-  import Comments from '$lib/components/Comments.svelte'
-  import NewsletterCta from '$lib/components/NewsletterCta.svelte'
-  import EntryAside from '$lib/components/writing/EntryAside.svelte'
-  import EntryMeta from '$lib/components/writing/EntryMeta.svelte'
-  import { getMessages } from '$lib/i18n'
-  import { pages } from '$lib/routing/paths'
-  import type { articleData } from '$lib/server/pages'
+  import Comments from '#lib/components/Comments.svelte'
+  import NewsletterCta from '#lib/components/NewsletterCta.svelte'
+  import EntryAside from '#lib/components/writing/EntryAside.svelte'
+  import EntryMeta from '#lib/components/writing/EntryMeta.svelte'
+  import { getMessages } from '#lib/i18n/index.ts'
+  import { pages } from '#lib/routing/paths.ts'
+  import type { articleData } from '#lib/server/pages.ts'
 
   let { data }: { data: Awaited<ReturnType<typeof articleData>> } = $props()
 

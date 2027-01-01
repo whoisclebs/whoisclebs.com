@@ -7,8 +7,8 @@
 -->
 <script lang="ts">
   import { tick } from 'svelte'
-  import { buildInfo } from '$lib/build-info'
-  import { getMessages } from '$lib/i18n'
+  import { buildInfo } from '#lib/build-info.ts'
+  import { getMessages } from '#lib/i18n/index.ts'
   import type { TerminalCatalog } from '../terminal/catalog'
   import AppDrawer from './AppDrawer.svelte'
   import Boot from './Boot.svelte'

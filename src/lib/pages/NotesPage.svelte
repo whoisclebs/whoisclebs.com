@@ -1,8 +1,8 @@
 <script lang="ts">
-  import Icon from '$lib/components/Icon.svelte'
-  import WritingList from '$lib/components/writing/WritingList.svelte'
-  import { getMessages } from '$lib/i18n'
-  import type { notesData } from '$lib/server/pages'
+  import Icon from '#lib/components/Icon.svelte'
+  import WritingList from '#lib/components/writing/WritingList.svelte'
+  import { getMessages } from '#lib/i18n/index.ts'
+  import type { notesData } from '#lib/server/pages.ts'
 
   let { data }: { data: ReturnType<typeof notesData> } = $props()
 

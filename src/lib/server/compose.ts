@@ -1,8 +1,8 @@
 /**
- * Composition root: o único módulo que conhece bindings/variáveis da plataforma (`platform.env` no
- * SvelteKit, `env` no handler `scheduled`). Troca de host ou banco = novo adaptador em `infra/` + ajuste aqui.
+ * Composition root: o único módulo que conhece bindings/variáveis da plataforma (`env` de `cloudflare:workers`
+ * nas rotas, `env` no handler `scheduled`). Troca de host ou banco = novo adaptador em `infra/` + ajuste aqui.
  *
- * Sem aliases `$lib`/`$env`: este arquivo também é empacotado pelo wrangler a partir de `src/worker.ts`.
+ * Sem o alias `#lib`: este arquivo também é empacotado pelo wrangler a partir de `src/worker.ts`.
  */
 import type { D1Database } from '@cloudflare/workers-types'
 import type { GetPublicActivityDeps } from './domain/get-public-activity'

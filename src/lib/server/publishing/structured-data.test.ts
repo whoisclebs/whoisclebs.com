@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { socialLinks } from '$lib/content/library'
-import { caseStudies } from '$lib/content/cases/index'
-import { getProject, projects } from '$lib/content/projects'
-import { FORBIDDEN_KEYS, REQUIRED_FIELDS } from '$lib/publishing/checks'
-import { aboutData, articleData, homeData, noteData, projectData } from '$lib/server/pages'
+import { socialLinks } from '#lib/content/library.ts'
+import { caseStudies } from '#lib/content/cases/index.ts'
+import { getProject, projects } from '#lib/content/projects.ts'
+import { FORBIDDEN_KEYS, REQUIRED_FIELDS } from '#lib/publishing/checks.ts'
+import { aboutData, articleData, homeData, noteData, projectData } from '#lib/server/pages.ts'
 import { breadcrumbNode, caseStudyNodes, personNode, softwareSourceCodeNode } from './structured-data'
 
 const json = (value: unknown) => JSON.stringify(value)

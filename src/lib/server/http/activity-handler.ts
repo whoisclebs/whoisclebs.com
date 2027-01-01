@@ -7,7 +7,7 @@ import { ACTIVITY_SOURCE } from '../domain/public-activity'
  * Regras de negócio ficam em `getPublicActivity`; dependências chegam prontas do composition root.
  */
 
-type ActivityEvent = Pick<RequestEvent, 'request' | 'platform'>
+type ActivityEvent = Pick<RequestEvent, 'request'>
 
 const CACHE_FRESH = 'public, max-age=60, stale-while-revalidate=300'
 const CACHE_STALE = 'public, max-age=30'

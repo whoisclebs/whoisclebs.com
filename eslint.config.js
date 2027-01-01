@@ -2,7 +2,6 @@ import js from '@eslint/js'
 import svelte from 'eslint-plugin-svelte'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
-import svelteConfig from './svelte.config.js'
 
 export default tseslint.config(
   { ignores: ['.svelte-kit', 'build', 'dist', 'node_modules', 'test-results', 'playwright-report', '.wrangler', '.lighthouseci', 'design'] },
@@ -26,7 +25,8 @@ export default tseslint.config(
         projectService: true,
         extraFileExtensions: ['.svelte'],
         parser: tseslint.parser,
-        svelteConfig,
+        // O mesmo `runes` de vite.config.ts.
+        svelteConfig: { compilerOptions: { runes: true } },
       },
     },
   },

@@ -7,11 +7,11 @@
  * formação. Nada aqui inventa esses dados.
  * Validado contra o schema oficial (`@jsonresume/schema`) nos testes e no portão do build.
  */
-import { getMessages } from '$lib/i18n'
-import { contactEmail } from '$lib/content/identity'
-import { author, badges, socialLinks } from '$lib/content/library'
-import { projects } from '$lib/content/projects'
-import { absoluteUrl, pages } from '$lib/routing/paths'
+import { getMessages } from '#lib/i18n/index.ts'
+import { contactEmail } from '#lib/content/identity.ts'
+import { author, badges, socialLinks } from '#lib/content/library.ts'
+import { projects } from '#lib/content/projects.ts'
+import { absoluteUrl, pages } from '#lib/routing/paths.ts'
 import { JOB_TITLE } from './structured-data'
 
 export const RESUME_PATH = '/resume.json'

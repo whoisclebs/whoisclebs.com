@@ -5,7 +5,7 @@
   sempre com a palavra escrita ao lado — a forma nunca é a única pista.
 -->
 <script lang="ts">
-  import type { CaseStudy } from '$lib/content/case-schema'
+  import type { CaseStudy } from '#lib/content/case-schema.ts'
 
   let { architecture, id }: { architecture: CaseStudy['architecture']; id: string } = $props()
 </script>

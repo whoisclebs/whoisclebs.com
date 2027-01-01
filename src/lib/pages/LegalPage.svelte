@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { legalData } from '$lib/server/pages'
+  import type { legalData } from '#lib/server/pages.ts'
 
   let { data }: { data: ReturnType<typeof legalData> } = $props()
 

@@ -7,7 +7,7 @@ import { expect, test, type Page } from '@playwright/test'
  * o papel do Worker: responde naquele domínio com uma página mínima e os arquivos do build.
  */
 const SKILLS = 'https://skills.whoisclebs.com'
-const shellFile = (path: string) => `.svelte-kit/cloudflare${path}`
+const shellFile = (path: string) => `.svelte-kit/cloudflare/client${path}`
 const FONT = 'src/lib/assets/fonts/figtree-latin-wght-normal.woff2'
 const types: Record<string, string> = { css: 'text/css', js: 'text/javascript', svg: 'image/svg+xml' }
 

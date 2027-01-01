@@ -2,7 +2,7 @@
  * Vitrine: os três projetos em destaque (home e Projetos) e a lista de repositórios públicos. Endereços conferidos
  * no GitHub em 2026-12-30. Os projetos com página própria no site ficam em `projects.ts`.
  */
-import type { Locale } from '$lib/i18n'
+import type { Locale } from '#lib/i18n/index.ts'
 
 type Text = Record<Locale, string>
 

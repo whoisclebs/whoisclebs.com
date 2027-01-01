@@ -1,7 +1,7 @@
 <script lang="ts">
-  import Bookshelf from '$lib/components/books/Bookshelf.svelte'
-  import { getMessages } from '$lib/i18n'
-  import type { booksData } from '$lib/server/pages'
+  import Bookshelf from '#lib/components/books/Bookshelf.svelte'
+  import { getMessages } from '#lib/i18n/index.ts'
+  import type { booksData } from '#lib/server/pages.ts'
 
   let { data }: { data: ReturnType<typeof booksData> } = $props()
 

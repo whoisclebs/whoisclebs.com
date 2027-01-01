@@ -7,8 +7,8 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { goto } from '$app/navigation'
-  import { getMessages, type Locale } from '$lib/i18n'
-  import { theme, toggleTheme } from '$lib/theme.svelte'
+  import { getMessages, type Locale } from '#lib/i18n/index.ts'
+  import { theme, toggleTheme } from '#lib/theme.svelte.ts'
   import { eggs, say } from '../state.svelte'
   import AppIcon from './AppIcon.svelte'
   import type { App } from './model'

@@ -1,10 +1,10 @@
 /** RSS 2.0 e sitemap gerados do conteúdo tipado (prerenderizados como arquivos estáticos). */
-import type { Locale } from '$lib/i18n'
-import { getPublishedNotes } from '$lib/content/notes'
-import { getPublishedPosts, getTranslation } from '$lib/content/posts'
-import { projects } from '$lib/content/projects'
-import { getCaseStudy } from '$lib/content/cases/index'
-import { absoluteUrl, articlePath, notePath, pages, projectPath, topicPath, type PageKey } from '$lib/routing/paths'
+import type { Locale } from '#lib/i18n/index.ts'
+import { getPublishedNotes } from '#lib/content/notes.ts'
+import { getPublishedPosts, getTranslation } from '#lib/content/posts.ts'
+import { projects } from '#lib/content/projects.ts'
+import { getCaseStudy } from '#lib/content/cases/index.ts'
+import { absoluteUrl, articlePath, notePath, pages, projectPath, topicPath, type PageKey } from '#lib/routing/paths.ts'
 
 export function escapeXml(value: string): string {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;')

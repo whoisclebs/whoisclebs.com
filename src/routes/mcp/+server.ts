@@ -1,8 +1,8 @@
-import { createContentCatalog, type ContentCatalog } from '$lib/server/domain/content-catalog'
-import { createMcpHandler } from '$lib/server/http/mcp-handler'
-import { createFixedWindowLimiter } from '$lib/server/http/rate-limit'
-import { MCP_SERVER_VERSION } from '$lib/server/mcp/server'
-import { buildCatalogEntries } from '$lib/server/publishing/mcp-catalog'
+import { createContentCatalog, type ContentCatalog } from '#lib/server/domain/content-catalog.ts'
+import { createMcpHandler } from '#lib/server/http/mcp-handler.ts'
+import { createFixedWindowLimiter } from '#lib/server/http/rate-limit.ts'
+import { MCP_SERVER_VERSION } from '#lib/server/mcp/server.ts'
+import { buildCatalogEntries } from '#lib/server/publishing/mcp-catalog.ts'
 import type { RequestHandler } from './$types'
 
 // MCP somente leitura (Streamable HTTP, sem estado). Nunca prerenderizar; sem barra final: `/mcp`.

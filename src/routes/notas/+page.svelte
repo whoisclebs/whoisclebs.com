@@ -1,5 +1,5 @@
 <script lang="ts">
-  import NotesPage from '$lib/pages/NotesPage.svelte'
+  import NotesPage from '#lib/pages/NotesPage.svelte'
 
   let { data } = $props()
 </script>

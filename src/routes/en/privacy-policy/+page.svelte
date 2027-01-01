@@ -1,5 +1,5 @@
 <script lang="ts">
-  import LegalPage from '$lib/pages/LegalPage.svelte'
+  import LegalPage from '#lib/pages/LegalPage.svelte'
 
   let { data } = $props()
 </script>

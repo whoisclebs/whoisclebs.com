@@ -4,11 +4,11 @@
   trechos de código ou as medições que eu rodei (`figures`). A revisão lida fica no rodapé.
 -->
 <script lang="ts">
-  import ArchitectureDiagram from '$lib/components/case/ArchitectureDiagram.svelte'
-  import { formatDate } from '$lib/i18n'
-  import { pages, projectPath } from '$lib/routing/paths'
-  import type { RenderedCaseStudy } from '$lib/server/pages'
-  import type { Project } from '$lib/content/schema'
+  import ArchitectureDiagram from '#lib/components/case/ArchitectureDiagram.svelte'
+  import { formatDate } from '#lib/i18n/index.ts'
+  import { pages, projectPath } from '#lib/routing/paths.ts'
+  import type { RenderedCaseStudy } from '#lib/server/pages.ts'
+  import type { Project } from '#lib/content/schema.ts'
   import ProjectStatus from './ProjectStatus.svelte'
 
   interface Props {

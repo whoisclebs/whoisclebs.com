@@ -1,10 +1,10 @@
 <script lang="ts">
-  import Icon from '$lib/components/Icon.svelte'
-  import WritingList from '$lib/components/writing/WritingList.svelte'
-  import { getMessages } from '$lib/i18n'
-  import { pages } from '$lib/routing/paths'
-  import { matches } from '$lib/search'
-  import type { topicData, writingData } from '$lib/server/pages'
+  import Icon from '#lib/components/Icon.svelte'
+  import WritingList from '#lib/components/writing/WritingList.svelte'
+  import { getMessages } from '#lib/i18n/index.ts'
+  import { pages } from '#lib/routing/paths.ts'
+  import { matches } from '#lib/search.ts'
+  import type { topicData, writingData } from '#lib/server/pages.ts'
 
   let { data }: { data: ReturnType<typeof writingData> | ReturnType<typeof topicData> } = $props()
 

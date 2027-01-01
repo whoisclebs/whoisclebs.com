@@ -1,6 +1,6 @@
-import { SITE_URL } from '$lib/content/identity'
-import { skillsUrl } from '$lib/content/showcase'
-import { getMessages, type Locale } from '$lib/i18n'
+import { SITE_URL } from '#lib/content/identity.ts'
+import { skillsUrl } from '#lib/content/showcase.ts'
+import { getMessages, type Locale } from '#lib/i18n/index.ts'
 import { pages } from './paths'
 
 /** GitHub: ícone ao lado de Contato no cabeçalho; no celular, onde ele não cabe, fica na gaveta. */

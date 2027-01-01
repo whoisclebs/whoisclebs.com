@@ -1,4 +1,4 @@
-import { buildResume } from '$lib/server/publishing/resume'
+import { buildResume } from '#lib/server/publishing/resume.ts'
 
 export const prerender = true
 

@@ -4,7 +4,7 @@
  */
 import { Marked, type Tokens } from 'marked'
 import { createHighlighter, type Highlighter } from 'shiki'
-import { INLINE_LINK_RE, isAllowedSourceUrl } from '$lib/content/case-schema'
+import { INLINE_LINK_RE, isAllowedSourceUrl } from '#lib/content/case-schema.ts'
 
 export type TocItem = { id: string; text: string }
 export type RenderedMarkdown = { html: string; toc: TocItem[] }

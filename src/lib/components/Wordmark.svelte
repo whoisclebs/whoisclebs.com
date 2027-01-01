@@ -14,7 +14,7 @@
     SYMBOL_PATH,
     SYMBOL_TRANSFORM,
     WORDMARK_VIEWBOX,
-  } from '$lib/brand/symbol'
+  } from '#lib/brand/symbol.ts'
 
   let { skills = false }: { skills?: boolean } = $props()
 </script>

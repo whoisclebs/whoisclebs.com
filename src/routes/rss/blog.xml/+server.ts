@@ -1,4 +1,4 @@
-import { blogFeed } from '$lib/server/feeds'
+import { blogFeed } from '#lib/server/feeds.ts'
 
 export const prerender = true
 

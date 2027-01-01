@@ -2,7 +2,7 @@
  * Regras editoriais puras de Escrita e Notas: assunto, tempo de leitura, agrupamento, sumário,
  * termo legado dos comentários e relação escrita ↔ projeto. Sem I/O; testado em editorial.test.ts.
  */
-import type { Locale } from '$lib/i18n'
+import type { Locale } from '#lib/i18n/index.ts'
 import { getProject } from './projects'
 import type { Project } from './schema'
 

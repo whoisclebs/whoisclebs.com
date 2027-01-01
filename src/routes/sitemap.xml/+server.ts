@@ -1,4 +1,4 @@
-import { renderSitemap, sitemapEntries } from '$lib/server/feeds'
+import { renderSitemap, sitemapEntries } from '#lib/server/feeds.ts'
 
 export const prerender = true
 

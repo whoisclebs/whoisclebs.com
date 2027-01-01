@@ -2,15 +2,15 @@
   import '../styles/tokens.css'
   import '../styles/fonts.css'
   import '../styles/base.css'
-  import fontUrl from '$lib/assets/fonts/figtree-latin-wght-normal.woff2?url'
+  import fontUrl from '#lib/assets/fonts/figtree-latin-wght-normal.woff2?url'
   import type { Component } from 'svelte'
   import { page } from '$app/state'
-  import Seo from '$lib/components/Seo.svelte'
-  import ShellDialogs from '$lib/components/ShellDialogs.svelte'
-  import SiteFooter from '$lib/components/SiteFooter.svelte'
-  import SiteHeader from '$lib/components/SiteHeader.svelte'
-  import { localeFromPath, type Locale } from '$lib/i18n'
-  import type { Seo as SeoData } from '$lib/seo'
+  import Seo from '#lib/components/Seo.svelte'
+  import ShellDialogs from '#lib/components/ShellDialogs.svelte'
+  import SiteFooter from '#lib/components/SiteFooter.svelte'
+  import SiteHeader from '#lib/components/SiteHeader.svelte'
+  import { localeFromPath, type Locale } from '#lib/i18n/index.ts'
+  import type { Seo as SeoData } from '#lib/seo.ts'
 
   let { children } = $props()
 
@@ -32,7 +32,7 @@
     let cancelled = false
     const start = () => {
       const run = () => {
-        void import('$lib/eggs/EasterEggs.svelte').then((module) => {
+        void import('#lib/eggs/EasterEggs.svelte').then((module) => {
           if (!cancelled) Eggs = module.default
         })
       }

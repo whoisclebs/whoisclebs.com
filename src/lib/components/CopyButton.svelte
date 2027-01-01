@@ -1,7 +1,7 @@
 <script lang="ts">
   import Icon from './Icon.svelte'
-  import { say } from '$lib/eggs/state.svelte'
-  import { getMessages, type Locale } from '$lib/i18n'
+  import { say } from '#lib/eggs/state.svelte.ts'
+  import { getMessages, type Locale } from '#lib/i18n/index.ts'
 
   /** Copia `value`. O aviso vai para o toast do site; dentro de um <dialog> (o resto fica inerte) ele fica aqui. */
   let { value, locale, label }: { value: string; locale: Locale; label?: string } = $props()

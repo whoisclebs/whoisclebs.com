@@ -4,8 +4,8 @@
   Quem decide a pose é o `data-phase` do <dialog> (ver Bookshelf.svelte); aqui só há faces e conteúdo.
 -->
 <script lang="ts">
-  import type { books } from '$lib/content/library'
-  import type { Locale } from '$lib/i18n'
+  import type { books } from '#lib/content/library.ts'
+  import type { Locale } from '#lib/i18n/index.ts'
   import SpineFace from './SpineFace.svelte'
   import { BOOK_RATIO, shortTitle, type SpineShape } from './spine'
 

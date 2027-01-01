@@ -3,7 +3,7 @@
  * home, o comando `theme` do terminal ou o app do celular. Fica só neste navegador (`whoisclebs.theme`).
  * Quem aplica antes da primeira pintura é o script curto de `src/app.html`; este módulo assume depois.
  */
-import { browser } from '$app/environment'
+import { browser } from '$app/env'
 
 export type Theme = 'light' | 'dark'
 

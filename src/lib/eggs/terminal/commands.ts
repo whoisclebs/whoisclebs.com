@@ -5,10 +5,10 @@
  *
  * Toda saída vem do catálogo (`terminalCatalog` no servidor) ou do i18n: nada inventado sobre o autor.
  */
-import type { BuildInfo } from '$lib/build-info'
-import { format, formatDate, type Messages } from '$lib/i18n'
-import { absoluteUrl } from '$lib/routing/paths'
-import type { Theme } from '$lib/theme.svelte'
+import type { BuildInfo } from '#lib/build-info.ts'
+import { format, formatDate, type Messages } from '#lib/i18n/index.ts'
+import { absoluteUrl } from '#lib/routing/paths.ts'
+import type { Theme } from '#lib/theme.svelte.ts'
 import type { TerminalCatalog } from './catalog'
 
 export type Tone = 'muted' | 'accent' | 'error'

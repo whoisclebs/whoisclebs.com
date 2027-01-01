@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte'
-  import { getMessages, type Locale } from '$lib/i18n'
-  import { theme } from '$lib/theme.svelte'
+  import { getMessages, type Locale } from '#lib/i18n/index.ts'
+  import { theme } from '#lib/theme.svelte.ts'
 
   /**
    * Comentários via Giscus (GitHub Discussions). Mapeamento `specific` pelo termo do site antigo

@@ -5,11 +5,11 @@
 -->
 <script lang="ts">
   import { page } from '$app/state'
-  import LostAtSea from '$lib/components/notfound/LostAtSea.svelte'
-  import { getMessages, localeFromPath } from '$lib/i18n'
-  import { magnet } from '$lib/motion'
-  import { pages } from '$lib/routing/paths'
-  import { pageTitle } from '$lib/seo'
+  import LostAtSea from '#lib/components/notfound/LostAtSea.svelte'
+  import { getMessages, localeFromPath } from '#lib/i18n/index.ts'
+  import { magnet } from '#lib/motion.ts'
+  import { pages } from '#lib/routing/paths.ts'
+  import { pageTitle } from '#lib/seo.ts'
 
   const locale = $derived(localeFromPath(page.url.pathname))
   const t = $derived(getMessages(locale))

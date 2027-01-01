@@ -5,9 +5,9 @@
 -->
 <script lang="ts">
   import { onMount, tick } from 'svelte'
-  import Icon from '$lib/components/Icon.svelte'
-  import { shell } from '$lib/components/shell.svelte'
-  import { getMessages, type Locale } from '$lib/i18n'
+  import Icon from '#lib/components/Icon.svelte'
+  import { shell } from '#lib/components/shell.svelte.ts'
+  import { getMessages, type Locale } from '#lib/i18n/index.ts'
 
   let { locale }: { locale: Locale } = $props()
 

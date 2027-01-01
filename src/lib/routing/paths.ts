@@ -1,5 +1,5 @@
-import type { Locale } from '$lib/i18n'
-import { SITE_URL } from '$lib/content/identity'
+import type { Locale } from '#lib/i18n/index.ts'
+import { SITE_URL } from '#lib/content/identity.ts'
 
 export { SITE_URL }
 

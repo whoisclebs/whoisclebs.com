@@ -1,17 +1,17 @@
 <!--
   O terminal da home num diálogo com a cara do computador da ilustração: gabinete amarelo, vidro escuro e, embaixo,
   teclas que rodam um comando pronto. Aberto pela tela do desenho, ele cresce a partir dela. O gabinete já está na
-  página; o interpretador (`$lib/eggs/terminal/Terminal.svelte`) só é baixado quando alguém abre.
+  página; o interpretador (`#lib/eggs/terminal/Terminal.svelte`) só é baixado quando alguém abre.
 -->
 <script lang="ts">
   import { onNavigate } from '$app/navigation'
   import { tick, type Component, type Snippet } from 'svelte'
-  import Icon from '$lib/components/Icon.svelte'
-  import { SYMBOL_DOT, SYMBOL_PATH, SYMBOL_TRANSFORM } from '$lib/brand/symbol'
-  import { eggs } from '$lib/eggs/state.svelte'
-  import type { TerminalCatalog } from '$lib/eggs/terminal/catalog'
-  import { getMessages } from '$lib/i18n'
-  import { lightDismiss } from '$lib/motion'
+  import Icon from '#lib/components/Icon.svelte'
+  import { SYMBOL_DOT, SYMBOL_PATH, SYMBOL_TRANSFORM } from '#lib/brand/symbol.ts'
+  import { eggs } from '#lib/eggs/state.svelte.ts'
+  import type { TerminalCatalog } from '#lib/eggs/terminal/catalog.ts'
+  import { getMessages } from '#lib/i18n/index.ts'
+  import { lightDismiss } from '#lib/motion.ts'
 
   let { catalog }: { catalog: TerminalCatalog } = $props()
 
@@ -32,7 +32,7 @@
     if (dialog.open) return
     dialog.showModal()
     if (from) grow(from.getBoundingClientRect())
-    Terminal ??= (await import('$lib/eggs/terminal/Terminal.svelte')).default
+    Terminal ??= (await import('#lib/eggs/terminal/Terminal.svelte')).default
     await tick()
     if (dialog.open) focusLine()
   }
