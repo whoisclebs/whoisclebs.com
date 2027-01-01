@@ -3,6 +3,7 @@
   import { contactEmail, mainProfiles } from '$lib/content/identity'
   import { say } from '$lib/eggs/state.svelte'
   import { getMessages, type Locale } from '$lib/i18n'
+  import { siteHref } from '$lib/routing/nav'
   import { pagePath, pagePathOrDefault, type PageKey } from '$lib/routing/paths'
   import Clock from './Clock.svelte'
   import CopyButton from './CopyButton.svelte'
@@ -10,11 +11,12 @@
   import Wordmark from './Wordmark.svelte'
   import { shell } from './shell.svelte'
 
-  let { locale, home = false }: { locale: Locale; home?: boolean } = $props()
+  /** `skills`: o mesmo rodapé no site das skills, sem a versão (o commit é deste site) e com os links completos. */
+  let { locale, home = false, skills = false }: { locale: Locale; home?: boolean; skills?: boolean } = $props()
 
   const t = $derived(getMessages(locale))
   const c = $derived(t.closing)
-  const build = buildInfo()
+  const build = $derived(skills ? null : buildInfo())
 
   // Notas e Contato só existem em pt-BR: no inglês, o link vai para a página em português, marcado (o contato
   // vira o e-mail).
@@ -25,13 +27,13 @@
         ['books', t['nav.books']],
         ['hobbies', t['nav.hobbies']],
       ] as const satisfies readonly (readonly [PageKey, string])[]
-    ).map(([key, label]) => ({ href: pagePathOrDefault(key, locale), label, fallback: !pagePath(key, locale) })),
+    ).map(([key, label]) => ({ href: siteHref(pagePathOrDefault(key, locale), skills), label, fallback: !pagePath(key, locale) })),
   )
-  const contactHref = $derived(pagePath('contact', locale) ?? `mailto:${contactEmail}`)
-  const feed = $derived(locale === 'en' ? '/rss/blog-en.xml' : '/rss/blog.xml')
+  const contactHref = $derived(siteHref(pagePath('contact', locale) ?? `mailto:${contactEmail}`, skills))
+  const feed = $derived(siteHref(locale === 'en' ? '/rss/blog-en.xml' : '/rss/blog.xml', skills))
   const legal = $derived([
-    { href: pagePathOrDefault('privacy', locale), label: t['footer.privacy'] },
-    { href: pagePathOrDefault('terms', locale), label: t['footer.terms'] },
+    { href: siteHref(pagePathOrDefault('privacy', locale), skills), label: t['footer.privacy'] },
+    { href: siteHref(pagePathOrDefault('terms', locale), skills), label: t['footer.terms'] },
   ])
   // Só os dois perfis principais; os outros estão na página de contato.
 
@@ -63,7 +65,7 @@
           <li><a href={contactHref}>{t['nav.contact']}</a></li>
           <li><a href={feed} type="application/rss+xml">{t['footer.rss']}</a></li>
           <!-- /resume.json: JSON Resume gerado do conteúdo (src/lib/server/publishing/resume.ts). -->
-          <li><a href="/resume.json" type="application/json">{c.resume}</a></li>
+          <li><a href={siteHref('/resume.json', skills)} type="application/json">{c.resume}</a></li>
         </ul>
         <ul class="legal">
           {#each legal as item (item.href)}<li><a href={item.href}>{item.label}</a></li>{/each}

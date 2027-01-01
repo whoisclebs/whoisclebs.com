@@ -5,6 +5,7 @@
 <script lang="ts">
   import { onNavigate } from '$app/navigation'
   import { contactEmail, mainProfiles } from '$lib/content/identity'
+  import { skillsUrl } from '$lib/content/showcase'
   import { getMessages, type Locale } from '$lib/i18n'
   import { lightDismiss, magnet } from '$lib/motion'
   import { githubHref, navItems } from '$lib/routing/nav'
@@ -13,7 +14,7 @@
   import SiteNav from './SiteNav.svelte'
   import { shell } from './shell.svelte'
 
-  let { locale, currentPath }: { locale: Locale; currentPath: string } = $props()
+  let { locale, currentPath, skills = false }: { locale: Locale; currentPath: string; skills?: boolean } = $props()
 
   const t = $derived(getMessages(locale))
 
@@ -50,14 +51,14 @@
 <dialog bind:this={menu} class="menu on-dark" aria-label="Menu" {@attach lightDismiss}>
   <button type="button" class="icon-button menu__close" aria-label={t['nav.closeMenu']} onclick={() => menu.close()}><Icon name="close" /></button>
   <p class="menu__label">Menu</p>
-  <nav class="menu__nav" aria-label={t['nav.primaryMobile']}><SiteNav items={navItems(locale)} {currentPath} big /></nav>
+  <nav class="menu__nav" aria-label={t['nav.primaryMobile']}><SiteNav items={navItems(locale, skills)} currentPath={skills ? skillsUrl(locale) : currentPath} big /></nav>
   <a class="menu__github" href={githubHref} rel="noopener noreferrer me"><Icon name="github" />GitHub</a>
   <a class="menu__mail" href="mailto:{contactEmail}">{contactEmail}</a>
 </dialog>
 
 <dialog bind:this={contact} class="contact" aria-labelledby="contact-title" {@attach lightDismiss}>
   <button type="button" class="icon-button contact__close" aria-label={t['dialog.close']} onclick={() => contact.close()}><Icon name="close" /></button>
-  <img class="art-ink" src="/art/mensagem.svg" width="112" height="94" alt="" loading="lazy" />
+  <img class="art-ink" src={skills ? '/shell/mensagem.svg' : '/art/mensagem.svg'} width="112" height="94" alt="" loading="lazy" />
   <h2 id="contact-title">{t['dialog.contactTitle']}</h2>
   <p>{t['dialog.contactText']}</p>
   <div class="contact__address"><a href="mailto:{contactEmail}">{contactEmail}</a><CopyButton value={contactEmail} {locale} /></div>

@@ -1,0 +1,11 @@
+/* O texto que, neste site, a moldura herda do <body> (src/styles/base.css). */
+@layer base {
+  [data-shell] {
+    color: var(--color-text);
+    font-family: var(--font-text);
+    font-size: var(--step-body);
+    font-weight: var(--weight-text);
+    line-height: var(--leading-text);
+    overflow-wrap: break-word;
+  }
+}
